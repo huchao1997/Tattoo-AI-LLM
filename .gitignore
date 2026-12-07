@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+.env
+.env.*
+04_models/
+06_output/
+08_deploy/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.log
+checkpoint-*/
