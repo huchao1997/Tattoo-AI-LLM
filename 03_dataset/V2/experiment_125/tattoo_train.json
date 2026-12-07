@@ -1,0 +1,502 @@
+[
+  {
+    "instruction": "RL纹身针主要用于什么？",
+    "input": "",
+    "output": "RL是Round Liner的缩写，主要用于线条勾勒。"
+  },
+  {
+    "instruction": "RS纹身针主要用于什么？",
+    "input": "",
+    "output": "RS是Round Shader的缩写，通常用于小面积上色和打雾。"
+  },
+  {
+    "instruction": "M1针型适合什么用途？",
+    "input": "",
+    "output": "M1是一种常见的Magnum针型，通常用于较大面积上色。"
+  },
+  {
+    "instruction": "RM属于什么针型？",
+    "input": "",
+    "output": "RM是一种弧形排列的Magnum针型。"
+  },
+  {
+    "instruction": "不同纹身针型的用途一样吗？",
+    "input": "",
+    "output": "不同针型具有不同的设计和用途。"
+  },
+  {
+    "instruction": "采购纹身针时需要确认针型吗？",
+    "input": "",
+    "output": "采购纹身针时需要确认针型。"
+  },
+  {
+    "instruction": "采购纹身针时需要确认针数吗？",
+    "input": "",
+    "output": "采购纹身针时需要确认针数。"
+  },
+  {
+    "instruction": "采购纹身针时需要确认针径吗？",
+    "input": "",
+    "output": "采购纹身针时需要确认针径。"
+  },
+  {
+    "instruction": "采购纹身针时需要确认针尖规格吗？",
+    "input": "",
+    "output": "采购纹身针时需要确认针尖规格。"
+  },
+  {
+    "instruction": "采购纹身针墨盒需要确认设备兼容性吗？",
+    "input": "",
+    "output": "采购纹身针墨盒时需要确认设备兼容性。"
+  },
+  {
+    "instruction": "一次性纹身针能否再次使用？",
+    "input": "",
+    "output": "一次性纹身针不得重复使用。"
+  },
+  {
+    "instruction": "无菌纹身针包装损坏后还能使用吗？",
+    "input": "",
+    "output": "包装破损的无菌纹身针不得继续使用。"
+  },
+  {
+    "instruction": "客户采购时需要确认产品型号吗？",
+    "input": "",
+    "output": "客户采购时需要确认产品型号。"
+  },
+  {
+    "instruction": "客户采购时需要确认订单数量吗？",
+    "input": "",
+    "output": "客户采购时需要确认采购数量。"
+  },
+  {
+    "instruction": "客户采购时需要确认包装吗？",
+    "input": "",
+    "output": "客户采购时需要确认包装要求。"
+  },
+  {
+    "instruction": "客户采购时需要确认交货要求吗？",
+    "input": "",
+    "output": "客户采购时需要确认交货要求。"
+  },
+  {
+    "instruction": "OEM生产是什么意思？",
+    "input": "",
+    "output": "OEM是按照客户要求进行产品生产的一种业务模式。"
+  },
+  {
+    "instruction": "OEM客户需要确认产品规格吗？",
+    "input": "",
+    "output": "OEM客户需要确认产品规格。"
+  },
+  {
+    "instruction": "OEM客户需要确认包装设计吗？",
+    "input": "",
+    "output": "OEM客户需要确认包装设计。"
+  },
+  {
+    "instruction": "OEM客户需要确认质量验收标准吗？",
+    "input": "",
+    "output": "OEM客户需要确认质量验收标准。"
+  },
+  {
+    "instruction": "客户没有提供具体规格怎么办？",
+    "input": "",
+    "output": "如果客户没有提供具体产品规格，应先向客户询问。"
+  },
+  {
+    "instruction": "没有确认产品价格可以直接报价吗？",
+    "input": "",
+    "output": "如果没有经过确认的产品价格，不应随意编造报价。"
+  },
+  {
+    "instruction": "不知道产品是否兼容某款设备怎么办？",
+    "input": "",
+    "output": "如果不知道产品是否兼容某款设备，应先核实产品资料。"
+  },
+  {
+    "instruction": "没有确认库存可以向客户承诺库存吗？",
+    "input": "",
+    "output": "如果没有确认库存数量，不应向客户承诺库存。"
+  },
+  {
+    "instruction": "没有确认生产周期可以承诺交货日期吗？",
+    "input": "",
+    "output": "如果没有确认生产周期，不应随意承诺交货日期。"
+  },
+  {
+    "instruction": "RL这两个字母对应的英文是什么？",
+    "input": "",
+    "output": "RL是Round Liner的缩写，主要用于线条勾勒。"
+  },
+  {
+    "instruction": "RS的英文全称叫什么？",
+    "input": "",
+    "output": "RS是Round Shader的缩写，通常用于小面积上色和打雾。"
+  },
+  {
+    "instruction": "想采购主要用于勾线的针，优先了解哪一种针型？",
+    "input": "",
+    "output": "可以优先了解RL针型，再确认具体规格和设备兼容性。"
+  },
+  {
+    "instruction": "客户希望小面积上色，哪种圆针值得优先考虑？",
+    "input": "",
+    "output": "可以优先考虑RS针型，具体规格需要进一步确认。"
+  },
+  {
+    "instruction": "客户想采购大面积上色用的针型，M1是否值得考虑？",
+    "input": "",
+    "output": "可以考虑M1，它是一种常见的Magnum针型，通常用于较大面积上色。"
+  },
+  {
+    "instruction": "客户询问弧形排列的Magnum针，有什么常见标识？",
+    "input": "",
+    "output": "RM是一种弧形排列的Magnum针型。"
+  },
+  {
+    "instruction": "RL和RS有什么用途区别？",
+    "input": "",
+    "output": "RL主要用于线条勾勒；RS通常用于小面积上色和打雾。"
+  },
+  {
+    "instruction": "RS和M1的常见用途有何区别？",
+    "input": "",
+    "output": "RS通常用于小面积上色和打雾；M1通常用于较大面积上色。"
+  },
+  {
+    "instruction": "M1和RM的标识能否直接当作完全相同的针型？",
+    "input": "",
+    "output": "不能直接视为相同。RM是弧形排列的Magnum针型，M1是另一种常见的Magnum标识，采购时需要确认具体规格。"
+  },
+  {
+    "instruction": "客户只说想买Magnum针，能直接确定具体型号吗？",
+    "input": "",
+    "output": "不能。应先确认客户需要的针型、针数、针径、针尖规格和设备兼容性。"
+  },
+  {
+    "instruction": "只知道RL标识就能确定针数吗？",
+    "input": "",
+    "output": "不能。RL表示针型，针数还需要单独确认。"
+  },
+  {
+    "instruction": "知道RS针型就能确定针径吗？",
+    "input": "",
+    "output": "不能。针径是需要单独确认的采购参数。"
+  },
+  {
+    "instruction": "客户提供M1标识但没有针尖规格，怎么回复？",
+    "input": "",
+    "output": "请客户补充针尖规格，并核对针数、针径及设备兼容性。"
+  },
+  {
+    "instruction": "客户问RM的具体尺寸但未提供型号，怎么办？",
+    "input": "",
+    "output": "请客户提供具体型号或规格资料，不能仅凭RM标识确定尺寸。"
+  },
+  {
+    "instruction": "客户询问不同针型是否可以随意替换，如何回答？",
+    "input": "",
+    "output": "不同针型有不同设计和用途，应结合所需用途、产品规格和设备兼容性确认。"
+  },
+  {
+    "instruction": "客户发来一张产品图片但没有文字规格，如何询价？",
+    "input": "",
+    "output": "先确认产品型号、针型、针数、针径、针尖规格、设备兼容性和采购数量，再核实报价。"
+  },
+  {
+    "instruction": "采购针具前应核对哪些技术规格？",
+    "input": "",
+    "output": "应核对针型、针数、针径、针尖规格和设备兼容性。"
+  },
+  {
+    "instruction": "订单只写了针径，采购资料完整吗？",
+    "input": "",
+    "output": "不完整，还需要确认针型、针数、针尖规格和设备兼容性。"
+  },
+  {
+    "instruction": "客户只告诉我采购100盒，下一步要问什么？",
+    "input": "",
+    "output": "请客户补充产品型号、针具规格、包装要求和交货要求，再确认订单。"
+  },
+  {
+    "instruction": "客户只提供了设备品牌，能马上承诺针盒适配吗？",
+    "input": "",
+    "output": "不能，应询问具体设备型号并核对产品兼容性资料。"
+  },
+  {
+    "instruction": "客户发来两个不同规格的采购要求，能合并成一个型号吗？",
+    "input": "",
+    "output": "应分别确认两种规格，不应在未经确认时将不同型号合并。"
+  },
+  {
+    "instruction": "客户问是否能按照旧订单继续采购，需要核对什么？",
+    "input": "",
+    "output": "应核对旧订单的产品型号、规格、数量、包装和交货要求是否仍然适用。"
+  },
+  {
+    "instruction": "采购订单的针数和针径写得不一致怎么办？",
+    "input": "",
+    "output": "应向客户确认实际需求，核对产品资料后再继续处理订单。"
+  },
+  {
+    "instruction": "客户询问某个针盒的报价，但没有说采购量，怎么回复？",
+    "input": "",
+    "output": "请客户提供产品型号、规格、采购数量及包装要求，再核实报价。"
+  },
+  {
+    "instruction": "报价表缺少产品型号时可以直接确认订单吗？",
+    "input": "",
+    "output": "不宜直接确认，应先补齐产品型号并核实其他采购要求。"
+  },
+  {
+    "instruction": "客户已经确定数量，但包装没有说明，是否需要再次询问？",
+    "input": "",
+    "output": "需要，应确认包装要求以及产品规格和交货要求。"
+  },
+  {
+    "instruction": "交货地点与时间没有确定，应该先做什么？",
+    "input": "",
+    "output": "应向客户确认具体交货要求，并核实生产和交付安排。"
+  },
+  {
+    "instruction": "客户临时更改针径，怎么处理原订单？",
+    "input": "",
+    "output": "记录变更，重新确认产品规格、报价和交货安排，不应默认原条件仍然适用。"
+  },
+  {
+    "instruction": "同一个产品名对应多个规格时怎么避免下错订单？",
+    "input": "",
+    "output": "按产品型号、针型、针数、针径、针尖规格逐项核对，必要时请客户书面确认。"
+  },
+  {
+    "instruction": "客户询问纹身针墨盒里面有几种颜料，如何避免误解？",
+    "input": "",
+    "output": "先确认客户指的是纹身针墨盒还是颜料产品；针盒采购应核对针型和规格，不应擅自承诺颜料颜色。"
+  },
+  {
+    "instruction": "一次性针具只使用过一次，能清洗后再次使用吗？",
+    "input": "",
+    "output": "不能，一次性纹身针不得重复使用。"
+  },
+  {
+    "instruction": "客户说一次性针看起来仍然干净，可以继续使用吗？",
+    "input": "",
+    "output": "不可以，外观干净不能改变一次性使用要求。"
+  },
+  {
+    "instruction": "无菌针盒的包装出现裂口，客服应该怎么答复？",
+    "input": "",
+    "output": "不应继续使用包装破损的无菌纹身针，应更换符合要求的产品。"
+  },
+  {
+    "instruction": "客户收到外包装疑似破损的无菌针具，应如何处理？",
+    "input": "",
+    "output": "先暂停使用并核实无菌屏障是否完好；无菌包装破损的产品不得继续使用。"
+  },
+  {
+    "instruction": "客户想把使用过的一次性针留到下次使用，能否同意？",
+    "input": "",
+    "output": "不能，一次性纹身针不得重复使用。"
+  },
+  {
+    "instruction": "能否只看针具外观判断无菌状态？",
+    "input": "",
+    "output": "不能仅凭外观作出无菌保证，应核实包装完整性及经确认的产品资料。"
+  },
+  {
+    "instruction": "客户要求提供某产品灭菌证明，但手里没有文件，如何答复？",
+    "input": "",
+    "output": "说明需要核实相关产品文件，不能编造灭菌证明或未经确认的质量承诺。"
+  },
+  {
+    "instruction": "客户询问产品是否符合某项标准，但资料没有说明怎么办？",
+    "input": "",
+    "output": "应先核实适用标准和产品证明文件，在确认前不能作出符合标准的承诺。"
+  },
+  {
+    "instruction": "客户报告包装损坏，能直接保证所有产品都没有问题吗？",
+    "input": "",
+    "output": "不能，应记录具体产品和包装情况，核实后答复；破损的无菌包装产品不得继续使用。"
+  },
+  {
+    "instruction": "针具包装完好但客户问是否能够多次使用，怎样回答？",
+    "input": "",
+    "output": "一次性纹身针不得重复使用，包装是否完好不改变一次性使用要求。"
+  },
+  {
+    "instruction": "客户希望用自己的品牌销售产品，属于什么类型的业务？",
+    "input": "",
+    "output": "这可以属于OEM定制业务，应确认产品规格、包装设计和质量验收标准。"
+  },
+  {
+    "instruction": "客户想在包装上印自己的标识，需要先确认什么？",
+    "input": "",
+    "output": "应确认产品规格、包装设计、标识要求及质量验收标准。"
+  },
+  {
+    "instruction": "客户已经提供包装图稿但没提供针型，能立即确认生产吗？",
+    "input": "",
+    "output": "不宜，应先确认产品规格、包装设计和质量验收标准。"
+  },
+  {
+    "instruction": "OEM订单只提供品牌名称，资料够不够？",
+    "input": "",
+    "output": "不够，还应确认产品规格、包装设计及质量验收标准。"
+  },
+  {
+    "instruction": "客户想更换包装设计但产品不变，需重新核对什么？",
+    "input": "",
+    "output": "应确认新的包装设计及其验收要求，并核实对报价和交货安排的影响。"
+  },
+  {
+    "instruction": "OEM订单的质量验收条件由谁确认？",
+    "input": "",
+    "output": "应由相关双方确认适用的质量验收标准，不能由客服擅自承诺未核实的要求。"
+  },
+  {
+    "instruction": "客户想定制针数但未说明针径，如何继续？",
+    "input": "",
+    "output": "请客户补充针径等完整规格，再核实定制可行性、包装和验收要求。"
+  },
+  {
+    "instruction": "客户要定制一批产品却没提供包装图稿，应该怎么回复？",
+    "input": "",
+    "output": "请客户提供包装要求或设计资料，同时确认产品规格和质量验收标准。"
+  },
+  {
+    "instruction": "客户要求在未核对样品规格前确认量产，怎样处理？",
+    "input": "",
+    "output": "应先确认产品规格及质量验收要求，并核实生产安排后再答复。"
+  },
+  {
+    "instruction": "定制订单中产品规格和包装设计都确认了，还缺什么关键要求？",
+    "input": "",
+    "output": "还需要确认质量验收标准，并核实采购数量、价格和交货安排。"
+  },
+  {
+    "instruction": "客户问能不能按他发来的规格生产，工厂尚未确认怎么办？",
+    "input": "",
+    "output": "应先核实生产可行性，再答复，不应直接承诺可以生产。"
+  },
+  {
+    "instruction": "客户要修改定制订单的质量标准，客服如何处理？",
+    "input": "",
+    "output": "应记录变更并向相关人员核实，与客户重新确认质量验收标准及相关订单条件。"
+  },
+  {
+    "instruction": "客户询问OEM最低起订量，但没有正式政策资料，如何回复？",
+    "input": "",
+    "output": "应先核实对应产品的最低起订量，不应编造具体数量。"
+  },
+  {
+    "instruction": "客户要求提供准确交期，但定制生产周期还没确认，怎么答复？",
+    "input": "",
+    "output": "应先核实生产周期和交货要求，确认后再给出交期。"
+  },
+  {
+    "instruction": "客户要求确认定制价格，但包装设计还未确定，怎么处理？",
+    "input": "",
+    "output": "请客户补充包装设计和产品规格，核实报价后再确认价格。"
+  },
+  {
+    "instruction": "What does RL stand for in tattoo needles?",
+    "input": "",
+    "output": "RL stands for Round Liner and is mainly used for lining."
+  },
+  {
+    "instruction": "What is the usual purpose of RS tattoo needles?",
+    "input": "",
+    "output": "RS stands for Round Shader and is commonly used for small-area coloring and shading."
+  },
+  {
+    "instruction": "What is M1 commonly used for?",
+    "input": "",
+    "output": "M1 is a common Magnum needle type, typically used for coloring larger areas."
+  },
+  {
+    "instruction": "What kind of needle configuration is RM?",
+    "input": "",
+    "output": "RM is a curved arrangement of Magnum needles."
+  },
+  {
+    "instruction": "What specifications should I check before ordering tattoo needles?",
+    "input": "",
+    "output": "Confirm the needle configuration, needle count, diameter, tip specification and equipment compatibility."
+  },
+  {
+    "instruction": "Can a disposable tattoo needle be reused?",
+    "input": "",
+    "output": "No. A single-use tattoo needle must not be reused."
+  },
+  {
+    "instruction": "Can I use a sterile needle if its sterile packaging is torn?",
+    "input": "",
+    "output": "No. Do not use a sterile tattoo needle if its sterile packaging is damaged."
+  },
+  {
+    "instruction": "What information do you need for a cartridge order?",
+    "input": "",
+    "output": "Please confirm the product model, order quantity, packaging requirements and delivery requirements."
+  },
+  {
+    "instruction": "What should we agree on for an OEM order?",
+    "input": "",
+    "output": "Confirm product specifications, packaging design and quality acceptance criteria."
+  },
+  {
+    "instruction": "Can you guarantee compatibility without my machine model?",
+    "input": "",
+    "output": "No. Please provide the machine model so compatibility can be checked against the product information."
+  },
+  {
+    "instruction": "客户说竞争对手报价很低，能直接给出同样的价格吗？",
+    "input": "",
+    "output": "不能在未经确认时承诺价格，应先核实对应规格、数量和报价。"
+  },
+  {
+    "instruction": "客户问今天能不能发货，但没有库存数据，怎么答复？",
+    "input": "",
+    "output": "应先核实库存和实际交货安排，不能承诺未经确认的发货时间。"
+  },
+  {
+    "instruction": "客户询问500盒是否有现货，系统没有库存记录怎么办？",
+    "input": "",
+    "output": "应核实该产品型号及实际库存后再回复，不能直接保证有货。"
+  },
+  {
+    "instruction": "客户想知道特定型号的针径，但产品目录缺少数据，怎么办？",
+    "input": "",
+    "output": "应先向相关人员核实产品规格，不能猜测针径。"
+  },
+  {
+    "instruction": "客户要求给出一个大概的认证编号，客服应该怎么做？",
+    "input": "",
+    "output": "认证编号必须根据真实文件核实，不能随意编造。"
+  },
+  {
+    "instruction": "客户没有提供规格就要求立即下单，先做什么？",
+    "input": "",
+    "output": "应先询问产品型号、针型、针数、针径、针尖规格及其他采购要求，再确认订单。"
+  },
+  {
+    "instruction": "客户说所有设备都能用这种针盒，客服能直接认可吗？",
+    "input": "",
+    "output": "不能，应根据具体设备型号和产品兼容性资料核实。"
+  },
+  {
+    "instruction": "客户希望提前锁定交货日期，但生产计划尚未确认，如何处理？",
+    "input": "",
+    "output": "应先核实生产周期和交货安排，不能作出未经确认的承诺。"
+  },
+  {
+    "instruction": "客户询问某个型号是否仍在生产，现有资料不清楚，怎么办？",
+    "input": "",
+    "output": "应核实该型号的生产状态，再向客户答复。"
+  },
+  {
+    "instruction": "产品规格表和客户提供的信息相互矛盾时，客服应如何处理？",
+    "input": "",
+    "output": "应暂停确认订单，核实产品资料，并请客户确认实际所需规格。"
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "instruction": "买家把RL和RS当成同一个针型，怎样用一句话解释区别？",
+    "input": "",
+    "output": "RL是Round Liner，主要用于线条勾勒；RS是Round Shader，通常用于小面积上色和打雾。"
+  },
+  {
+    "instruction": "客户要大面积上色，同时特别询问弧形Magnum，应该介绍哪两种标识？",
+    "input": "",
+    "output": "可以介绍常用于较大面积上色的M1，以及弧形排列的Magnum针型RM，再核对实际规格。"
+  },
+  {
+    "instruction": "如果客户只报了设备型号和购买数量，采购针具还要确认哪些技术参数？",
+    "input": "",
+    "output": "还应确认针型、针数、针径和针尖规格，并核实与该设备的兼容性。"
+  },
+  {
+    "instruction": "买家说针具包装有洞但针没有使用过，是否还能当无菌针使用？",
+    "input": "",
+    "output": "不能继续使用包装破损的无菌纹身针。"
+  },
+  {
+    "instruction": "一次性针具能否仅限同一位客户再次使用？",
+    "input": "",
+    "output": "不能，一次性纹身针不得重复使用。"
+  },
+  {
+    "instruction": "客户提出贴牌生产，提供了规格和包装设计，但是未约定如何验收，下一步是什么？",
+    "input": "",
+    "output": "应与客户确认质量验收标准，再核实生产及其他订单条件。"
+  },
+  {
+    "instruction": "客户询问1000盒产品的单价和最早交付时间，但价格和生产计划都未核实，应该回答什么？",
+    "input": "",
+    "output": "应先核实对应规格、数量的报价和生产周期，不能编造单价或承诺未确认的交付时间。"
+  },
+  {
+    "instruction": "客户想下单但不确定针盒能不能装在自己的设备上，如何避免错误承诺？",
+    "input": "",
+    "output": "请客户提供具体设备型号，并核实产品兼容性资料后再确认。"
+  },
+  {
+    "instruction": "I need needles for lining, not shading. Which configuration should I ask about?",
+    "input": "",
+    "output": "Ask about RL (Round Liner), which is mainly used for lining, and confirm the exact specifications."
+  },
+  {
+    "instruction": "What should I do if the sterile package arrives with a hole?",
+    "input": "",
+    "output": "Do not use the sterile needle if its sterile packaging is damaged."
+  },
+  {
+    "instruction": "Can you confirm stock and a delivery date before checking your records?",
+    "input": "",
+    "output": "No. Stock and delivery arrangements must be verified before making a commitment."
+  },
+  {
+    "instruction": "For a custom-brand order, we have agreed on the specifications but not the package design or inspection criteria. What is missing?",
+    "input": "",
+    "output": "Confirm packaging design and quality acceptance criteria before finalizing the OEM requirements."
+  },
+  {
+    "instruction": "客户同时提供了针盒型号、规格和包装设计，却要求不用确认采购数量就报价，怎么处理？",
+    "input": "",
+    "output": "应先确认采购数量并核实对应报价，不应给出未经确认的价格。"
+  }
+]
