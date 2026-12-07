@@ -110,6 +110,107 @@ V2-300 在本次测试中表现最好，相比原始模型提升约15.39个百�
 - 开发 AI Agent 智能体业务调用能力。
 
 ## 开发说明
+## V2.0 企业级RAG知识库应用原型
+
+在原有 Qwen2.5-3B-Instruct 行业微调模型基础上，进一步开发了本地大模型 API 服务及 RAG 企业知识库管理系统。
+
+### 软件成品展示
+
+#### 企业知识库管理
+
+![Knowledge Management](screenshots/rag_management.png)
+
+#### RAG智能问答
+
+![RAG Chat](screenshots/rag_chat.png)
+
+#### 混合检索测试
+
+![Hybrid Search](screenshots/rag_search.png)
+
+#### FastAPI服务接口
+
+![FastAPI](screenshots/fastapi.png)
+
+### 新增核心功能
+
+- FastAPI 本地大模型服务及 HTTP API 调用
+- Swagger 自动接口文档
+- GPU推理速度、Token数量及显存统计
+- PDF、Word、Excel、TXT多格式文档解析
+- 文档清洗、切片及来源追踪
+- BGE-small-zh-v1.5 文本向量化
+- 512维 Embedding 语义向量
+- FAISS IndexFlatIP 向量索引
+- 行业关键词与语义向量混合检索
+- 行业同义词识别
+- 教学产品型号精确匹配
+- 企业资料上传及知识库重建
+- RAG智能问答及参考资料展示
+- 独立检索测试及故障定位
+- 无相关资料和未确认业务数据的拒答机制
+- Gradio可视化知识库管理界面
+
+### 系统架构
+
+企业原始文档 → Python文档解析 → 文本清洗与切片 → BGE Embedding → FAISS向量索引 → 混合检索 → Prompt构建 → FastAPI → Qwen本地大模型 → 回答及参考资料展示。
+
+### 实验结果
+
+- 完成4种企业文档格式解析。
+- 初始测试知识库包含4份文档、40条知识片段。
+- 使用512维归一化向量进行语义检索。
+- 在单次API测试中，实现26.1 Token/s的模型生成速度。
+- 针对OEM业务问答，混合检索修复了纯向量检索遗漏包装设计信息的问题。
+- 完成无关问题拒答和未核实库存信息的拒答实验。
+
+以上为本地教学实验结果，不代表真实企业生产环境的整体性能或准确率。
+
+### 核心源码
+
+| 文件 | 功能 |
+|---|---|
+| tattoo_ai_api.py | FastAPI大模型服务 |
+| test_ai_api.py | API客户端测试 |
+| rag_embedding.py | Embedding向量化 |
+| rag_build_faiss.py | FAISS向量库构建 |
+| rag_chat_v3.py | 行业混合检索 |
+| rag_read_documents.py | 多格式文档解析 |
+| rag_knowledge_web.py | 可视化企业知识库 |
+
+### 启动方式
+
+需提前完成基础模型下载、QLoRA训练、模型合并导出以及Embedding模型下载。
+
+1. 启动 scripts/tattoo_ai_api.py。
+2. 启动 scripts/rag_knowledge_web.py。
+3. 上传教学文档并重新构建知识库。
+4. 进行检索测试及智能问答。
+
+本地API文档：http://127.0.0.1:7892/docs
+
+本地RAG知识库：http://127.0.0.1:7893
+
+开发环境为 Windows + WSL2 Ubuntu 24.04，使用 Python 3.12 和 RTX 4060 Ti 16GB 显卡。部分路径需要根据实际部署环境修改。
+
+### 后续优化计划
+
+- BM25通用全文检索
+- RRF混合检索融合
+- Reranker检索重排序
+- Recall@K、MRR等自动化检索评估
+- 更高质量的行业训练数据
+- 模型超参数优化
+- AI Agent工具调用
+- SQLite业务数据库
+- ERP业务系统对接
+- Docker部署及访问权限管理
+
+### 项目说明
+
+本项目为个人AI工程学习与实战作品，使用AI辅助编程，并在本地实际完成环境搭建、模型训练、故障排查、系统测试和应用部署。
+
+目前属于教学应用原型，尚未通过真实企业生产环境验收。
 
 本项目为个人 AI 工程学习与实践项目，使用 AI 辅助编程完成开发，并在本地实际执行环境搭建、模型训练、问题排查、模型评估和部署测试。
 
