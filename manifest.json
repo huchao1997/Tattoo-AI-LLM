@@ -1,0 +1,492 @@
+{
+  "train": 120,
+  "val": 60,
+  "train_source_indices": [
+    {
+      "source_train_index": 10,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 13,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 16,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 17,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 18,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 20,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 22,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 29,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 33,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 36,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 37,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 38,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 41,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 42,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 43,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 44,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 50,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 53,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 54,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 60,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 64,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 70,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 71,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 77,
+      "category": "industry"
+    },
+    {
+      "source_train_index": 81,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 82,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 83,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 84,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 85,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 86,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 87,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 88,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 89,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 90,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 91,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 92,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 93,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 94,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 95,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 96,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 97,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 98,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 171,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 172,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 173,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 174,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 175,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 176,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 177,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 178,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 179,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 180,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 181,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 182,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 183,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 184,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 185,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 186,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 187,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 188,
+      "category": "rag"
+    },
+    {
+      "source_train_index": 225,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 229,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 233,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 238,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 242,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 247,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 251,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 256,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 257,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 259,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 261,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 263,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 265,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 267,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 269,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 272,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 273,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 276,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 280,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 284,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 287,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 291,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 295,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 298,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 302,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 306,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 309,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 313,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 317,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 320,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 324,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 328,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 329,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 333,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 337,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 342,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 346,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 351,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 355,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 360,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 361,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 366,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 372,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 378,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 383,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 389,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 395,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 401,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 406,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 412,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 418,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 424,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 425,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 429,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 433,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 438,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 442,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 447,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 451,
+      "category": "agent"
+    },
+    {
+      "source_train_index": 456,
+      "category": "agent"
+    }
+  ],
+  "sha256": {
+    "tattoo_dpo_train.json": "0543d2422b89f542b4cf37a0908da8290947a09c88b59badba43dffa2ab4b173",
+    "tattoo_dpo_val.json": "83a99c12056000e21131342f755d40df4fc4f2acb60f441e46baada90d92a85a",
+    "dataset_info.json": "4c6fe4063735d86939314dd5d0fd6493dd7c63e288400e2bd8817a0f0b69617f"
+  },
+  "note": "AI合成偏好；非人类反馈；只复用SFT训练和验证对应集合；不读取测试集。rejected是故意写错的教学负例，不可用于业务。"
+}
