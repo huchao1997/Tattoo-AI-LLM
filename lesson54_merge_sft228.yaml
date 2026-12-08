@@ -1,0 +1,10 @@
+model_name_or_path: /mnt/d/My_LLM/04_models/Qwen2.5-3B-Instruct
+adapter_name_or_path: /mnt/d/My_LLM/06_output/tattoo_lora_v3/checkpoint-228
+template: qwen
+finetuning_type: lora
+trust_remote_code: false
+infer_dtype: bfloat16
+export_dir: /mnt/d/My_LLM/08_deploy/Tattoo-AI-V3-SFT228
+export_size: 5
+export_device: cpu
+export_legacy_format: false
