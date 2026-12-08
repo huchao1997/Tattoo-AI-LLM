@@ -1,0 +1,7 @@
+**/__pycache__
+**/*.pyc
+*.zip
+.git
+
+.env
+init/

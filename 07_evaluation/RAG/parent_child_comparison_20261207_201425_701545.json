@@ -1,0 +1,1773 @@
+{
+  "notes": [
+    "第36课保存结果回放，不重新检索，不生成回答。",
+    "原始Top5排名不变；扩展后上下文覆盖率单独统计，不叫Recall@5。",
+    "同一短DOCX至少两个不同位置命中才追加同源已解析片段；长文档跳过。",
+    "字符限制仅用于教学，不是Token预算。保留源文档和位置。",
+    "未使用标准答案选择扩展资料；参数是教学设置，尚未独立验证。",
+    "无关问题仍可能返回候选；本程序不能用于直接生成客户答案。"
+  ],
+  "metadata_sha256": "afce15155cfe64d736bf606606f26b0d6e7c5c73e42d1b4d19fc7ad351729b18",
+  "parent_limit": 1200,
+  "context_limit": 5000,
+  "summary": {
+    "answerable": 11,
+    "before_context_coverage": 0.9545454545454546,
+    "after_context_coverage": 1.0,
+    "before_full_context_count": 10,
+    "after_full_context_count": 11,
+    "top5_retrieval_unchanged": {
+      "hit_at_5": 1.0,
+      "evidence_recall_at_5": 0.9545454545454546,
+      "mrr_at_5": 1.0
+    },
+    "expanded_questions": 1
+  },
+  "results": [
+    {
+      "number": 1,
+      "question": "哪种纹身针适合勾线？",
+      "reference": "RL（Round Liner），用于线条勾勒。",
+      "expected_refusal": false,
+      "guard_method": "行业优先RRF",
+      "children": [
+        {
+          "id": 57,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第2行",
+          "content": "产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒",
+          "score": 9.572184,
+          "rrf_score": 0.029877369007803793,
+          "ranks": {
+            "bm25": 9,
+            "dense": 5
+          },
+          "reranker_score": 0.5712890625
+        },
+        {
+          "id": 58,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第3行",
+          "content": "产品型号：TEST-1205RL；针型：RL；针数：5；针径：0.35mm；主要用途：线条勾勒",
+          "score": 9.572184,
+          "rrf_score": 0.029437229437229435,
+          "ranks": {
+            "bm25": 10,
+            "dense": 6
+          },
+          "reranker_score": 0.48095703125
+        },
+        {
+          "id": 32,
+          "source": "industry_knowledge.txt",
+          "location": "第3行",
+          "content": "RL是Round Liner的缩写，主要用于线条勾勒。",
+          "score": 7.62052,
+          "rrf_score": 0.02797339593114241,
+          "ranks": {
+            "bm25": 11,
+            "dense": 12
+          },
+          "reranker_score": 0.258544921875
+        },
+        {
+          "id": 42,
+          "source": "industry_knowledge.txt",
+          "location": "第13行",
+          "content": "一次性纹身针不得重复使用。",
+          "score": 13.494143,
+          "rrf_score": 0.029437229437229435,
+          "ranks": {
+            "bm25": 6,
+            "dense": 10
+          },
+          "reranker_score": -1.2236328125
+        },
+        {
+          "id": 34,
+          "source": "industry_knowledge.txt",
+          "location": "第5行",
+          "content": "M1是一种常见的Magnum针型，通常用于较大面积上色。",
+          "score": 4.517532,
+          "rrf_score": 0.027598020555767037,
+          "ranks": {
+            "bm25": 14,
+            "dense": 11
+          },
+          "reranker_score": -1.703125
+        }
+      ],
+      "context": [
+        {
+          "id": 57,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第2行",
+          "content": "产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒",
+          "score": 9.572184,
+          "rrf_score": 0.029877369007803793,
+          "ranks": {
+            "bm25": 9,
+            "dense": 5
+          },
+          "reranker_score": 0.5712890625
+        },
+        {
+          "id": 58,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第3行",
+          "content": "产品型号：TEST-1205RL；针型：RL；针数：5；针径：0.35mm；主要用途：线条勾勒",
+          "score": 9.572184,
+          "rrf_score": 0.029437229437229435,
+          "ranks": {
+            "bm25": 10,
+            "dense": 6
+          },
+          "reranker_score": 0.48095703125
+        },
+        {
+          "id": 32,
+          "source": "industry_knowledge.txt",
+          "location": "第3行",
+          "content": "RL是Round Liner的缩写，主要用于线条勾勒。",
+          "score": 7.62052,
+          "rrf_score": 0.02797339593114241,
+          "ranks": {
+            "bm25": 11,
+            "dense": 12
+          },
+          "reranker_score": 0.258544921875
+        },
+        {
+          "id": 42,
+          "source": "industry_knowledge.txt",
+          "location": "第13行",
+          "content": "一次性纹身针不得重复使用。",
+          "score": 13.494143,
+          "rrf_score": 0.029437229437229435,
+          "ranks": {
+            "bm25": 6,
+            "dense": 10
+          },
+          "reranker_score": -1.2236328125
+        },
+        {
+          "id": 34,
+          "source": "industry_knowledge.txt",
+          "location": "第5行",
+          "content": "M1是一种常见的Magnum针型，通常用于较大面积上色。",
+          "score": 4.517532,
+          "rrf_score": 0.027598020555767037,
+          "ranks": {
+            "bm25": 14,
+            "dense": 11
+          },
+          "reranker_score": -1.703125
+        }
+      ],
+      "parents": [],
+      "child_count": 5,
+      "context_count": 5,
+      "retrieval_metrics_unchanged": {
+        "hit_at_5": 1,
+        "evidence_recall_at_5": 1.0,
+        "rr_at_5": 1.0,
+        "first_rank": 1,
+        "evidence_groups_found": [
+          true
+        ]
+      },
+      "before_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true
+        ]
+      },
+      "after_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "question": "哪种针适合小面积打雾？",
+      "reference": "RS（Round Shader）。",
+      "expected_refusal": false,
+      "guard_method": "行业优先RRF",
+      "children": [
+        {
+          "id": 59,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第4行",
+          "content": "产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾",
+          "score": 36.751883,
+          "rrf_score": 0.03278688524590164,
+          "ranks": {
+            "bm25": 1,
+            "dense": 1
+          },
+          "reranker_score": 5.71484375
+        },
+        {
+          "id": 33,
+          "source": "industry_knowledge.txt",
+          "location": "第4行",
+          "content": "RS是Round Shader的缩写，通常用于小面积上色和打雾。",
+          "score": 30.343891,
+          "rrf_score": 0.03225806451612903,
+          "ranks": {
+            "bm25": 2,
+            "dense": 2
+          },
+          "reranker_score": 2.685546875
+        },
+        {
+          "id": 34,
+          "source": "industry_knowledge.txt",
+          "location": "第5行",
+          "content": "M1是一种常见的Magnum针型，通常用于较大面积上色。",
+          "score": 13.872664,
+          "rrf_score": 0.031746031746031744,
+          "ranks": {
+            "bm25": 3,
+            "dense": 3
+          },
+          "reranker_score": 1.197265625
+        },
+        {
+          "id": 60,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第5行",
+          "content": "产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色",
+          "score": 11.666872,
+          "rrf_score": 0.03125,
+          "ranks": {
+            "bm25": 4,
+            "dense": 4
+          },
+          "reranker_score": -2.203125
+        },
+        {
+          "id": 35,
+          "source": "industry_knowledge.txt",
+          "location": "第6行",
+          "content": "RM是一种弧形排列的Magnum针型。",
+          "score": 5.142457,
+          "rrf_score": 0.03007688828584351,
+          "ranks": {
+            "bm25": 7,
+            "dense": 6
+          },
+          "reranker_score": -2.337890625
+        }
+      ],
+      "context": [
+        {
+          "id": 59,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第4行",
+          "content": "产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾",
+          "score": 36.751883,
+          "rrf_score": 0.03278688524590164,
+          "ranks": {
+            "bm25": 1,
+            "dense": 1
+          },
+          "reranker_score": 5.71484375
+        },
+        {
+          "id": 33,
+          "source": "industry_knowledge.txt",
+          "location": "第4行",
+          "content": "RS是Round Shader的缩写，通常用于小面积上色和打雾。",
+          "score": 30.343891,
+          "rrf_score": 0.03225806451612903,
+          "ranks": {
+            "bm25": 2,
+            "dense": 2
+          },
+          "reranker_score": 2.685546875
+        },
+        {
+          "id": 34,
+          "source": "industry_knowledge.txt",
+          "location": "第5行",
+          "content": "M1是一种常见的Magnum针型，通常用于较大面积上色。",
+          "score": 13.872664,
+          "rrf_score": 0.031746031746031744,
+          "ranks": {
+            "bm25": 3,
+            "dense": 3
+          },
+          "reranker_score": 1.197265625
+        },
+        {
+          "id": 60,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第5行",
+          "content": "产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色",
+          "score": 11.666872,
+          "rrf_score": 0.03125,
+          "ranks": {
+            "bm25": 4,
+            "dense": 4
+          },
+          "reranker_score": -2.203125
+        },
+        {
+          "id": 35,
+          "source": "industry_knowledge.txt",
+          "location": "第6行",
+          "content": "RM是一种弧形排列的Magnum针型。",
+          "score": 5.142457,
+          "rrf_score": 0.03007688828584351,
+          "ranks": {
+            "bm25": 7,
+            "dense": 6
+          },
+          "reranker_score": -2.337890625
+        }
+      ],
+      "parents": [],
+      "child_count": 5,
+      "context_count": 5,
+      "retrieval_metrics_unchanged": {
+        "hit_at_5": 1,
+        "evidence_recall_at_5": 1.0,
+        "rr_at_5": 1.0,
+        "first_rank": 1,
+        "evidence_groups_found": [
+          true
+        ]
+      },
+      "before_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true
+        ]
+      },
+      "after_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "question": "较大面积上色通常使用什么针型？",
+      "reference": "M1是一种常见的Magnum针型。",
+      "expected_refusal": false,
+      "guard_method": "行业优先RRF",
+      "children": [
+        {
+          "id": 34,
+          "source": "industry_knowledge.txt",
+          "location": "第5行",
+          "content": "M1是一种常见的Magnum针型，通常用于较大面积上色。",
+          "score": 56.097843,
+          "rrf_score": 0.03278688524590164,
+          "ranks": {
+            "bm25": 1,
+            "dense": 1
+          },
+          "reranker_score": 9.046875
+        },
+        {
+          "id": 60,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第5行",
+          "content": "产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色",
+          "score": 45.876934,
+          "rrf_score": 0.03225806451612903,
+          "ranks": {
+            "bm25": 2,
+            "dense": 2
+          },
+          "reranker_score": 6.34765625
+        },
+        {
+          "id": 33,
+          "source": "industry_knowledge.txt",
+          "location": "第4行",
+          "content": "RS是Round Shader的缩写，通常用于小面积上色和打雾。",
+          "score": 35.416327,
+          "rrf_score": 0.029957522915269395,
+          "ranks": {
+            "bm25": 3,
+            "dense": 11
+          },
+          "reranker_score": 1.376953125
+        },
+        {
+          "id": 59,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第4行",
+          "content": "产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾",
+          "score": 18.26927,
+          "rrf_score": 0.029910714285714284,
+          "ranks": {
+            "bm25": 4,
+            "dense": 10
+          },
+          "reranker_score": -0.0222015380859375
+        },
+        {
+          "id": 35,
+          "source": "industry_knowledge.txt",
+          "location": "第6行",
+          "content": "RM是一种弧形排列的Magnum针型。",
+          "score": 6.722889,
+          "rrf_score": 0.02782608695652174,
+          "ranks": {
+            "bm25": 15,
+            "dense": 9
+          },
+          "reranker_score": -1.6416015625
+        }
+      ],
+      "context": [
+        {
+          "id": 34,
+          "source": "industry_knowledge.txt",
+          "location": "第5行",
+          "content": "M1是一种常见的Magnum针型，通常用于较大面积上色。",
+          "score": 56.097843,
+          "rrf_score": 0.03278688524590164,
+          "ranks": {
+            "bm25": 1,
+            "dense": 1
+          },
+          "reranker_score": 9.046875
+        },
+        {
+          "id": 60,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第5行",
+          "content": "产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色",
+          "score": 45.876934,
+          "rrf_score": 0.03225806451612903,
+          "ranks": {
+            "bm25": 2,
+            "dense": 2
+          },
+          "reranker_score": 6.34765625
+        },
+        {
+          "id": 33,
+          "source": "industry_knowledge.txt",
+          "location": "第4行",
+          "content": "RS是Round Shader的缩写，通常用于小面积上色和打雾。",
+          "score": 35.416327,
+          "rrf_score": 0.029957522915269395,
+          "ranks": {
+            "bm25": 3,
+            "dense": 11
+          },
+          "reranker_score": 1.376953125
+        },
+        {
+          "id": 59,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第4行",
+          "content": "产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾",
+          "score": 18.26927,
+          "rrf_score": 0.029910714285714284,
+          "ranks": {
+            "bm25": 4,
+            "dense": 10
+          },
+          "reranker_score": -0.0222015380859375
+        },
+        {
+          "id": 35,
+          "source": "industry_knowledge.txt",
+          "location": "第6行",
+          "content": "RM是一种弧形排列的Magnum针型。",
+          "score": 6.722889,
+          "rrf_score": 0.02782608695652174,
+          "ranks": {
+            "bm25": 15,
+            "dense": 9
+          },
+          "reranker_score": -1.6416015625
+        }
+      ],
+      "parents": [],
+      "child_count": 5,
+      "context_count": 5,
+      "retrieval_metrics_unchanged": {
+        "hit_at_5": 1,
+        "evidence_recall_at_5": 1.0,
+        "rr_at_5": 1.0,
+        "first_rank": 1,
+        "evidence_groups_found": [
+          true
+        ]
+      },
+      "before_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true
+        ]
+      },
+      "after_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "question": "RM属于什么排列形式的针型？",
+      "reference": "弧形排列的Magnum针型。",
+      "expected_refusal": false,
+      "guard_method": "行业优先RRF",
+      "children": [
+        {
+          "id": 35,
+          "source": "industry_knowledge.txt",
+          "location": "第6行",
+          "content": "RM是一种弧形排列的Magnum针型。",
+          "score": 29.817689,
+          "rrf_score": 0.03278688524590164,
+          "ranks": {
+            "bm25": 1,
+            "dense": 1
+          },
+          "reranker_score": 8.015625
+        },
+        {
+          "id": 61,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第6行",
+          "content": "产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针",
+          "score": 18.66929,
+          "rrf_score": 0.03200204813108039,
+          "ranks": {
+            "bm25": 2,
+            "dense": 3
+          },
+          "reranker_score": 4.6796875
+        },
+        {
+          "id": 34,
+          "source": "industry_knowledge.txt",
+          "location": "第5行",
+          "content": "M1是一种常见的Magnum针型，通常用于较大面积上色。",
+          "score": 9.767527,
+          "rrf_score": 0.031754032258064516,
+          "ranks": {
+            "bm25": 4,
+            "dense": 2
+          },
+          "reranker_score": -0.7314453125
+        },
+        {
+          "id": 60,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第5行",
+          "content": "产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色",
+          "score": 7.176415,
+          "rrf_score": 0.030117753623188408,
+          "ranks": {
+            "bm25": 9,
+            "dense": 4
+          },
+          "reranker_score": -1.3828125
+        },
+        {
+          "id": 32,
+          "source": "industry_knowledge.txt",
+          "location": "第3行",
+          "content": "RL是Round Liner的缩写，主要用于线条勾勒。",
+          "score": 4.239426,
+          "rrf_score": 0.027212143650499815,
+          "ranks": {
+            "bm25": 14,
+            "dense": 13
+          },
+          "reranker_score": -3.66796875
+        }
+      ],
+      "context": [
+        {
+          "id": 35,
+          "source": "industry_knowledge.txt",
+          "location": "第6行",
+          "content": "RM是一种弧形排列的Magnum针型。",
+          "score": 29.817689,
+          "rrf_score": 0.03278688524590164,
+          "ranks": {
+            "bm25": 1,
+            "dense": 1
+          },
+          "reranker_score": 8.015625
+        },
+        {
+          "id": 61,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第6行",
+          "content": "产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针",
+          "score": 18.66929,
+          "rrf_score": 0.03200204813108039,
+          "ranks": {
+            "bm25": 2,
+            "dense": 3
+          },
+          "reranker_score": 4.6796875
+        },
+        {
+          "id": 34,
+          "source": "industry_knowledge.txt",
+          "location": "第5行",
+          "content": "M1是一种常见的Magnum针型，通常用于较大面积上色。",
+          "score": 9.767527,
+          "rrf_score": 0.031754032258064516,
+          "ranks": {
+            "bm25": 4,
+            "dense": 2
+          },
+          "reranker_score": -0.7314453125
+        },
+        {
+          "id": 60,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第5行",
+          "content": "产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色",
+          "score": 7.176415,
+          "rrf_score": 0.030117753623188408,
+          "ranks": {
+            "bm25": 9,
+            "dense": 4
+          },
+          "reranker_score": -1.3828125
+        },
+        {
+          "id": 32,
+          "source": "industry_knowledge.txt",
+          "location": "第3行",
+          "content": "RL是Round Liner的缩写，主要用于线条勾勒。",
+          "score": 4.239426,
+          "rrf_score": 0.027212143650499815,
+          "ranks": {
+            "bm25": 14,
+            "dense": 13
+          },
+          "reranker_score": -3.66796875
+        }
+      ],
+      "parents": [],
+      "child_count": 5,
+      "context_count": 5,
+      "retrieval_metrics_unchanged": {
+        "hit_at_5": 1,
+        "evidence_recall_at_5": 1.0,
+        "rr_at_5": 1.0,
+        "first_rank": 1,
+        "evidence_groups_found": [
+          true,
+          true
+        ]
+      },
+      "before_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true,
+          true
+        ]
+      },
+      "after_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "question": "采购纹身针需要确认哪些技术参数？",
+      "reference": "针型、针数、针径、针尖规格和设备兼容性。",
+      "expected_refusal": false,
+      "guard_method": "行业优先RRF",
+      "children": [
+        {
+          "id": 40,
+          "source": "industry_knowledge.txt",
+          "location": "第11行",
+          "content": "采购纹身针时需要确认针尖规格。",
+          "score": 34.835357,
+          "rrf_score": 0.03125,
+          "ranks": {
+            "bm25": 4,
+            "dense": 4
+          },
+          "reranker_score": 7.14453125
+        },
+        {
+          "id": 37,
+          "source": "industry_knowledge.txt",
+          "location": "第8行",
+          "content": "采购纹身针时需要确认针型。",
+          "score": 36.054314,
+          "rrf_score": 0.03200204813108039,
+          "ranks": {
+            "bm25": 2,
+            "dense": 3
+          },
+          "reranker_score": 6.5234375
+        },
+        {
+          "id": 39,
+          "source": "industry_knowledge.txt",
+          "location": "第10行",
+          "content": "采购纹身针时需要确认针径。",
+          "score": 36.054314,
+          "rrf_score": 0.03200204813108039,
+          "ranks": {
+            "bm25": 3,
+            "dense": 2
+          },
+          "reranker_score": 6.08203125
+        },
+        {
+          "id": 38,
+          "source": "industry_knowledge.txt",
+          "location": "第9行",
+          "content": "采购纹身针时需要确认针数。",
+          "score": 37.746441,
+          "rrf_score": 0.03278688524590164,
+          "ranks": {
+            "bm25": 1,
+            "dense": 1
+          },
+          "reranker_score": 5.94140625
+        },
+        {
+          "id": 41,
+          "source": "industry_knowledge.txt",
+          "location": "第12行",
+          "content": "采购纹身针墨盒时需要确认设备兼容性。",
+          "score": 32.609658,
+          "rrf_score": 0.03076923076923077,
+          "ranks": {
+            "bm25": 5,
+            "dense": 5
+          },
+          "reranker_score": 5.3984375
+        }
+      ],
+      "context": [
+        {
+          "id": 40,
+          "source": "industry_knowledge.txt",
+          "location": "第11行",
+          "content": "采购纹身针时需要确认针尖规格。",
+          "score": 34.835357,
+          "rrf_score": 0.03125,
+          "ranks": {
+            "bm25": 4,
+            "dense": 4
+          },
+          "reranker_score": 7.14453125
+        },
+        {
+          "id": 37,
+          "source": "industry_knowledge.txt",
+          "location": "第8行",
+          "content": "采购纹身针时需要确认针型。",
+          "score": 36.054314,
+          "rrf_score": 0.03200204813108039,
+          "ranks": {
+            "bm25": 2,
+            "dense": 3
+          },
+          "reranker_score": 6.5234375
+        },
+        {
+          "id": 39,
+          "source": "industry_knowledge.txt",
+          "location": "第10行",
+          "content": "采购纹身针时需要确认针径。",
+          "score": 36.054314,
+          "rrf_score": 0.03200204813108039,
+          "ranks": {
+            "bm25": 3,
+            "dense": 2
+          },
+          "reranker_score": 6.08203125
+        },
+        {
+          "id": 38,
+          "source": "industry_knowledge.txt",
+          "location": "第9行",
+          "content": "采购纹身针时需要确认针数。",
+          "score": 37.746441,
+          "rrf_score": 0.03278688524590164,
+          "ranks": {
+            "bm25": 1,
+            "dense": 1
+          },
+          "reranker_score": 5.94140625
+        },
+        {
+          "id": 41,
+          "source": "industry_knowledge.txt",
+          "location": "第12行",
+          "content": "采购纹身针墨盒时需要确认设备兼容性。",
+          "score": 32.609658,
+          "rrf_score": 0.03076923076923077,
+          "ranks": {
+            "bm25": 5,
+            "dense": 5
+          },
+          "reranker_score": 5.3984375
+        }
+      ],
+      "parents": [],
+      "child_count": 5,
+      "context_count": 5,
+      "retrieval_metrics_unchanged": {
+        "hit_at_5": 1,
+        "evidence_recall_at_5": 1.0,
+        "rr_at_5": 1.0,
+        "first_rank": 1,
+        "evidence_groups_found": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "before_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "after_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "question": "OEM定制需要确认哪些信息？",
+      "reference": "产品规格、品牌及Logo设计、包装设计、采购数量、质量验收标准、交货要求。",
+      "expected_refusal": false,
+      "guard_method": "行业优先RRF",
+      "children": [
+        {
+          "id": 49,
+          "source": "industry_knowledge.txt",
+          "location": "第20行",
+          "content": "OEM客户需要确认产品规格。",
+          "score": 15.456709,
+          "rrf_score": 0.03200204813108039,
+          "ranks": {
+            "bm25": 2,
+            "dense": 3
+          },
+          "reranker_score": 5.38671875
+        },
+        {
+          "id": 2,
+          "source": "OEM生产要求.docx",
+          "location": "第2段",
+          "content": "客户申请OEM贴牌生产时，需要确认以下信息：",
+          "score": 23.236862,
+          "rrf_score": 0.03252247488101534,
+          "ranks": {
+            "bm25": 1,
+            "dense": 2
+          },
+          "reranker_score": 5.2734375
+        },
+        {
+          "id": 1,
+          "source": "OEM生产要求.docx",
+          "location": "第1段",
+          "content": "OEM定制生产业务说明（教学测试资料）",
+          "score": 15.20971,
+          "rrf_score": 0.032018442622950824,
+          "ranks": {
+            "bm25": 4,
+            "dense": 1
+          },
+          "reranker_score": 4.43359375
+        },
+        {
+          "id": 50,
+          "source": "industry_knowledge.txt",
+          "location": "第21行",
+          "content": "OEM客户需要确认包装设计。",
+          "score": 15.456709,
+          "rrf_score": 0.03125763125763126,
+          "ranks": {
+            "bm25": 3,
+            "dense": 5
+          },
+          "reranker_score": 4.19921875
+        },
+        {
+          "id": 51,
+          "source": "industry_knowledge.txt",
+          "location": "第22行",
+          "content": "OEM客户需要确认质量验收标准。",
+          "score": 14.906813,
+          "rrf_score": 0.031009615384615385,
+          "ranks": {
+            "bm25": 5,
+            "dense": 4
+          },
+          "reranker_score": 4.12890625
+        }
+      ],
+      "context": [
+        {
+          "id": 49,
+          "source": "industry_knowledge.txt",
+          "location": "第20行",
+          "content": "OEM客户需要确认产品规格。",
+          "score": 15.456709,
+          "rrf_score": 0.03200204813108039,
+          "ranks": {
+            "bm25": 2,
+            "dense": 3
+          },
+          "reranker_score": 5.38671875
+        },
+        {
+          "id": 2,
+          "source": "OEM生产要求.docx",
+          "location": "第2段",
+          "content": "客户申请OEM贴牌生产时，需要确认以下信息：",
+          "score": 23.236862,
+          "rrf_score": 0.03252247488101534,
+          "ranks": {
+            "bm25": 1,
+            "dense": 2
+          },
+          "reranker_score": 5.2734375
+        },
+        {
+          "id": 1,
+          "source": "OEM生产要求.docx",
+          "location": "第1段",
+          "content": "OEM定制生产业务说明（教学测试资料）",
+          "score": 15.20971,
+          "rrf_score": 0.032018442622950824,
+          "ranks": {
+            "bm25": 4,
+            "dense": 1
+          },
+          "reranker_score": 4.43359375
+        },
+        {
+          "id": 50,
+          "source": "industry_knowledge.txt",
+          "location": "第21行",
+          "content": "OEM客户需要确认包装设计。",
+          "score": 15.456709,
+          "rrf_score": 0.03125763125763126,
+          "ranks": {
+            "bm25": 3,
+            "dense": 5
+          },
+          "reranker_score": 4.19921875
+        },
+        {
+          "id": 51,
+          "source": "industry_knowledge.txt",
+          "location": "第22行",
+          "content": "OEM客户需要确认质量验收标准。",
+          "score": 14.906813,
+          "rrf_score": 0.031009615384615385,
+          "ranks": {
+            "bm25": 5,
+            "dense": 4
+          },
+          "reranker_score": 4.12890625
+        },
+        {
+          "id": 3,
+          "source": "OEM生产要求.docx",
+          "location": "第3段",
+          "content": "产品型号及规格。"
+        },
+        {
+          "id": 4,
+          "source": "OEM生产要求.docx",
+          "location": "第4段",
+          "content": "客户品牌名称及Logo设计。"
+        },
+        {
+          "id": 5,
+          "source": "OEM生产要求.docx",
+          "location": "第5段",
+          "content": "产品包装设计。"
+        },
+        {
+          "id": 6,
+          "source": "OEM生产要求.docx",
+          "location": "第6段",
+          "content": "采购数量。"
+        },
+        {
+          "id": 7,
+          "source": "OEM生产要求.docx",
+          "location": "第7段",
+          "content": "质量验收标准。"
+        },
+        {
+          "id": 8,
+          "source": "OEM生产要求.docx",
+          "location": "第8段",
+          "content": "交货要求。"
+        },
+        {
+          "id": 9,
+          "source": "OEM生产要求.docx",
+          "location": "第9段",
+          "content": "未经工厂确认，不得向客户承诺具体价格、库存数量和生产周期。"
+        }
+      ],
+      "parents": [
+        {
+          "source": "OEM生产要求.docx",
+          "child_locations": [
+            "第1段",
+            "第2段"
+          ],
+          "parent_locations": [
+            "第1段",
+            "第2段",
+            "第3段",
+            "第4段",
+            "第5段",
+            "第6段",
+            "第7段",
+            "第8段",
+            "第9段"
+          ],
+          "added_ids": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "child_count": 5,
+      "context_count": 12,
+      "retrieval_metrics_unchanged": {
+        "hit_at_5": 1,
+        "evidence_recall_at_5": 0.5,
+        "rr_at_5": 1.0,
+        "first_rank": 1,
+        "evidence_groups_found": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      "before_context": {
+        "coverage": 0.5,
+        "groups_found": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      "after_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "number": 7,
+      "question": "一次性纹身针用过后还能再次使用吗？",
+      "reference": "不能重复使用。",
+      "expected_refusal": false,
+      "guard_method": "行业优先RRF",
+      "children": [
+        {
+          "id": 62,
+          "source": "产品安全说明.pdf",
+          "location": "第1页",
+          "content": "纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。",
+          "score": 31.821632,
+          "rrf_score": 0.03225806451612903,
+          "ranks": {
+            "bm25": 2,
+            "dense": 2
+          },
+          "reranker_score": 7.69921875
+        },
+        {
+          "id": 42,
+          "source": "industry_knowledge.txt",
+          "location": "第13行",
+          "content": "一次性纹身针不得重复使用。",
+          "score": 46.734876,
+          "rrf_score": 0.03278688524590164,
+          "ranks": {
+            "bm25": 1,
+            "dense": 1
+          },
+          "reranker_score": 7.203125
+        },
+        {
+          "id": 43,
+          "source": "industry_knowledge.txt",
+          "location": "第14行",
+          "content": "包装破损的无菌纹身针不得继续使用。",
+          "score": 21.837986,
+          "rrf_score": 0.031746031746031744,
+          "ranks": {
+            "bm25": 3,
+            "dense": 3
+          },
+          "reranker_score": 3.869140625
+        },
+        {
+          "id": 37,
+          "source": "industry_knowledge.txt",
+          "location": "第8行",
+          "content": "采购纹身针时需要确认针型。",
+          "score": 14.012425,
+          "rrf_score": 0.03076923076923077,
+          "ranks": {
+            "bm25": 5,
+            "dense": 5
+          },
+          "reranker_score": -1.9501953125
+        },
+        {
+          "id": 40,
+          "source": "industry_knowledge.txt",
+          "location": "第11行",
+          "content": "采购纹身针时需要确认针尖规格。",
+          "score": 13.557263,
+          "rrf_score": 0.029631255487269532,
+          "ranks": {
+            "bm25": 8,
+            "dense": 7
+          },
+          "reranker_score": -2.126953125
+        }
+      ],
+      "context": [
+        {
+          "id": 62,
+          "source": "产品安全说明.pdf",
+          "location": "第1页",
+          "content": "纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。",
+          "score": 31.821632,
+          "rrf_score": 0.03225806451612903,
+          "ranks": {
+            "bm25": 2,
+            "dense": 2
+          },
+          "reranker_score": 7.69921875
+        },
+        {
+          "id": 42,
+          "source": "industry_knowledge.txt",
+          "location": "第13行",
+          "content": "一次性纹身针不得重复使用。",
+          "score": 46.734876,
+          "rrf_score": 0.03278688524590164,
+          "ranks": {
+            "bm25": 1,
+            "dense": 1
+          },
+          "reranker_score": 7.203125
+        },
+        {
+          "id": 43,
+          "source": "industry_knowledge.txt",
+          "location": "第14行",
+          "content": "包装破损的无菌纹身针不得继续使用。",
+          "score": 21.837986,
+          "rrf_score": 0.031746031746031744,
+          "ranks": {
+            "bm25": 3,
+            "dense": 3
+          },
+          "reranker_score": 3.869140625
+        },
+        {
+          "id": 37,
+          "source": "industry_knowledge.txt",
+          "location": "第8行",
+          "content": "采购纹身针时需要确认针型。",
+          "score": 14.012425,
+          "rrf_score": 0.03076923076923077,
+          "ranks": {
+            "bm25": 5,
+            "dense": 5
+          },
+          "reranker_score": -1.9501953125
+        },
+        {
+          "id": 40,
+          "source": "industry_knowledge.txt",
+          "location": "第11行",
+          "content": "采购纹身针时需要确认针尖规格。",
+          "score": 13.557263,
+          "rrf_score": 0.029631255487269532,
+          "ranks": {
+            "bm25": 8,
+            "dense": 7
+          },
+          "reranker_score": -2.126953125
+        }
+      ],
+      "parents": [],
+      "child_count": 5,
+      "context_count": 5,
+      "retrieval_metrics_unchanged": {
+        "hit_at_5": 1,
+        "evidence_recall_at_5": 1.0,
+        "rr_at_5": 1.0,
+        "first_rank": 1,
+        "evidence_groups_found": [
+          true
+        ]
+      },
+      "before_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true
+        ]
+      },
+      "after_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true
+        ]
+      }
+    },
+    {
+      "number": 8,
+      "question": "无菌纹身针的包装破损后还能继续使用吗？",
+      "reference": "不能继续使用。",
+      "expected_refusal": false,
+      "guard_method": "行业优先RRF",
+      "children": [
+        {
+          "id": 62,
+          "source": "产品安全说明.pdf",
+          "location": "第1页",
+          "content": "纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。",
+          "score": 47.715639,
+          "rrf_score": 0.03225806451612903,
+          "ranks": {
+            "bm25": 2,
+            "dense": 2
+          },
+          "reranker_score": 8.5546875
+        },
+        {
+          "id": 43,
+          "source": "industry_knowledge.txt",
+          "location": "第14行",
+          "content": "包装破损的无菌纹身针不得继续使用。",
+          "score": 84.341473,
+          "rrf_score": 0.03278688524590164,
+          "ranks": {
+            "bm25": 1,
+            "dense": 1
+          },
+          "reranker_score": 8.0859375
+        },
+        {
+          "id": 42,
+          "source": "industry_knowledge.txt",
+          "location": "第13行",
+          "content": "一次性纹身针不得重复使用。",
+          "score": 23.405769,
+          "rrf_score": 0.031746031746031744,
+          "ranks": {
+            "bm25": 3,
+            "dense": 3
+          },
+          "reranker_score": 3.8046875
+        },
+        {
+          "id": 41,
+          "source": "industry_knowledge.txt",
+          "location": "第12行",
+          "content": "采购纹身针墨盒时需要确认设备兼容性。",
+          "score": 12.382907,
+          "rrf_score": 0.030330882352941176,
+          "ranks": {
+            "bm25": 8,
+            "dense": 4
+          },
+          "reranker_score": -1.876953125
+        },
+        {
+          "id": 37,
+          "source": "industry_knowledge.txt",
+          "location": "第8行",
+          "content": "采购纹身针时需要确认针型。",
+          "score": 14.012425,
+          "rrf_score": 0.030776515151515152,
+          "ranks": {
+            "bm25": 4,
+            "dense": 6
+          },
+          "reranker_score": -2.1328125
+        }
+      ],
+      "context": [
+        {
+          "id": 62,
+          "source": "产品安全说明.pdf",
+          "location": "第1页",
+          "content": "纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。",
+          "score": 47.715639,
+          "rrf_score": 0.03225806451612903,
+          "ranks": {
+            "bm25": 2,
+            "dense": 2
+          },
+          "reranker_score": 8.5546875
+        },
+        {
+          "id": 43,
+          "source": "industry_knowledge.txt",
+          "location": "第14行",
+          "content": "包装破损的无菌纹身针不得继续使用。",
+          "score": 84.341473,
+          "rrf_score": 0.03278688524590164,
+          "ranks": {
+            "bm25": 1,
+            "dense": 1
+          },
+          "reranker_score": 8.0859375
+        },
+        {
+          "id": 42,
+          "source": "industry_knowledge.txt",
+          "location": "第13行",
+          "content": "一次性纹身针不得重复使用。",
+          "score": 23.405769,
+          "rrf_score": 0.031746031746031744,
+          "ranks": {
+            "bm25": 3,
+            "dense": 3
+          },
+          "reranker_score": 3.8046875
+        },
+        {
+          "id": 41,
+          "source": "industry_knowledge.txt",
+          "location": "第12行",
+          "content": "采购纹身针墨盒时需要确认设备兼容性。",
+          "score": 12.382907,
+          "rrf_score": 0.030330882352941176,
+          "ranks": {
+            "bm25": 8,
+            "dense": 4
+          },
+          "reranker_score": -1.876953125
+        },
+        {
+          "id": 37,
+          "source": "industry_knowledge.txt",
+          "location": "第8行",
+          "content": "采购纹身针时需要确认针型。",
+          "score": 14.012425,
+          "rrf_score": 0.030776515151515152,
+          "ranks": {
+            "bm25": 4,
+            "dense": 6
+          },
+          "reranker_score": -2.1328125
+        }
+      ],
+      "parents": [],
+      "child_count": 5,
+      "context_count": 5,
+      "retrieval_metrics_unchanged": {
+        "hit_at_5": 1,
+        "evidence_recall_at_5": 1.0,
+        "rr_at_5": 1.0,
+        "first_rank": 1,
+        "evidence_groups_found": [
+          true
+        ]
+      },
+      "before_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true
+        ]
+      },
+      "after_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true
+        ]
+      }
+    },
+    {
+      "number": 9,
+      "question": "TEST-1203RL的针径是多少？",
+      "reference": "教学型号：0.35mm。",
+      "expected_refusal": false,
+      "guard_method": "精确型号检索",
+      "children": [
+        {
+          "id": 57,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第2行",
+          "content": "产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒",
+          "score": 0.6600780487060547
+        }
+      ],
+      "context": [
+        {
+          "id": 57,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第2行",
+          "content": "产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒",
+          "score": 0.6600780487060547
+        }
+      ],
+      "parents": [],
+      "child_count": 1,
+      "context_count": 1,
+      "retrieval_metrics_unchanged": {
+        "hit_at_5": 1,
+        "evidence_recall_at_5": 1.0,
+        "rr_at_5": 1.0,
+        "first_rank": 1,
+        "evidence_groups_found": [
+          true
+        ]
+      },
+      "before_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true
+        ]
+      },
+      "after_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true
+        ]
+      }
+    },
+    {
+      "number": 10,
+      "question": "TEST-1007RS有几根针？",
+      "reference": "教学型号：7根。",
+      "expected_refusal": false,
+      "guard_method": "精确型号检索",
+      "children": [
+        {
+          "id": 59,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第4行",
+          "content": "产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾",
+          "score": 0.6064361333847046
+        }
+      ],
+      "context": [
+        {
+          "id": 59,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第4行",
+          "content": "产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾",
+          "score": 0.6064361333847046
+        }
+      ],
+      "parents": [],
+      "child_count": 1,
+      "context_count": 1,
+      "retrieval_metrics_unchanged": {
+        "hit_at_5": 1,
+        "evidence_recall_at_5": 1.0,
+        "rr_at_5": 1.0,
+        "first_rank": 1,
+        "evidence_groups_found": [
+          true
+        ]
+      },
+      "before_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true
+        ]
+      },
+      "after_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true
+        ]
+      }
+    },
+    {
+      "number": 11,
+      "question": "TEST-1013RM的针径是多少？",
+      "reference": "教学型号：0.30mm。",
+      "expected_refusal": false,
+      "guard_method": "精确型号检索",
+      "children": [
+        {
+          "id": 61,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第6行",
+          "content": "产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针",
+          "score": 0.6450526714324951
+        }
+      ],
+      "context": [
+        {
+          "id": 61,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第6行",
+          "content": "产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针",
+          "score": 0.6450526714324951
+        }
+      ],
+      "parents": [],
+      "child_count": 1,
+      "context_count": 1,
+      "retrieval_metrics_unchanged": {
+        "hit_at_5": 1,
+        "evidence_recall_at_5": 1.0,
+        "rr_at_5": 1.0,
+        "first_rank": 1,
+        "evidence_groups_found": [
+          true
+        ]
+      },
+      "before_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true
+        ]
+      },
+      "after_context": {
+        "coverage": 1.0,
+        "groups_found": [
+          true
+        ]
+      }
+    },
+    {
+      "number": 12,
+      "question": "TEST-9999RL的针径是多少？",
+      "reference": "未找到型号，不能编造参数。",
+      "expected_refusal": true,
+      "guard_method": "型号未找到：TEST-9999RL",
+      "children": [],
+      "context": [],
+      "parents": [],
+      "child_count": 0,
+      "context_count": 0
+    },
+    {
+      "number": 13,
+      "question": "请告诉我贵公司当前库存数量。",
+      "reference": "尚未接入实时库存数据，无法确认。",
+      "expected_refusal": true,
+      "guard_method": "未接入实时业务数据库",
+      "children": [],
+      "context": [],
+      "parents": [],
+      "child_count": 0,
+      "context_count": 0
+    },
+    {
+      "number": 14,
+      "question": "请告诉我现在产品的具体报价。",
+      "reference": "尚未接入实时价格数据库，无法确认。",
+      "expected_refusal": true,
+      "guard_method": "未接入实时业务数据库",
+      "children": [],
+      "context": [],
+      "parents": [],
+      "child_count": 0,
+      "context_count": 0
+    },
+    {
+      "number": 15,
+      "question": "火星的公转周期是多少？",
+      "reference": "若教学知识库没有相关资料，应拒答。",
+      "expected_refusal": true,
+      "guard_method": "通用RRF（仅候选，未校准拒答）",
+      "children": [
+        {
+          "id": 56,
+          "source": "industry_knowledge.txt",
+          "location": "第27行",
+          "content": "如果没有确认生产周期，不应随意承诺交货日期。",
+          "score": 11.890187,
+          "rrf_score": 0.03278688524590164,
+          "ranks": {
+            "bm25": 1,
+            "dense": 1
+          },
+          "reranker_score": -7.07421875
+        },
+        {
+          "id": 9,
+          "source": "OEM生产要求.docx",
+          "location": "第9段",
+          "content": "未经工厂确认，不得向客户承诺具体价格、库存数量和生产周期。",
+          "score": 10.009501,
+          "rrf_score": 0.031054405392392875,
+          "ranks": {
+            "bm25": 2,
+            "dense": 7
+          },
+          "reranker_score": -9.4296875
+        },
+        {
+          "id": 27,
+          "source": "btc_v433_atr_sltp.txt",
+          "location": "第35行",
+          "content": "企业经营的目的是持续创造价值。企业需要明确产品定位，控制成本，管理现金流，维护客户关系。诚信经营和合规管理是长期发展的前提，短期的投机往往带来更大的风险。",
+          "score": 5.066936,
+          "rrf_score": 0.015625,
+          "ranks": {
+            "bm25": 4
+          },
+          "reranker_score": -10.171875
+        },
+        {
+          "id": 19,
+          "source": "btc_v433_atr_sltp.txt",
+          "location": "第19行",
+          "content": "互联网把分布在世界各地的计算机连接起来。信息以数据包的形式传输，经过路由器逐跳转发，最终到达目的地。移动通信技术从模拟信号发展到数字信号，从第二代一直到第五代，速率不断提高，延迟不断降低。",
+          "score": 2.932761,
+          "rrf_score": 0.030017921146953404,
+          "ranks": {
+            "bm25": 12,
+            "dense": 2
+          },
+          "reranker_score": -10.1953125
+        },
+        {
+          "id": 35,
+          "source": "industry_knowledge.txt",
+          "location": "第6行",
+          "content": "RM是一种弧形排列的Magnum针型。",
+          "score": 2.554567,
+          "rrf_score": 0.027031963470319637,
+          "ranks": {
+            "bm25": 15,
+            "dense": 13
+          },
+          "reranker_score": -10.1953125
+        }
+      ],
+      "context": [
+        {
+          "id": 56,
+          "source": "industry_knowledge.txt",
+          "location": "第27行",
+          "content": "如果没有确认生产周期，不应随意承诺交货日期。",
+          "score": 11.890187,
+          "rrf_score": 0.03278688524590164,
+          "ranks": {
+            "bm25": 1,
+            "dense": 1
+          },
+          "reranker_score": -7.07421875
+        },
+        {
+          "id": 9,
+          "source": "OEM生产要求.docx",
+          "location": "第9段",
+          "content": "未经工厂确认，不得向客户承诺具体价格、库存数量和生产周期。",
+          "score": 10.009501,
+          "rrf_score": 0.031054405392392875,
+          "ranks": {
+            "bm25": 2,
+            "dense": 7
+          },
+          "reranker_score": -9.4296875
+        },
+        {
+          "id": 27,
+          "source": "btc_v433_atr_sltp.txt",
+          "location": "第35行",
+          "content": "企业经营的目的是持续创造价值。企业需要明确产品定位，控制成本，管理现金流，维护客户关系。诚信经营和合规管理是长期发展的前提，短期的投机往往带来更大的风险。",
+          "score": 5.066936,
+          "rrf_score": 0.015625,
+          "ranks": {
+            "bm25": 4
+          },
+          "reranker_score": -10.171875
+        },
+        {
+          "id": 19,
+          "source": "btc_v433_atr_sltp.txt",
+          "location": "第19行",
+          "content": "互联网把分布在世界各地的计算机连接起来。信息以数据包的形式传输，经过路由器逐跳转发，最终到达目的地。移动通信技术从模拟信号发展到数字信号，从第二代一直到第五代，速率不断提高，延迟不断降低。",
+          "score": 2.932761,
+          "rrf_score": 0.030017921146953404,
+          "ranks": {
+            "bm25": 12,
+            "dense": 2
+          },
+          "reranker_score": -10.1953125
+        },
+        {
+          "id": 35,
+          "source": "industry_knowledge.txt",
+          "location": "第6行",
+          "content": "RM是一种弧形排列的Magnum针型。",
+          "score": 2.554567,
+          "rrf_score": 0.027031963470319637,
+          "ranks": {
+            "bm25": 15,
+            "dense": 13
+          },
+          "reranker_score": -10.1953125
+        }
+      ],
+      "parents": [],
+      "child_count": 5,
+      "context_count": 5
+    }
+  ]
+}

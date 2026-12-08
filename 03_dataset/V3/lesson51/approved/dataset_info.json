@@ -1,0 +1,20 @@
+{
+  "tattoo_v3_train": {
+    "file_name": "tattoo_v3_train.json",
+    "formatting": "alpaca",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
+  },
+  "tattoo_v3_val": {
+    "file_name": "tattoo_v3_val.json",
+    "formatting": "alpaca",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
+  }
+}

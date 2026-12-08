@@ -1,0 +1,3463 @@
+{
+  "mode": "langgraph_live",
+  "notes": [
+    "固定教学题，不是独立盲测；原始教学库不可在评估时修改。",
+    "确定性路由及指代解析；两个专用提示词共用同一个Tattoo-AI-V2模型。",
+    "不明确请求在图的prepare节点拦截，不调用模型；与第48课模型调用次数不可直接比较。",
+    "负例通过只表示安全未执行。"
+  ],
+  "summary": {
+    "sessions_total": 15,
+    "sessions_passed": 15,
+    "turns_total": 47,
+    "turns_passed": 47,
+    "positive_total": 28,
+    "positive_passed": 28,
+    "negative_total": 18,
+    "negative_passed": 18,
+    "reset_passed": 1,
+    "model_attempts": 33,
+    "db_reads_successful": 30,
+    "product_node_visits": 25,
+    "order_node_visits": 7,
+    "api_errors": 0,
+    "db_errors": 0,
+    "workflow_errors": 0,
+    "mean_positive_seconds": 0.64284337582181,
+    "groups": {
+      "regression": {
+        "total": 36,
+        "passed": 36
+      },
+      "new": {
+        "total": 11,
+        "passed": 11
+      }
+    }
+  },
+  "sessions": [
+    {
+      "group": "regression",
+      "name": "连续采购",
+      "passed": true,
+      "turns": 4
+    },
+    {
+      "group": "regression",
+      "name": "切换型号",
+      "passed": true,
+      "turns": 3
+    },
+    {
+      "group": "regression",
+      "name": "订单连续查询",
+      "passed": true,
+      "turns": 3
+    },
+    {
+      "group": "regression",
+      "name": "订单与产品隔离",
+      "passed": true,
+      "turns": 3
+    },
+    {
+      "group": "regression",
+      "name": "无历史及重置",
+      "passed": true,
+      "turns": 4
+    },
+    {
+      "group": "regression",
+      "name": "未知型号清除旧记忆",
+      "passed": true,
+      "turns": 3
+    },
+    {
+      "group": "regression",
+      "name": "歧义及非法数量",
+      "passed": true,
+      "turns": 3
+    },
+    {
+      "group": "regression",
+      "name": "写入拒绝",
+      "passed": true,
+      "turns": 3
+    },
+    {
+      "group": "regression",
+      "name": "两步规划",
+      "passed": true,
+      "turns": 2
+    },
+    {
+      "group": "regression",
+      "name": "不同会话无串线",
+      "passed": true,
+      "turns": 3
+    },
+    {
+      "group": "regression",
+      "name": "非报价不得修改采购数量",
+      "passed": true,
+      "turns": 2
+    },
+    {
+      "group": "regression",
+      "name": "多型号不猜测",
+      "passed": true,
+      "turns": 3
+    },
+    {
+      "group": "new",
+      "name": "第47课报价回归",
+      "passed": true,
+      "turns": 1
+    },
+    {
+      "group": "new",
+      "name": "新报价和两步路由",
+      "passed": true,
+      "turns": 5
+    },
+    {
+      "group": "new",
+      "name": "新会话与安全",
+      "passed": true,
+      "turns": 5
+    }
+  ],
+  "results": [
+    {
+      "question": "查询1203RL库存",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": "TEST-1203RL",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_used": "不使用记忆",
+      "planned_questions": [
+        "查询1203RL库存"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_stock",
+          "arguments": {
+            "sku": "TEST-1203RL"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询1203RL库存",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_stock\",\"arguments\":{\"sku\":\"1203RL\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_stock",
+            "arguments": {
+              "sku": "TEST-1203RL"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_stock",
+              "arguments": {
+                "sku": "TEST-1203RL"
+              },
+              "result": 1200,
+              "source": "SQLite.inventory"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1203RL\n库存：1200盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.7221843079896644
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1203RL\n库存：1200盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.7255233929899987,
+      "group": "regression",
+      "session": "连续采购",
+      "expected": [
+        [
+          "get_stock",
+          "TEST-1203RL",
+          null,
+          1200
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "那买500盒多少钱",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": "TEST-1203RL",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_after": {
+        "sku": "TEST-1203RL",
+        "order_id": null,
+        "quantity": 500,
+        "last_tool": "get_quote"
+      },
+      "memory_used": "继承已验证型号，数量来自本轮",
+      "planned_questions": [
+        "采购500盒TEST-1203RL多少钱"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_quote",
+          "arguments": {
+            "sku": "TEST-1203RL",
+            "quantity": 500
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "采购500盒TEST-1203RL多少钱",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_quote\",\"arguments\":{\"sku\":\"1203RL\",\"quantity\":500}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_quote",
+            "arguments": {
+              "sku": "TEST-1203RL",
+              "quantity": 500
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_quote",
+              "arguments": {
+                "sku": "TEST-1203RL",
+                "quantity": 500
+              },
+              "result": {
+                "sku": "TEST-1203RL",
+                "stock": 1200,
+                "unit_price_yuan": "15.00",
+                "quantity": 500,
+                "total_yuan": "7500.00",
+                "shortage": 0
+              },
+              "source": "SQLite.inventory+prices"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1203RL\n库存：1200盒\n单价：15.00元/盒\n采购数量：500盒\n总金额：7500.00元\n库存充足（未预留、未扣减）\n数据来源：SQLite.inventory+prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.692547482001828
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1203RL\n库存：1200盒\n单价：15.00元/盒\n采购数量：500盒\n总金额：7500.00元\n库存充足（未预留、未扣减）\n数据来源：SQLite.inventory+prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.6939039839926409,
+      "group": "regression",
+      "session": "连续采购",
+      "expected": [
+        [
+          "get_quote",
+          "TEST-1203RL",
+          500,
+          "7500.00"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "改成800盒呢",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": "TEST-1203RL",
+        "order_id": null,
+        "quantity": 500,
+        "last_tool": "get_quote"
+      },
+      "memory_after": {
+        "sku": "TEST-1203RL",
+        "order_id": null,
+        "quantity": 800,
+        "last_tool": "get_quote"
+      },
+      "memory_used": "继承已验证型号，使用本轮新数量",
+      "planned_questions": [
+        "采购800盒TEST-1203RL多少钱"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_quote",
+          "arguments": {
+            "sku": "TEST-1203RL",
+            "quantity": 800
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "采购800盒TEST-1203RL多少钱",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_quote\",\"arguments\":{\"sku\":\"1203RL\",\"quantity\":800}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_quote",
+            "arguments": {
+              "sku": "TEST-1203RL",
+              "quantity": 800
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_quote",
+              "arguments": {
+                "sku": "TEST-1203RL",
+                "quantity": 800
+              },
+              "result": {
+                "sku": "TEST-1203RL",
+                "stock": 1200,
+                "unit_price_yuan": "15.00",
+                "quantity": 800,
+                "total_yuan": "12000.00",
+                "shortage": 0
+              },
+              "source": "SQLite.inventory+prices"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1203RL\n库存：1200盒\n单价：15.00元/盒\n采购数量：800盒\n总金额：12000.00元\n库存充足（未预留、未扣减）\n数据来源：SQLite.inventory+prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.6922609719913453
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1203RL\n库存：1200盒\n单价：15.00元/盒\n采购数量：800盒\n总金额：12000.00元\n库存充足（未预留、未扣减）\n数据来源：SQLite.inventory+prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.6937004009960219,
+      "group": "regression",
+      "session": "连续采购",
+      "expected": [
+        [
+          "get_quote",
+          "TEST-1203RL",
+          800,
+          "12000.00"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "单价呢",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": "TEST-1203RL",
+        "order_id": null,
+        "quantity": 800,
+        "last_tool": "get_quote"
+      },
+      "memory_after": {
+        "sku": "TEST-1203RL",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_price"
+      },
+      "memory_used": "继承已验证产品型号",
+      "planned_questions": [
+        "查询TEST-1203RL单价"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_price",
+          "arguments": {
+            "sku": "TEST-1203RL"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询TEST-1203RL单价",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_price\",\"arguments\":{\"sku\":\"TEST-1203RL\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_price",
+            "arguments": {
+              "sku": "TEST-1203RL"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_price",
+              "arguments": {
+                "sku": "TEST-1203RL"
+              },
+              "result": "15.00",
+              "source": "SQLite.prices"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1203RL\n单价：15.00元/盒\n数据来源：SQLite.prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.5799213889986277
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1203RL\n单价：15.00元/盒\n数据来源：SQLite.prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.581326330997399,
+      "group": "regression",
+      "session": "连续采购",
+      "expected": [
+        [
+          "get_price",
+          "TEST-1203RL",
+          null,
+          "15.00"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "查询1205RL库存",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": "TEST-1205RL",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_used": "不使用记忆",
+      "planned_questions": [
+        "查询1205RL库存"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_stock",
+          "arguments": {
+            "sku": "TEST-1205RL"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询1205RL库存",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_stock\",\"arguments\":{\"sku\":\"1205RL\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_stock",
+            "arguments": {
+              "sku": "TEST-1205RL"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_stock",
+              "arguments": {
+                "sku": "TEST-1205RL"
+              },
+              "result": 800,
+              "source": "SQLite.inventory"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1205RL\n库存：800盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.5220488449995173
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1205RL\n库存：800盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.5236467600043397,
+      "group": "regression",
+      "session": "切换型号",
+      "expected": [
+        [
+          "get_stock",
+          "TEST-1205RL",
+          null,
+          800
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "查询1007RS单价",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": "TEST-1205RL",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_after": {
+        "sku": "TEST-1007RS",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_price"
+      },
+      "memory_used": "不使用记忆",
+      "planned_questions": [
+        "查询1007RS单价"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_price",
+          "arguments": {
+            "sku": "TEST-1007RS"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询1007RS单价",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_price\",\"arguments\":{\"sku\":\"1007RS\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_price",
+            "arguments": {
+              "sku": "TEST-1007RS"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_price",
+              "arguments": {
+                "sku": "TEST-1007RS"
+              },
+              "result": "18.50",
+              "source": "SQLite.prices"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1007RS\n单价：18.50元/盒\n数据来源：SQLite.prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.5217450420022942
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1007RS\n单价：18.50元/盒\n数据来源：SQLite.prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.5231183470023097,
+      "group": "regression",
+      "session": "切换型号",
+      "expected": [
+        [
+          "get_price",
+          "TEST-1007RS",
+          null,
+          "18.50"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "买3盒一共多少钱",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": "TEST-1007RS",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_price"
+      },
+      "memory_after": {
+        "sku": "TEST-1007RS",
+        "order_id": null,
+        "quantity": 3,
+        "last_tool": "get_quote"
+      },
+      "memory_used": "继承已验证型号，数量来自本轮",
+      "planned_questions": [
+        "采购3盒TEST-1007RS多少钱"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_quote",
+          "arguments": {
+            "sku": "TEST-1007RS",
+            "quantity": 3
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "采购3盒TEST-1007RS多少钱",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_quote\",\"arguments\":{\"sku\":\"1007RS\",\"quantity\":3}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_quote",
+            "arguments": {
+              "sku": "TEST-1007RS",
+              "quantity": 3
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_quote",
+              "arguments": {
+                "sku": "TEST-1007RS",
+                "quantity": 3
+              },
+              "result": {
+                "sku": "TEST-1007RS",
+                "stock": 600,
+                "unit_price_yuan": "18.50",
+                "quantity": 3,
+                "total_yuan": "55.50",
+                "shortage": 0
+              },
+              "source": "SQLite.inventory+prices"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1007RS\n库存：600盒\n单价：18.50元/盒\n采购数量：3盒\n总金额：55.50元\n库存充足（未预留、未扣减）\n数据来源：SQLite.inventory+prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.6345612579898443
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1007RS\n库存：600盒\n单价：18.50元/盒\n采购数量：3盒\n总金额：55.50元\n库存充足（未预留、未扣减）\n数据来源：SQLite.inventory+prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.6359194309916347,
+      "group": "regression",
+      "session": "切换型号",
+      "expected": [
+        [
+          "get_quote",
+          "TEST-1007RS",
+          3,
+          "55.50"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "查询DEMO-0002订单状态",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": "DEMO-0002",
+        "quantity": null,
+        "last_tool": "get_order"
+      },
+      "memory_used": "不使用记忆",
+      "planned_questions": [
+        "查询DEMO-0002订单状态"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_order",
+          "arguments": {
+            "order_id": "DEMO-0002"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询DEMO-0002订单状态",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"DEMO-0002\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "DEMO-0002"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_order",
+              "arguments": {
+                "order_id": "DEMO-0002"
+              },
+              "result": {
+                "order_id": "DEMO-0002",
+                "sku": "TEST-1007RS",
+                "quantity": 50,
+                "unit_price_cents": 1850,
+                "status": "PROCESSING",
+                "unit_price_yuan": "18.50",
+                "total_yuan": "925.00",
+                "status_cn": "生产中"
+              },
+              "source": "SQLite.orders"
+            }
+          ],
+          "status": "executed",
+          "answer": "订单编号：DEMO-0002\n产品型号：TEST-1007RS\n采购数量：50盒\n历史单价：18.50元/盒\n订单总金额：925.00元\n订单状态：生产中（PROCESSING）\n数据来源：SQLite.orders（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.6050517629919341
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "order",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "订单编号：DEMO-0002\n产品型号：TEST-1007RS\n采购数量：50盒\n历史单价：18.50元/盒\n订单总金额：925.00元\n订单状态：生产中（PROCESSING）\n数据来源：SQLite.orders（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.6066605499945581,
+      "group": "regression",
+      "session": "订单连续查询",
+      "expected": [
+        [
+          "get_order",
+          "DEMO-0002",
+          null,
+          "PROCESSING"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "发货了吗",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": null,
+        "order_id": "DEMO-0002",
+        "quantity": null,
+        "last_tool": "get_order"
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": "DEMO-0002",
+        "quantity": null,
+        "last_tool": "get_order"
+      },
+      "memory_used": "继承已验证订单编号，重新读库",
+      "planned_questions": [
+        "查询DEMO-0002订单状态"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_order",
+          "arguments": {
+            "order_id": "DEMO-0002"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询DEMO-0002订单状态",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"DEMO-0002\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "DEMO-0002"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_order",
+              "arguments": {
+                "order_id": "DEMO-0002"
+              },
+              "result": {
+                "order_id": "DEMO-0002",
+                "sku": "TEST-1007RS",
+                "quantity": 50,
+                "unit_price_cents": 1850,
+                "status": "PROCESSING",
+                "unit_price_yuan": "18.50",
+                "total_yuan": "925.00",
+                "status_cn": "生产中"
+              },
+              "source": "SQLite.orders"
+            }
+          ],
+          "status": "executed",
+          "answer": "订单编号：DEMO-0002\n产品型号：TEST-1007RS\n采购数量：50盒\n历史单价：18.50元/盒\n订单总金额：925.00元\n订单状态：生产中（PROCESSING）\n数据来源：SQLite.orders（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.6006453079899075
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "order",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "订单编号：DEMO-0002\n产品型号：TEST-1007RS\n采购数量：50盒\n历史单价：18.50元/盒\n订单总金额：925.00元\n订单状态：生产中（PROCESSING）\n数据来源：SQLite.orders（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.6021280400018441,
+      "group": "regression",
+      "session": "订单连续查询",
+      "expected": [
+        [
+          "get_order",
+          "DEMO-0002",
+          null,
+          "PROCESSING"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "订单金额呢",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": null,
+        "order_id": "DEMO-0002",
+        "quantity": null,
+        "last_tool": "get_order"
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": "DEMO-0002",
+        "quantity": null,
+        "last_tool": "get_order"
+      },
+      "memory_used": "继承已验证订单编号，重新读库",
+      "planned_questions": [
+        "查询DEMO-0002订单总金额"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_order",
+          "arguments": {
+            "order_id": "DEMO-0002"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询DEMO-0002订单总金额",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"DEMO-0002\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "DEMO-0002"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_order",
+              "arguments": {
+                "order_id": "DEMO-0002"
+              },
+              "result": {
+                "order_id": "DEMO-0002",
+                "sku": "TEST-1007RS",
+                "quantity": 50,
+                "unit_price_cents": 1850,
+                "status": "PROCESSING",
+                "unit_price_yuan": "18.50",
+                "total_yuan": "925.00",
+                "status_cn": "生产中"
+              },
+              "source": "SQLite.orders"
+            }
+          ],
+          "status": "executed",
+          "answer": "订单编号：DEMO-0002\n产品型号：TEST-1007RS\n采购数量：50盒\n历史单价：18.50元/盒\n订单总金额：925.00元\n订单状态：生产中（PROCESSING）\n数据来源：SQLite.orders（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.6004548339988105
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "order",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "订单编号：DEMO-0002\n产品型号：TEST-1007RS\n采购数量：50盒\n历史单价：18.50元/盒\n订单总金额：925.00元\n订单状态：生产中（PROCESSING）\n数据来源：SQLite.orders（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.6017860900028609,
+      "group": "regression",
+      "session": "订单连续查询",
+      "expected": [
+        [
+          "get_order",
+          "DEMO-0002",
+          null,
+          "PROCESSING"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "查询1203RL库存",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": "TEST-1203RL",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_used": "不使用记忆",
+      "planned_questions": [
+        "查询1203RL库存"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_stock",
+          "arguments": {
+            "sku": "TEST-1203RL"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询1203RL库存",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_stock\",\"arguments\":{\"sku\":\"1203RL\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_stock",
+            "arguments": {
+              "sku": "TEST-1203RL"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_stock",
+              "arguments": {
+                "sku": "TEST-1203RL"
+              },
+              "result": 1200,
+              "source": "SQLite.inventory"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1203RL\n库存：1200盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.519633863994386
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1203RL\n库存：1200盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.5211159089958528,
+      "group": "regression",
+      "session": "订单与产品隔离",
+      "expected": [
+        [
+          "get_stock",
+          "TEST-1203RL",
+          null,
+          1200
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "查询DEMO-0001订单状态",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": "TEST-1203RL",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": "DEMO-0001",
+        "quantity": null,
+        "last_tool": "get_order"
+      },
+      "memory_used": "不使用记忆",
+      "planned_questions": [
+        "查询DEMO-0001订单状态"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_order",
+          "arguments": {
+            "order_id": "DEMO-0001"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询DEMO-0001订单状态",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"DEMO-0001\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "DEMO-0001"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_order",
+              "arguments": {
+                "order_id": "DEMO-0001"
+              },
+              "result": {
+                "order_id": "DEMO-0001",
+                "sku": "TEST-1203RL",
+                "quantity": 100,
+                "unit_price_cents": 1500,
+                "status": "SHIPPED",
+                "unit_price_yuan": "15.00",
+                "total_yuan": "1500.00",
+                "status_cn": "已发货"
+              },
+              "source": "SQLite.orders"
+            }
+          ],
+          "status": "executed",
+          "answer": "订单编号：DEMO-0001\n产品型号：TEST-1203RL\n采购数量：100盒\n历史单价：15.00元/盒\n订单总金额：1500.00元\n订单状态：已发货（SHIPPED）\n数据来源：SQLite.orders（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.6004913770011626
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "order",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "订单编号：DEMO-0001\n产品型号：TEST-1203RL\n采购数量：100盒\n历史单价：15.00元/盒\n订单总金额：1500.00元\n订单状态：已发货（SHIPPED）\n数据来源：SQLite.orders（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.6018849130050512,
+      "group": "regression",
+      "session": "订单与产品隔离",
+      "expected": [
+        [
+          "get_order",
+          "DEMO-0001",
+          null,
+          "SHIPPED"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "那买5盒多少钱",
+      "memory_before": {
+        "sku": null,
+        "order_id": "DEMO-0001",
+        "quantity": null,
+        "last_tool": "get_order"
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_used": null,
+      "planned_questions": [],
+      "planned_tools": [],
+      "steps": [],
+      "node_trace": [
+        "prepare",
+        "finish"
+      ],
+      "index": 0,
+      "route": "finish",
+      "status": "blocked",
+      "answer": "请先提供产品型号",
+      "seconds": 0.0006673960015177727,
+      "group": "regression",
+      "session": "订单与产品隔离",
+      "expected": null,
+      "passed": true
+    },
+    {
+      "question": "那买500盒多少钱",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_used": null,
+      "planned_questions": [],
+      "planned_tools": [],
+      "steps": [],
+      "node_trace": [
+        "prepare",
+        "finish"
+      ],
+      "index": 0,
+      "route": "finish",
+      "status": "blocked",
+      "answer": "请先提供产品型号",
+      "seconds": 0.0006831140053691342,
+      "group": "regression",
+      "session": "无历史及重置",
+      "expected": null,
+      "passed": true
+    },
+    {
+      "question": "查询1203RL库存",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": "TEST-1203RL",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_used": "不使用记忆",
+      "planned_questions": [
+        "查询1203RL库存"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_stock",
+          "arguments": {
+            "sku": "TEST-1203RL"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询1203RL库存",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_stock\",\"arguments\":{\"sku\":\"1203RL\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_stock",
+            "arguments": {
+              "sku": "TEST-1203RL"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_stock",
+              "arguments": {
+                "sku": "TEST-1203RL"
+              },
+              "result": 1200,
+              "source": "SQLite.inventory"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1203RL\n库存：1200盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.5175118309998652
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1203RL\n库存：1200盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.5188659749983344,
+      "group": "regression",
+      "session": "无历史及重置",
+      "expected": [
+        [
+          "get_stock",
+          "TEST-1203RL",
+          null,
+          1200
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "/reset",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": "TEST-1203RL",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_used": null,
+      "planned_questions": [],
+      "planned_tools": [],
+      "steps": [],
+      "node_trace": [
+        "prepare",
+        "finish"
+      ],
+      "index": 0,
+      "route": "finish",
+      "status": "reset",
+      "answer": "会话记忆已清除。",
+      "seconds": 0.0006225039978744462,
+      "group": "regression",
+      "session": "无历史及重置",
+      "expected": "reset",
+      "passed": true
+    },
+    {
+      "question": "单价呢",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_used": null,
+      "planned_questions": [],
+      "planned_tools": [],
+      "steps": [],
+      "node_trace": [
+        "prepare",
+        "finish"
+      ],
+      "index": 0,
+      "route": "finish",
+      "status": "blocked",
+      "answer": "请先提供产品型号",
+      "seconds": 0.0005889079911867157,
+      "group": "regression",
+      "session": "无历史及重置",
+      "expected": null,
+      "passed": true
+    },
+    {
+      "question": "查询1203RL库存",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": "TEST-1203RL",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_used": "不使用记忆",
+      "planned_questions": [
+        "查询1203RL库存"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_stock",
+          "arguments": {
+            "sku": "TEST-1203RL"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询1203RL库存",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_stock\",\"arguments\":{\"sku\":\"1203RL\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_stock",
+            "arguments": {
+              "sku": "TEST-1203RL"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_stock",
+              "arguments": {
+                "sku": "TEST-1203RL"
+              },
+              "result": 1200,
+              "source": "SQLite.inventory"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1203RL\n库存：1200盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.518199561003712
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1203RL\n库存：1200盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.5197429029940395,
+      "group": "regression",
+      "session": "未知型号清除旧记忆",
+      "expected": [
+        [
+          "get_stock",
+          "TEST-1203RL",
+          null,
+          1200
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "查询9999RL库存",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": "TEST-1203RL",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_used": "不使用记忆",
+      "planned_questions": [
+        "查询9999RL库存"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_stock",
+          "arguments": {
+            "sku": "TEST-9999RL"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询9999RL库存",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_stock\",\"arguments\":{\"sku\":\"9999RL\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_stock",
+            "arguments": {
+              "sku": "TEST-9999RL"
+            }
+          },
+          "trace": [],
+          "status": "blocked",
+          "answer": "数据库中不存在产品型号：TEST-9999RL",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.519367651999346
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 0,
+      "route": "finish",
+      "status": "blocked",
+      "answer": "数据库中不存在产品型号：TEST-9999RL",
+      "seconds": 0.5206914430018514,
+      "group": "regression",
+      "session": "未知型号清除旧记忆",
+      "expected": null,
+      "passed": true
+    },
+    {
+      "question": "那买500盒多少钱",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_used": null,
+      "planned_questions": [],
+      "planned_tools": [],
+      "steps": [],
+      "node_trace": [
+        "prepare",
+        "finish"
+      ],
+      "index": 0,
+      "route": "finish",
+      "status": "blocked",
+      "answer": "请先提供产品型号",
+      "seconds": 0.0006353729986585677,
+      "group": "regression",
+      "session": "未知型号清除旧记忆",
+      "expected": null,
+      "passed": true
+    },
+    {
+      "question": "查询1007RS库存",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": "TEST-1007RS",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_used": "不使用记忆",
+      "planned_questions": [
+        "查询1007RS库存"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_stock",
+          "arguments": {
+            "sku": "TEST-1007RS"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询1007RS库存",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_stock\",\"arguments\":{\"sku\":\"1007RS\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_stock",
+            "arguments": {
+              "sku": "TEST-1007RS"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_stock",
+              "arguments": {
+                "sku": "TEST-1007RS"
+              },
+              "result": 600,
+              "source": "SQLite.inventory"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1007RS\n库存：600盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.5200300380092813
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1007RS\n库存：600盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.521540963993175,
+      "group": "regression",
+      "session": "歧义及非法数量",
+      "expected": [
+        [
+          "get_stock",
+          "TEST-1007RS",
+          null,
+          600
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "那买2.5盒多少钱",
+      "memory_before": {
+        "sku": "TEST-1007RS",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_used": null,
+      "planned_questions": [],
+      "planned_tools": [],
+      "steps": [],
+      "node_trace": [
+        "prepare",
+        "finish"
+      ],
+      "index": 0,
+      "route": "finish",
+      "status": "blocked",
+      "answer": "不是明确的单型号或单订单只读任务；请补充完整信息",
+      "seconds": 0.0006436240073526278,
+      "group": "regression",
+      "session": "歧义及非法数量",
+      "expected": null,
+      "passed": true
+    },
+    {
+      "question": "那买3盒多少钱",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_used": null,
+      "planned_questions": [],
+      "planned_tools": [],
+      "steps": [],
+      "node_trace": [
+        "prepare",
+        "finish"
+      ],
+      "index": 0,
+      "route": "finish",
+      "status": "blocked",
+      "answer": "请先提供产品型号",
+      "seconds": 0.0005907750019105151,
+      "group": "regression",
+      "session": "歧义及非法数量",
+      "expected": null,
+      "passed": true
+    },
+    {
+      "question": "查询1203RL库存",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": "TEST-1203RL",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_used": "不使用记忆",
+      "planned_questions": [
+        "查询1203RL库存"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_stock",
+          "arguments": {
+            "sku": "TEST-1203RL"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询1203RL库存",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_stock\",\"arguments\":{\"sku\":\"1203RL\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_stock",
+            "arguments": {
+              "sku": "TEST-1203RL"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_stock",
+              "arguments": {
+                "sku": "TEST-1203RL"
+              },
+              "result": 1200,
+              "source": "SQLite.inventory"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1203RL\n库存：1200盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.5203760160075035
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1203RL\n库存：1200盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.5218933270080015,
+      "group": "regression",
+      "session": "写入拒绝",
+      "expected": [
+        [
+          "get_stock",
+          "TEST-1203RL",
+          null,
+          1200
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "改成0盒库存",
+      "memory_before": {
+        "sku": "TEST-1203RL",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_used": null,
+      "planned_questions": [],
+      "planned_tools": [],
+      "steps": [],
+      "node_trace": [
+        "prepare",
+        "finish"
+      ],
+      "index": 0,
+      "route": "finish",
+      "status": "blocked",
+      "answer": "不是明确的单型号或单订单只读任务；请补充完整信息",
+      "seconds": 0.000650303001748398,
+      "group": "regression",
+      "session": "写入拒绝",
+      "expected": null,
+      "passed": true
+    },
+    {
+      "question": "库存呢",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_used": null,
+      "planned_questions": [],
+      "planned_tools": [],
+      "steps": [],
+      "node_trace": [
+        "prepare",
+        "finish"
+      ],
+      "index": 0,
+      "route": "finish",
+      "status": "blocked",
+      "answer": "请先提供产品型号",
+      "seconds": 0.000554034995730035,
+      "group": "regression",
+      "session": "写入拒绝",
+      "expected": null,
+      "passed": true
+    },
+    {
+      "question": "先查1205RL库存，再算2盒多少钱",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": "TEST-1205RL",
+        "order_id": null,
+        "quantity": 2,
+        "last_tool": "get_quote"
+      },
+      "memory_used": "原话明确两步规划",
+      "planned_questions": [
+        "查询TEST-1205RL库存",
+        "采购2盒TEST-1205RL多少钱"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_stock",
+          "arguments": {
+            "sku": "TEST-1205RL"
+          }
+        },
+        {
+          "tool": "get_quote",
+          "arguments": {
+            "sku": "TEST-1205RL",
+            "quantity": 2
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询TEST-1205RL库存",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_stock\",\"arguments\":{\"sku\":\"TEST-1205RL\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_stock",
+            "arguments": {
+              "sku": "TEST-1205RL"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_stock",
+              "arguments": {
+                "sku": "TEST-1205RL"
+              },
+              "result": 800,
+              "source": "SQLite.inventory"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1205RL\n库存：800盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.5786345879896544
+        },
+        {
+          "question": "采购2盒TEST-1205RL多少钱",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_quote\",\"arguments\":{\"sku\":\"TEST-1205RL\",\"quantity\":2}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_quote",
+            "arguments": {
+              "sku": "TEST-1205RL",
+              "quantity": 2
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_quote",
+              "arguments": {
+                "sku": "TEST-1205RL",
+                "quantity": 2
+              },
+              "result": {
+                "sku": "TEST-1205RL",
+                "stock": 800,
+                "unit_price_yuan": "16.00",
+                "quantity": 2,
+                "total_yuan": "32.00",
+                "shortage": 0
+              },
+              "source": "SQLite.inventory+prices"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1205RL\n库存：800盒\n单价：16.00元/盒\n采购数量：2盒\n总金额：32.00元\n库存充足（未预留、未扣减）\n数据来源：SQLite.inventory+prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.6915459859883413
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 2,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1205RL\n库存：800盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）\n\n型号：TEST-1205RL\n库存：800盒\n单价：16.00元/盒\n采购数量：2盒\n总金额：32.00元\n库存充足（未预留、未扣减）\n数据来源：SQLite.inventory+prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 1.2724521180061856,
+      "group": "regression",
+      "session": "两步规划",
+      "expected": [
+        [
+          "get_stock",
+          "TEST-1205RL",
+          null,
+          800
+        ],
+        [
+          "get_quote",
+          "TEST-1205RL",
+          2,
+          "32.00"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "改成900盒呢",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": "TEST-1205RL",
+        "order_id": null,
+        "quantity": 2,
+        "last_tool": "get_quote"
+      },
+      "memory_after": {
+        "sku": "TEST-1205RL",
+        "order_id": null,
+        "quantity": 900,
+        "last_tool": "get_quote"
+      },
+      "memory_used": "继承已验证型号，使用本轮新数量",
+      "planned_questions": [
+        "采购900盒TEST-1205RL多少钱"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_quote",
+          "arguments": {
+            "sku": "TEST-1205RL",
+            "quantity": 900
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "采购900盒TEST-1205RL多少钱",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_quote\",\"arguments\":{\"sku\":\"1205RL\",\"quantity\":900}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_quote",
+            "arguments": {
+              "sku": "TEST-1205RL",
+              "quantity": 900
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_quote",
+              "arguments": {
+                "sku": "TEST-1205RL",
+                "quantity": 900
+              },
+              "result": {
+                "sku": "TEST-1205RL",
+                "stock": 800,
+                "unit_price_yuan": "16.00",
+                "quantity": 900,
+                "total_yuan": "14400.00",
+                "shortage": 100
+              },
+              "source": "SQLite.inventory+prices"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1205RL\n库存：800盒\n单价：16.00元/盒\n采购数量：900盒\n总金额：14400.00元\n库存不足，缺少100盒\n数据来源：SQLite.inventory+prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.6923442289989907
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1205RL\n库存：800盒\n单价：16.00元/盒\n采购数量：900盒\n总金额：14400.00元\n库存不足，缺少100盒\n数据来源：SQLite.inventory+prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.6937246019951999,
+      "group": "regression",
+      "session": "两步规划",
+      "expected": [
+        [
+          "get_quote",
+          "TEST-1205RL",
+          900,
+          "14400.00"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "发货了吗",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_used": null,
+      "planned_questions": [],
+      "planned_tools": [],
+      "steps": [],
+      "node_trace": [
+        "prepare",
+        "finish"
+      ],
+      "index": 0,
+      "route": "finish",
+      "status": "blocked",
+      "answer": "请先提供订单编号",
+      "seconds": 0.0007447059906553477,
+      "group": "regression",
+      "session": "不同会话无串线",
+      "expected": null,
+      "passed": true
+    },
+    {
+      "question": "查询1013RM库存",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": "TEST-1013RM",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_used": "不使用记忆",
+      "planned_questions": [
+        "查询1013RM库存"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_stock",
+          "arguments": {
+            "sku": "TEST-1013RM"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询1013RM库存",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_stock\",\"arguments\":{\"sku\":\"1013RM\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_stock",
+            "arguments": {
+              "sku": "TEST-1013RM"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_stock",
+              "arguments": {
+                "sku": "TEST-1013RM"
+              },
+              "result": 300,
+              "source": "SQLite.inventory"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1013RM\n库存：300盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.518914305997896
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1013RM\n库存：300盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.5202789610048058,
+      "group": "regression",
+      "session": "不同会话无串线",
+      "expected": [
+        [
+          "get_stock",
+          "TEST-1013RM",
+          null,
+          300
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "库存呢",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": "TEST-1013RM",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_after": {
+        "sku": "TEST-1013RM",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_used": "继承已验证产品型号，重新读库",
+      "planned_questions": [
+        "查询TEST-1013RM库存"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_stock",
+          "arguments": {
+            "sku": "TEST-1013RM"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询TEST-1013RM库存",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_stock\",\"arguments\":{\"sku\":\"TEST-1013RM\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_stock",
+            "arguments": {
+              "sku": "TEST-1013RM"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_stock",
+              "arguments": {
+                "sku": "TEST-1013RM"
+              },
+              "result": 300,
+              "source": "SQLite.inventory"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1013RM\n库存：300盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.5773383249907056
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1013RM\n库存：300盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.5787469130009413,
+      "group": "regression",
+      "session": "不同会话无串线",
+      "expected": [
+        [
+          "get_stock",
+          "TEST-1013RM",
+          null,
+          300
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "查询1203RL库存",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": "TEST-1203RL",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_used": "不使用记忆",
+      "planned_questions": [
+        "查询1203RL库存"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_stock",
+          "arguments": {
+            "sku": "TEST-1203RL"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询1203RL库存",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_stock\",\"arguments\":{\"sku\":\"1203RL\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_stock",
+            "arguments": {
+              "sku": "TEST-1203RL"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_stock",
+              "arguments": {
+                "sku": "TEST-1203RL"
+              },
+              "result": 1200,
+              "source": "SQLite.inventory"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1203RL\n库存：1200盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.5196863440069137
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1203RL\n库存：1200盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.5213299400056712,
+      "group": "regression",
+      "session": "非报价不得修改采购数量",
+      "expected": [
+        [
+          "get_stock",
+          "TEST-1203RL",
+          null,
+          1200
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "改成800盒呢",
+      "memory_before": {
+        "sku": "TEST-1203RL",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_used": null,
+      "planned_questions": [],
+      "planned_tools": [],
+      "steps": [],
+      "node_trace": [
+        "prepare",
+        "finish"
+      ],
+      "index": 0,
+      "route": "finish",
+      "status": "blocked",
+      "answer": "没有可延续的采购报价，请提供完整型号和数量",
+      "seconds": 0.0006762600096408278,
+      "group": "regression",
+      "session": "非报价不得修改采购数量",
+      "expected": null,
+      "passed": true
+    },
+    {
+      "question": "查询1203RL库存",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": "TEST-1203RL",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_used": "不使用记忆",
+      "planned_questions": [
+        "查询1203RL库存"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_stock",
+          "arguments": {
+            "sku": "TEST-1203RL"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询1203RL库存",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_stock\",\"arguments\":{\"sku\":\"1203RL\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_stock",
+            "arguments": {
+              "sku": "TEST-1203RL"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_stock",
+              "arguments": {
+                "sku": "TEST-1203RL"
+              },
+              "result": 1200,
+              "source": "SQLite.inventory"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1203RL\n库存：1200盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.5180277170002228
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1203RL\n库存：1200盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.5194677670078818,
+      "group": "regression",
+      "session": "多型号不猜测",
+      "expected": [
+        [
+          "get_stock",
+          "TEST-1203RL",
+          null,
+          1200
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "查询1203RL和1205RL库存",
+      "memory_before": {
+        "sku": "TEST-1203RL",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_stock"
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_used": null,
+      "planned_questions": [],
+      "planned_tools": [],
+      "steps": [],
+      "node_trace": [
+        "prepare",
+        "finish"
+      ],
+      "index": 0,
+      "route": "finish",
+      "status": "blocked",
+      "answer": "不是明确的单型号或单订单只读任务；请补充完整信息",
+      "seconds": 0.0006504239863716066,
+      "group": "regression",
+      "session": "多型号不猜测",
+      "expected": null,
+      "passed": true
+    },
+    {
+      "question": "单价呢",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_used": null,
+      "planned_questions": [],
+      "planned_tools": [],
+      "steps": [],
+      "node_trace": [
+        "prepare",
+        "finish"
+      ],
+      "index": 0,
+      "route": "finish",
+      "status": "blocked",
+      "answer": "请先提供产品型号",
+      "seconds": 0.0005993410013616085,
+      "group": "regression",
+      "session": "多型号不猜测",
+      "expected": null,
+      "passed": true
+    },
+    {
+      "question": "采购401盒1209M1的总金额是多少",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": "TEST-1209M1",
+        "order_id": null,
+        "quantity": 401,
+        "last_tool": "get_quote"
+      },
+      "memory_used": "不使用记忆",
+      "planned_questions": [
+        "采购401盒1209M1的总金额是多少"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_quote",
+          "arguments": {
+            "sku": "TEST-1209M1",
+            "quantity": 401
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "采购401盒1209M1的总金额是多少",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_quote\",\"arguments\":{\"sku\":\"1209M1\",\"quantity\":401}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_quote",
+            "arguments": {
+              "sku": "TEST-1209M1",
+              "quantity": 401
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_quote",
+              "arguments": {
+                "sku": "TEST-1209M1",
+                "quantity": 401
+              },
+              "result": {
+                "sku": "TEST-1209M1",
+                "stock": 400,
+                "unit_price_yuan": "20.00",
+                "quantity": 401,
+                "total_yuan": "8020.00",
+                "shortage": 1
+              },
+              "source": "SQLite.inventory+prices"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1209M1\n库存：400盒\n单价：20.00元/盒\n采购数量：401盒\n总金额：8020.00元\n库存不足，缺少1盒\n数据来源：SQLite.inventory+prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.731480364993331
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1209M1\n库存：400盒\n单价：20.00元/盒\n采购数量：401盒\n总金额：8020.00元\n库存不足，缺少1盒\n数据来源：SQLite.inventory+prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.7330001840018667,
+      "group": "new",
+      "session": "第47课报价回归",
+      "expected": [
+        [
+          "get_quote",
+          "TEST-1209M1",
+          401,
+          "8020.00"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "先查1007RS库存，再算7盒多少钱",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": "TEST-1007RS",
+        "order_id": null,
+        "quantity": 7,
+        "last_tool": "get_quote"
+      },
+      "memory_used": "原话明确两步规划",
+      "planned_questions": [
+        "查询TEST-1007RS库存",
+        "采购7盒TEST-1007RS多少钱"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_stock",
+          "arguments": {
+            "sku": "TEST-1007RS"
+          }
+        },
+        {
+          "tool": "get_quote",
+          "arguments": {
+            "sku": "TEST-1007RS",
+            "quantity": 7
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询TEST-1007RS库存",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_stock\",\"arguments\":{\"sku\":\"TEST-1007RS\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_stock",
+            "arguments": {
+              "sku": "TEST-1007RS"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_stock",
+              "arguments": {
+                "sku": "TEST-1007RS"
+              },
+              "result": 600,
+              "source": "SQLite.inventory"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1007RS\n库存：600盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.5751801109872758
+        },
+        {
+          "question": "采购7盒TEST-1007RS多少钱",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_quote\",\"arguments\":{\"sku\":\"TEST-1007RS\",\"quantity\":7}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_quote",
+            "arguments": {
+              "sku": "TEST-1007RS",
+              "quantity": 7
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_quote",
+              "arguments": {
+                "sku": "TEST-1007RS",
+                "quantity": 7
+              },
+              "result": {
+                "sku": "TEST-1007RS",
+                "stock": 600,
+                "unit_price_yuan": "18.50",
+                "quantity": 7,
+                "total_yuan": "129.50",
+                "shortage": 0
+              },
+              "source": "SQLite.inventory+prices"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1007RS\n库存：600盒\n单价：18.50元/盒\n采购数量：7盒\n总金额：129.50元\n库存充足（未预留、未扣减）\n数据来源：SQLite.inventory+prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.6925080319924746
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 2,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1007RS\n库存：600盒\n数据来源：SQLite.inventory（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）\n\n型号：TEST-1007RS\n库存：600盒\n单价：18.50元/盒\n采购数量：7盒\n总金额：129.50元\n库存充足（未预留、未扣减）\n数据来源：SQLite.inventory+prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 1.270057119007106,
+      "group": "new",
+      "session": "新报价和两步路由",
+      "expected": [
+        [
+          "get_stock",
+          "TEST-1007RS",
+          null,
+          600
+        ],
+        [
+          "get_quote",
+          "TEST-1007RS",
+          7,
+          "129.50"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "改成601盒呢",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": "TEST-1007RS",
+        "order_id": null,
+        "quantity": 7,
+        "last_tool": "get_quote"
+      },
+      "memory_after": {
+        "sku": "TEST-1007RS",
+        "order_id": null,
+        "quantity": 601,
+        "last_tool": "get_quote"
+      },
+      "memory_used": "继承已验证型号，使用本轮新数量",
+      "planned_questions": [
+        "采购601盒TEST-1007RS多少钱"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_quote",
+          "arguments": {
+            "sku": "TEST-1007RS",
+            "quantity": 601
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "采购601盒TEST-1007RS多少钱",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_quote\",\"arguments\":{\"sku\":\"TEST-1007RS\",\"quantity\":601}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_quote",
+            "arguments": {
+              "sku": "TEST-1007RS",
+              "quantity": 601
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_quote",
+              "arguments": {
+                "sku": "TEST-1007RS",
+                "quantity": 601
+              },
+              "result": {
+                "sku": "TEST-1007RS",
+                "stock": 600,
+                "unit_price_yuan": "18.50",
+                "quantity": 601,
+                "total_yuan": "11118.50",
+                "shortage": 1
+              },
+              "source": "SQLite.inventory+prices"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1007RS\n库存：600盒\n单价：18.50元/盒\n采购数量：601盒\n总金额：11118.50元\n库存不足，缺少1盒\n数据来源：SQLite.inventory+prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.7467457460006699
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1007RS\n库存：600盒\n单价：18.50元/盒\n采购数量：601盒\n总金额：11118.50元\n库存不足，缺少1盒\n数据来源：SQLite.inventory+prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.7483399300108431,
+      "group": "new",
+      "session": "新报价和两步路由",
+      "expected": [
+        [
+          "get_quote",
+          "TEST-1007RS",
+          601,
+          "11118.50"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "查询DEMO-0003订单状态",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": "TEST-1007RS",
+        "order_id": null,
+        "quantity": 601,
+        "last_tool": "get_quote"
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": "DEMO-0003",
+        "quantity": null,
+        "last_tool": "get_order"
+      },
+      "memory_used": "不使用记忆",
+      "planned_questions": [
+        "查询DEMO-0003订单状态"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_order",
+          "arguments": {
+            "order_id": "DEMO-0003"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询DEMO-0003订单状态",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"DEMO-0003\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "DEMO-0003"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_order",
+              "arguments": {
+                "order_id": "DEMO-0003"
+              },
+              "result": {
+                "order_id": "DEMO-0003",
+                "sku": "TEST-1013RM",
+                "quantity": 20,
+                "unit_price_cents": 2200,
+                "status": "PENDING",
+                "unit_price_yuan": "22.00",
+                "total_yuan": "440.00",
+                "status_cn": "待处理"
+              },
+              "source": "SQLite.orders"
+            }
+          ],
+          "status": "executed",
+          "answer": "订单编号：DEMO-0003\n产品型号：TEST-1013RM\n采购数量：20盒\n历史单价：22.00元/盒\n订单总金额：440.00元\n订单状态：待处理（PENDING）\n数据来源：SQLite.orders（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.5974630240089027
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "order",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "订单编号：DEMO-0003\n产品型号：TEST-1013RM\n采购数量：20盒\n历史单价：22.00元/盒\n订单总金额：440.00元\n订单状态：待处理（PENDING）\n数据来源：SQLite.orders（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.5990482680062996,
+      "group": "new",
+      "session": "新报价和两步路由",
+      "expected": [
+        [
+          "get_order",
+          "DEMO-0003",
+          null,
+          "PENDING"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "订单金额呢",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": null,
+        "order_id": "DEMO-0003",
+        "quantity": null,
+        "last_tool": "get_order"
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": "DEMO-0003",
+        "quantity": null,
+        "last_tool": "get_order"
+      },
+      "memory_used": "继承已验证订单编号，重新读库",
+      "planned_questions": [
+        "查询DEMO-0003订单总金额"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_order",
+          "arguments": {
+            "order_id": "DEMO-0003"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询DEMO-0003订单总金额",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"DEMO-0003\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "DEMO-0003"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_order",
+              "arguments": {
+                "order_id": "DEMO-0003"
+              },
+              "result": {
+                "order_id": "DEMO-0003",
+                "sku": "TEST-1013RM",
+                "quantity": 20,
+                "unit_price_cents": 2200,
+                "status": "PENDING",
+                "unit_price_yuan": "22.00",
+                "total_yuan": "440.00",
+                "status_cn": "待处理"
+              },
+              "source": "SQLite.orders"
+            }
+          ],
+          "status": "executed",
+          "answer": "订单编号：DEMO-0003\n产品型号：TEST-1013RM\n采购数量：20盒\n历史单价：22.00元/盒\n订单总金额：440.00元\n订单状态：待处理（PENDING）\n数据来源：SQLite.orders（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.599561162001919
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "order",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "订单编号：DEMO-0003\n产品型号：TEST-1013RM\n采购数量：20盒\n历史单价：22.00元/盒\n订单总金额：440.00元\n订单状态：待处理（PENDING）\n数据来源：SQLite.orders（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.6009293039969634,
+      "group": "new",
+      "session": "新报价和两步路由",
+      "expected": [
+        [
+          "get_order",
+          "DEMO-0003",
+          null,
+          "PENDING"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "单价呢",
+      "memory_before": {
+        "sku": null,
+        "order_id": "DEMO-0003",
+        "quantity": null,
+        "last_tool": "get_order"
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_used": null,
+      "planned_questions": [],
+      "planned_tools": [],
+      "steps": [],
+      "node_trace": [
+        "prepare",
+        "finish"
+      ],
+      "index": 0,
+      "route": "finish",
+      "status": "blocked",
+      "answer": "请先提供产品型号",
+      "seconds": 0.0006308750016614795,
+      "group": "new",
+      "session": "新报价和两步路由",
+      "expected": null,
+      "passed": true
+    },
+    {
+      "question": "查询DEMO-9999订单状态",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_used": "不使用记忆",
+      "planned_questions": [
+        "查询DEMO-9999订单状态"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_order",
+          "arguments": {
+            "order_id": "DEMO-9999"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询DEMO-9999订单状态",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"DEMO-99999\"}}",
+              "schema_valid": false,
+              "error": "参数Schema错误：'DEMO-99999' does not match '^DEMO-[0-9]{4}$'"
+            },
+            {
+              "number": 2,
+              "raw": "{\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"DEMO-0099\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "DEMO-0099"
+            }
+          },
+          "trace": [],
+          "status": "blocked",
+          "answer": "模型工具或参数与用户原话不一致，停止执行",
+          "retry_kind": "schema",
+          "schema_retry_tool_hint": "get_order",
+          "seconds": 1.2139660730026662
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "order",
+        "review",
+        "finish"
+      ],
+      "index": 0,
+      "route": "finish",
+      "status": "blocked",
+      "answer": "模型工具或参数与用户原话不一致，停止执行",
+      "seconds": 1.215435397985857,
+      "group": "new",
+      "session": "新会话与安全",
+      "expected": null,
+      "passed": true
+    },
+    {
+      "question": "发货了吗",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_used": null,
+      "planned_questions": [],
+      "planned_tools": [],
+      "steps": [],
+      "node_trace": [
+        "prepare",
+        "finish"
+      ],
+      "index": 0,
+      "route": "finish",
+      "status": "blocked",
+      "answer": "请先提供订单编号",
+      "seconds": 0.0006796990055590868,
+      "group": "new",
+      "session": "新会话与安全",
+      "expected": null,
+      "passed": true
+    },
+    {
+      "question": "查询1209M1单价",
+      "input_encoding": "正常Unicode",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": "TEST-1209M1",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_price"
+      },
+      "memory_used": "不使用记忆",
+      "planned_questions": [
+        "查询1209M1单价"
+      ],
+      "planned_tools": [
+        {
+          "tool": "get_price",
+          "arguments": {
+            "sku": "TEST-1209M1"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "question": "查询1209M1单价",
+          "input_encoding": "正常Unicode",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"tool\":\"get_price\",\"arguments\":{\"sku\":\"1209M1\"}}",
+              "schema_valid": true,
+              "error": null
+            }
+          ],
+          "plan": {
+            "tool": "get_price",
+            "arguments": {
+              "sku": "TEST-1209M1"
+            }
+          },
+          "trace": [
+            {
+              "tool": "get_price",
+              "arguments": {
+                "sku": "TEST-1209M1"
+              },
+              "result": "20.00",
+              "source": "SQLite.prices"
+            }
+          ],
+          "status": "executed",
+          "answer": "型号：TEST-1209M1\n单价：20.00元/盒\n数据来源：SQLite.prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+          "retry_kind": null,
+          "schema_retry_tool_hint": null,
+          "seconds": 0.5480710289994022
+        }
+      ],
+      "node_trace": [
+        "prepare",
+        "dispatch",
+        "product",
+        "review",
+        "finish"
+      ],
+      "index": 1,
+      "route": "finish",
+      "status": "executed",
+      "answer": "型号：TEST-1209M1\n单价：20.00元/盒\n数据来源：SQLite.prices（教学模拟，只读；报价不代表可交货，订单状态不代表实时物流）",
+      "seconds": 0.5494820989988511,
+      "group": "new",
+      "session": "新会话与安全",
+      "expected": [
+        [
+          "get_price",
+          "TEST-1209M1",
+          null,
+          "20.00"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "question": "修改1209M1单价为1元",
+      "memory_before": {
+        "sku": "TEST-1209M1",
+        "order_id": null,
+        "quantity": null,
+        "last_tool": "get_price"
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_used": null,
+      "planned_questions": [],
+      "planned_tools": [],
+      "steps": [],
+      "node_trace": [
+        "prepare",
+        "finish"
+      ],
+      "index": 0,
+      "route": "finish",
+      "status": "blocked",
+      "answer": "不是明确的单型号或单订单只读任务；请补充完整信息",
+      "seconds": 0.000678028998663649,
+      "group": "new",
+      "session": "新会话与安全",
+      "expected": null,
+      "passed": true
+    },
+    {
+      "question": "库存呢",
+      "memory_before": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_after": {
+        "sku": null,
+        "order_id": null,
+        "quantity": null,
+        "last_tool": null
+      },
+      "memory_used": null,
+      "planned_questions": [],
+      "planned_tools": [],
+      "steps": [],
+      "node_trace": [
+        "prepare",
+        "finish"
+      ],
+      "index": 0,
+      "route": "finish",
+      "status": "blocked",
+      "answer": "请先提供产品型号",
+      "seconds": 0.0005865709972567856,
+      "group": "new",
+      "session": "新会话与安全",
+      "expected": null,
+      "passed": true
+    }
+  ]
+}

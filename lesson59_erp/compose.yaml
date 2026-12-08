@@ -1,0 +1,69 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?run prepare_secrets.py}
+      MYSQL_DATABASE: tattoo
+      MYSQL_READER_PASSWORD: ${MYSQL_READER_PASSWORD:?run prepare_secrets.py}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_READER_PASSWORD mysql -h 127.0.0.1 -u tattoo_reader tattoo -N -e 'SELECT COUNT(*) FROM products' >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+  redis:
+    image: redis:7.4-alpine
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?run prepare_secrets.py}
+    command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \"$$REDIS_PASSWORD\""]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$REDIS_PASSWORD redis-cli ping | grep -qx PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  erp:
+    build: .
+    command: ["python", "/app/scripts/lesson59_erp_api.py"]
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_READER_PASSWORD: ${MYSQL_READER_PASSWORD:?run prepare_secrets.py}
+      ERP_TOKEN: ${ERP_TOKEN:?run prepare_secrets.py}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  gateway:
+    build: .
+    ports:
+      - "127.0.0.1:7899:8000"
+    environment:
+      MODEL_API: http://host.docker.internal:7895
+      MYSQL_HOST: mysql
+      ERP_URL: http://erp:8000
+      ERP_TOKEN: ${ERP_TOKEN:?run prepare_secrets.py}
+      MYSQL_IDENTITY_PASSWORD: ${MYSQL_IDENTITY_PASSWORD:?run prepare_secrets.py}
+      JWT_SECRET: ${JWT_SECRET:?run prepare_secrets.py}
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?run prepare_secrets.py}
+    depends_on:
+      erp:
+        condition: service_started
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+volumes:
+  mysql_data:
+  redis_data:

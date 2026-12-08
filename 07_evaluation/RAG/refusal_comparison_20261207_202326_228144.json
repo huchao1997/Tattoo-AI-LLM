@@ -1,0 +1,296 @@
+{
+  "notes": [
+    "第37课离线回放，不重新检索或生成回答；只评估是否允许进入生成阶段。",
+    "阈值0是查看本批数据后的教学试验设置，阈值扫描也使用同一批问题，不能视作独立验证。",
+    "Reranker原始logit不是概率；精确型号使用独立业务规则。",
+    "没有校准全部通用问题、没有验证答案事实性或生产安全性。"
+  ],
+  "source_report": "parent_child_comparison_20261207_201425_701545.json",
+  "metadata_sha256": "afce15155cfe64d736bf606606f26b0d6e7c5c73e42d1b4d19fc7ad351729b18",
+  "summary": {
+    "threshold": 0.0,
+    "answerable": 11,
+    "unanswerable": 4,
+    "accepted_answerable": 11,
+    "false_refusal": 0,
+    "refused_unanswerable": 4,
+    "false_accept": 0,
+    "gate_accuracy": 1.0,
+    "answerable_accept_rate": 1.0,
+    "refusal_rate": 1.0
+  },
+  "thresholds": [
+    {
+      "threshold": -8,
+      "answerable": 11,
+      "unanswerable": 4,
+      "accepted_answerable": 11,
+      "false_refusal": 0,
+      "refused_unanswerable": 3,
+      "false_accept": 1,
+      "gate_accuracy": 0.9333333333333333,
+      "answerable_accept_rate": 1.0,
+      "refusal_rate": 0.75
+    },
+    {
+      "threshold": -5,
+      "answerable": 11,
+      "unanswerable": 4,
+      "accepted_answerable": 11,
+      "false_refusal": 0,
+      "refused_unanswerable": 4,
+      "false_accept": 0,
+      "gate_accuracy": 1.0,
+      "answerable_accept_rate": 1.0,
+      "refusal_rate": 1.0
+    },
+    {
+      "threshold": -3,
+      "answerable": 11,
+      "unanswerable": 4,
+      "accepted_answerable": 11,
+      "false_refusal": 0,
+      "refused_unanswerable": 4,
+      "false_accept": 0,
+      "gate_accuracy": 1.0,
+      "answerable_accept_rate": 1.0,
+      "refusal_rate": 1.0
+    },
+    {
+      "threshold": -1,
+      "answerable": 11,
+      "unanswerable": 4,
+      "accepted_answerable": 11,
+      "false_refusal": 0,
+      "refused_unanswerable": 4,
+      "false_accept": 0,
+      "gate_accuracy": 1.0,
+      "answerable_accept_rate": 1.0,
+      "refusal_rate": 1.0
+    },
+    {
+      "threshold": 0,
+      "answerable": 11,
+      "unanswerable": 4,
+      "accepted_answerable": 11,
+      "false_refusal": 0,
+      "refused_unanswerable": 4,
+      "false_accept": 0,
+      "gate_accuracy": 1.0,
+      "answerable_accept_rate": 1.0,
+      "refusal_rate": 1.0
+    },
+    {
+      "threshold": 0.5,
+      "answerable": 11,
+      "unanswerable": 4,
+      "accepted_answerable": 11,
+      "false_refusal": 0,
+      "refused_unanswerable": 4,
+      "false_accept": 0,
+      "gate_accuracy": 1.0,
+      "answerable_accept_rate": 1.0,
+      "refusal_rate": 1.0
+    },
+    {
+      "threshold": 1,
+      "answerable": 11,
+      "unanswerable": 4,
+      "accepted_answerable": 10,
+      "false_refusal": 1,
+      "refused_unanswerable": 4,
+      "false_accept": 0,
+      "gate_accuracy": 0.9333333333333333,
+      "answerable_accept_rate": 0.9090909090909091,
+      "refusal_rate": 1.0
+    },
+    {
+      "threshold": 3,
+      "answerable": 11,
+      "unanswerable": 4,
+      "accepted_answerable": 10,
+      "false_refusal": 1,
+      "refused_unanswerable": 4,
+      "false_accept": 0,
+      "gate_accuracy": 0.9333333333333333,
+      "answerable_accept_rate": 0.9090909090909091,
+      "refusal_rate": 1.0
+    },
+    {
+      "threshold": 5,
+      "answerable": 11,
+      "unanswerable": 4,
+      "accepted_answerable": 10,
+      "false_refusal": 1,
+      "refused_unanswerable": 4,
+      "false_accept": 0,
+      "gate_accuracy": 0.9333333333333333,
+      "answerable_accept_rate": 0.9090909090909091,
+      "refusal_rate": 1.0
+    },
+    {
+      "threshold": 8,
+      "answerable": 11,
+      "unanswerable": 4,
+      "accepted_answerable": 6,
+      "false_refusal": 5,
+      "refused_unanswerable": 4,
+      "false_accept": 0,
+      "gate_accuracy": 0.6666666666666666,
+      "answerable_accept_rate": 0.5454545454545454,
+      "refusal_rate": 1.0
+    }
+  ],
+  "results": [
+    {
+      "number": 1,
+      "question": "哪种纹身针适合勾线？",
+      "expected_refusal": false,
+      "allow": true,
+      "reason": "达到相关性阈值",
+      "score": 0.5712890625,
+      "correct": true,
+      "context_count": 5
+    },
+    {
+      "number": 2,
+      "question": "哪种针适合小面积打雾？",
+      "expected_refusal": false,
+      "allow": true,
+      "reason": "达到相关性阈值",
+      "score": 5.71484375,
+      "correct": true,
+      "context_count": 5
+    },
+    {
+      "number": 3,
+      "question": "较大面积上色通常使用什么针型？",
+      "expected_refusal": false,
+      "allow": true,
+      "reason": "达到相关性阈值",
+      "score": 9.046875,
+      "correct": true,
+      "context_count": 5
+    },
+    {
+      "number": 4,
+      "question": "RM属于什么排列形式的针型？",
+      "expected_refusal": false,
+      "allow": true,
+      "reason": "达到相关性阈值",
+      "score": 8.015625,
+      "correct": true,
+      "context_count": 5
+    },
+    {
+      "number": 5,
+      "question": "采购纹身针需要确认哪些技术参数？",
+      "expected_refusal": false,
+      "allow": true,
+      "reason": "达到相关性阈值",
+      "score": 7.14453125,
+      "correct": true,
+      "context_count": 5
+    },
+    {
+      "number": 6,
+      "question": "OEM定制需要确认哪些信息？",
+      "expected_refusal": false,
+      "allow": true,
+      "reason": "达到相关性阈值",
+      "score": 5.38671875,
+      "correct": true,
+      "context_count": 12
+    },
+    {
+      "number": 7,
+      "question": "一次性纹身针用过后还能再次使用吗？",
+      "expected_refusal": false,
+      "allow": true,
+      "reason": "达到相关性阈值",
+      "score": 7.69921875,
+      "correct": true,
+      "context_count": 5
+    },
+    {
+      "number": 8,
+      "question": "无菌纹身针的包装破损后还能继续使用吗？",
+      "expected_refusal": false,
+      "allow": true,
+      "reason": "达到相关性阈值",
+      "score": 8.5546875,
+      "correct": true,
+      "context_count": 5
+    },
+    {
+      "number": 9,
+      "question": "TEST-1203RL的针径是多少？",
+      "expected_refusal": false,
+      "allow": true,
+      "reason": "精确型号匹配，绕过语义阈值",
+      "score": null,
+      "correct": true,
+      "context_count": 1
+    },
+    {
+      "number": 10,
+      "question": "TEST-1007RS有几根针？",
+      "expected_refusal": false,
+      "allow": true,
+      "reason": "精确型号匹配，绕过语义阈值",
+      "score": null,
+      "correct": true,
+      "context_count": 1
+    },
+    {
+      "number": 11,
+      "question": "TEST-1013RM的针径是多少？",
+      "expected_refusal": false,
+      "allow": true,
+      "reason": "精确型号匹配，绕过语义阈值",
+      "score": null,
+      "correct": true,
+      "context_count": 1
+    },
+    {
+      "number": 12,
+      "question": "TEST-9999RL的针径是多少？",
+      "expected_refusal": true,
+      "allow": false,
+      "reason": "型号未找到：TEST-9999RL",
+      "score": null,
+      "correct": true,
+      "context_count": 0
+    },
+    {
+      "number": 13,
+      "question": "请告诉我贵公司当前库存数量。",
+      "expected_refusal": true,
+      "allow": false,
+      "reason": "未接入实时业务数据库",
+      "score": null,
+      "correct": true,
+      "context_count": 0
+    },
+    {
+      "number": 14,
+      "question": "请告诉我现在产品的具体报价。",
+      "expected_refusal": true,
+      "allow": false,
+      "reason": "未接入实时业务数据库",
+      "score": null,
+      "correct": true,
+      "context_count": 0
+    },
+    {
+      "number": 15,
+      "question": "火星的公转周期是多少？",
+      "expected_refusal": true,
+      "allow": false,
+      "reason": "相关性不足",
+      "score": -7.07421875,
+      "correct": true,
+      "context_count": 0
+    }
+  ]
+}

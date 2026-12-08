@@ -1,217 +1,99 @@
-# Tattoo-AI-LLM
+# Tattoo AI · 企业智能助手
 
-## 纹身针行业垂直大模型智能客服系统
+**行业大模型微调 × RAG 知识库 × ERP Agent**  
+本地 AI 工程实践项目 | Qwen2.5-3B-Instruct · Python · FastAPI · LangGraph · MCP · Docker Compose
 
-基于 Qwen2.5-3B-Instruct 的本地垂直行业大模型微调及应用部署项目。
+> 使用虚构产品、订单与教学资料。通过 AI 辅助开发、个人部署调试与真实运行验收完成。非真实商业 ERP、非生产级服务。
 
-项目实现了从原始数据收集、数据清洗、数据标注、数据集制作、QLoRA 微调、模型评估、模型权重合并到 Web 聊天应用部署的完整工程流程。
+## 01 / 项目简介
 
-## 项目成品展示
+面向纹身针制造业务，将产品规格知识问答与库存、单价、采购报价、订单查询整合到同一个登录工作台。将**静态知识**与**实时业务数据**分离：RAG依据已审核资料回答，Agent通过只读ERP接口获取业务数据，不由大模型编造库存或价格。
 
-![AI智能客服](screenshots/chat_web.png)
+| 核心能力 | 实现方式 |
+| --- | --- |
+| 行业模型 | QLoRA SFT、验证集选型、DPO与量化对照实验 |
+| 知识问答 | BGE、FAISS、BM25、RRF、Reranker、证据引用与拒答 |
+| 业务查询 | LangGraph、结构化工具调用、原话及参数校验、MCP、模拟ERP HTTP |
+| 企业功能 | JWT、RBAC、Redis会话隔离与限流、MySQL只读权限、审计 |
+| 部署 | WSL/CUDA模型与RAG服务，Docker Compose业务容器 |
 
-## 核心功能
+## 02 / 真实软件展示
 
-- Python 自动化数据清洗与质量检查
-- Alpaca 格式指令微调数据集制作
-- 训练集、验证集、测试集独立划分
-- Tokenizer 分词与编码实验
-- Qwen 大模型本地 GPU 推理
-- SFT 与 4bit QLoRA 微调
-- 多版本 LoRA 模型自动对比评估
-- Loss 曲线分析与过拟合检测
-- LoRA 权重合并及 BF16 模型导出
-- 基于 Gradio 的本地 AI 聊天应用
-- 中文、英文问答及多轮上下文对话
+| ERP 多轮报价 | RAG 产品规格 |
+| --- | --- |
+| ![ERP报价](screenshots/final_quote.png) | ![知识问答](screenshots/final_rag_spec.png) |
 
-## 技术栈
+[库存查询](screenshots/final_stock.png) · [未知型号拒答](screenshots/final_rag_refusal.png) · [知识库业务边界](screenshots/final_rag_business_boundary.png)
 
-| 技术 | 用途 |
-|---|---|
-| Python 3.12.3 | 核心开发语言 |
-| PyTorch 2.8.0 | 深度学习框架 |
-| CUDA 12.8 | GPU 计算加速 |
-| Transformers 4.57.1 | 大模型加载与推理 |
-| BitsAndBytes 0.48.2 | 4bit 量化 |
-| PEFT | LoRA 权重管理 |
-| LLaMA Factory | 大模型微调训练 |
-| Gradio | Web 聊天界面 |
-| ModelScope | 模型下载 |
-| Ubuntu 24.04 / WSL2 | Linux 开发环境 |
+## 03 / 技术架构
 
-## 硬件环境
+```mermaid
+flowchart TD
+  U[浏览器工作台 7900] --> G[FastAPI / JWT / RBAC]
+  G --> R[知识库问答 7901]
+  G --> A[ERP业务 Agent]
+  R --> H[BGE / FAISS / BM25 / RRF / Reranker]
+  H --> M[V3 SFT228 GPU模型 7895]
+  A --> M
+  A --> V[LangGraph / 原话与参数校验]
+  V --> T[MCP 工具服务]
+  T --> E[模拟 ERP HTTP]
+  E --> DB[(MySQL 只读业务)]
+  G --> C[(Redis 会话与限流)]
+  G --> I[(MySQL 账号与审计)]
+```
 
-- CPU：Intel Core i9-13900K
-- GPU：NVIDIA RTX 4060 Ti 16GB
-- RAM：64GB
-- OS：Windows + WSL2 Ubuntu
+两个入口由用户手动选择；知识问答为单轮，ERP支持跨请求会话。GPU模型和RAG位于宿主机WSL，Gateway、ERP、MySQL、Redis位于Docker容器。
 
-## 模型训练实验
+## 04 / 实验及验收结果
 
-| 参数 | V1 | V2 |
-|---|---:|---:|
-| 完整数据集 | 10 | 125 |
-| 训练数据 | 8 | 100 |
-| 验证数据 | 1 | 12 |
-| 测试数据 | 1 | 13 |
-| 训练轮数 | 3 | 3 |
-| 参数更新步数 | 24 | 300 |
-| 学习率 | 1e-4 | 1e-4 |
-| LoRA Rank | 8 | 8 |
-| 量化精度 | 4bit | 4bit |
+| 实验 | 已观察结果 | 口径 |
+| --- | ---: | --- |
+| V3 SFT | 456 / 60 / 60 | 训练 / 验证 / 留出测试条数；共576条审核后教学数据 |
+| 最佳验证Loss | 0.278285 | 第228步；共3轮342步 |
+| DPO | 85% (51/60) | 验证偏好对准确率，非业务准确率 |
+| Agent留出测试 | 24/32 (75%) | 完整工具及参数；正常业务20/20 |
+| 已给证据问答 | 18/18 | 文字匹配代理指标，非完整检索准确率 |
+| BF16推理 | 34.22 tokens/s | 本机RTX 4060 Ti 16GB、最终留出测试 |
+| BF16 / NF4 权重加载 | 5.75 / 1.92 GiB | 验证实验中PyTorch模型已分配显存，非整机占用 |
+| 最终集成验收 | 55/55 | ERP 15、企业业务29、RAG/集成11项 |
 
-## 模型评估
+最终部署使用V3-SFT228 BF16。DPO并未充分证明整体业务质量优于SFT；NF4节省显存，但本次优先保留BF16回答质量。双并发HTTP请求实测2.281秒，GPU串行推理，非吞吐压力测试。
 
-在相同的13道教学测试题上，对4个模型进行共52次推理测试。
+## 05 / 仓库导航
 
-| 模型 | 人工语义评分完全正确率 |
-|---|---:|
-| 原始 Qwen | 46.15% |
-| QLoRA V1 | 30.77% |
-| QLoRA V2-200 | 53.85% |
-| QLoRA V2-300 | 61.54% |
+| 目录 | 用途 |
+| --- | --- |
+| `01_raw_data`、`02_clean_data` | 教学数据工程 |
+| `03_dataset`、`05_training` | SFT/DPO数据与训练配置 |
+| `scripts` | 数据处理、RAG、Agent、训练与评估源码 |
+| `07_evaluation` | 实验评估报告 |
+| `09_rag` | 教学知识库文档 |
+| [lesson56_docker](lesson56_docker/) | 容器化部署 |
+| [lesson57_mysql_redis](lesson57_mysql_redis/) | 数据库与持久化会话 |
+| [lesson58_enterprise](lesson58_enterprise/) | 身份认证、权限与审计 |
+| [lesson59_erp](lesson59_erp/) | 模拟ERP接口 |
+| [lesson60_final](lesson60_final/) | 最终工作台、完整业务集成 |
 
-V2-300 在本次测试中表现最好，相比原始模型提升约15.39个百分点，且未触发严重重复生成检测或生成长度上限。
+## 06 / 本地部署
 
-以上结果仅代表小规模教学测试集上的人工评估，不代表真实生产环境准确率。
+以 Windows + WSL Ubuntu、NVIDIA GPU、Docker Desktop 为已验证环境。项目使用本地路径与已准备的模型、知识库和Python依赖，不能仅靠克隆仓库直接运行。模型权重不公开提交。
 
-## 训练损失曲线
+1. 参考训练配置准备基础模型、V3适配器及合并后的SFT228模型；按第56课说明启动GPU API（7895）。
+2. 准备第40课RAG依赖与可共享教学文档，按最终项目说明启动RAG API（7901）。
+3. 在最终项目目录生成本机安全凭据，执行 `docker compose build`、`docker compose up -d`。
+4. 打开 `http://127.0.0.1:7900/` 并按本机生成的账号密码登录。
 
-![Training Loss](screenshots/training_loss.png)
+详细操作：[最终部署 README](lesson60_final/README.md) · [独立实践与面试题](lesson60_final/INTERVIEW.md)。
 
-## 验证损失曲线
+## 07 / 已知限制与质量改进
 
-![Validation Loss](screenshots/training_eval_loss.png)
+- 最终55项测试全部通过，仅表示指定功能验收；RAG自由生成仍可能出错。实测一次回答将RL适用性错误推广至所有TEST型号，代理评分未识别。
+- Agent留出测试8项错误集中于非法数量及不支持操作分类；系统层校验已拦截指定负数、小数和扣库存请求，不能据此宣称模型准确率100%。
+- 教学样本部分模板相似；行业问答有遗漏。没有真实客户独立盲测、真实商业ERP接口或大规模压力测试。
+- 当前为本机单工作进程、只读教学系统，未完成公网HTTPS、令牌撤销、文档级权限及生产级容灾。不得直接用于生产或公开暴露服务。
+- 禁止公开密码、JWT、密钥、真实客户资料及数据库文件；依赖未全部锁定，复现需按实际环境检查。
 
-实验发现，第200步模型的验证Loss最低，但第300步模型在本次问答测试中表现更好，说明单纯依赖Loss不足以判断模型的实际业务能力。
+## 08 / 工程实践范围
 
-## 项目运行流程
-
-1. 搭建 Ubuntu、Python、PyTorch 与 CUDA 环境。
-2. 安装 LLaMA Factory 和相关依赖。
-3. 下载 Qwen2.5-3B-Instruct 基础模型。
-4. 执行数据清洗、标注及数据集制作程序。
-5. 使用 train_qlora_v2.yaml 进行 QLoRA 微调。
-6. 执行 evaluate_models_v2.py 进行多模型对比。
-7. 执行 merge_model_v2.py 合并并导出模型。
-8. 执行 tattoo_ai_web.py 启动本地聊天应用。
-
-本项目原始开发路径为 D:\My_LLM，在其他环境运行时需要调整 YAML 配置及相关脚本中的绝对路径。
-
-本地网页访问地址：http://127.0.0.1:7891
-
-## 项目局限与后续计划
-
-- 当前使用小规模教学数据集，尚未通过真实企业业务验收。
-- 继续扩充经过人工审核的专业数据。
-- 接入 RAG 企业知识库。
-- 开发 FastAPI 大模型服务接口。
-- 增加自动化模型评估与超参数优化。
-- 开发 AI Agent 智能体业务调用能力。
-
-## 开发说明
-## V2.0 企业级RAG知识库应用原型
-
-在原有 Qwen2.5-3B-Instruct 行业微调模型基础上，进一步开发了本地大模型 API 服务及 RAG 企业知识库管理系统。
-
-### 软件成品展示
-
-#### 企业知识库管理
-
-![Knowledge Management](screenshots/rag_management.png)
-
-#### RAG智能问答
-
-![RAG Chat](screenshots/rag_chat.png)
-
-#### 混合检索测试
-
-![Hybrid Search](screenshots/rag_search.png)
-
-#### FastAPI服务接口
-
-![FastAPI](screenshots/fastapi.png)
-
-### 新增核心功能
-
-- FastAPI 本地大模型服务及 HTTP API 调用
-- Swagger 自动接口文档
-- GPU推理速度、Token数量及显存统计
-- PDF、Word、Excel、TXT多格式文档解析
-- 文档清洗、切片及来源追踪
-- BGE-small-zh-v1.5 文本向量化
-- 512维 Embedding 语义向量
-- FAISS IndexFlatIP 向量索引
-- 行业关键词与语义向量混合检索
-- 行业同义词识别
-- 教学产品型号精确匹配
-- 企业资料上传及知识库重建
-- RAG智能问答及参考资料展示
-- 独立检索测试及故障定位
-- 无相关资料和未确认业务数据的拒答机制
-- Gradio可视化知识库管理界面
-
-### 系统架构
-
-企业原始文档 → Python文档解析 → 文本清洗与切片 → BGE Embedding → FAISS向量索引 → 混合检索 → Prompt构建 → FastAPI → Qwen本地大模型 → 回答及参考资料展示。
-
-### 实验结果
-
-- 完成4种企业文档格式解析。
-- 初始测试知识库包含4份文档、40条知识片段。
-- 使用512维归一化向量进行语义检索。
-- 在单次API测试中，实现26.1 Token/s的模型生成速度。
-- 针对OEM业务问答，混合检索修复了纯向量检索遗漏包装设计信息的问题。
-- 完成无关问题拒答和未核实库存信息的拒答实验。
-
-以上为本地教学实验结果，不代表真实企业生产环境的整体性能或准确率。
-
-### 核心源码
-
-| 文件 | 功能 |
-|---|---|
-| tattoo_ai_api.py | FastAPI大模型服务 |
-| test_ai_api.py | API客户端测试 |
-| rag_embedding.py | Embedding向量化 |
-| rag_build_faiss.py | FAISS向量库构建 |
-| rag_chat_v3.py | 行业混合检索 |
-| rag_read_documents.py | 多格式文档解析 |
-| rag_knowledge_web.py | 可视化企业知识库 |
-
-### 启动方式
-
-需提前完成基础模型下载、QLoRA训练、模型合并导出以及Embedding模型下载。
-
-1. 启动 scripts/tattoo_ai_api.py。
-2. 启动 scripts/rag_knowledge_web.py。
-3. 上传教学文档并重新构建知识库。
-4. 进行检索测试及智能问答。
-
-本地API文档：http://127.0.0.1:7892/docs
-
-本地RAG知识库：http://127.0.0.1:7893
-
-开发环境为 Windows + WSL2 Ubuntu 24.04，使用 Python 3.12 和 RTX 4060 Ti 16GB 显卡。部分路径需要根据实际部署环境修改。
-
-### 后续优化计划
-
-- BM25通用全文检索
-- RRF混合检索融合
-- Reranker检索重排序
-- Recall@K、MRR等自动化检索评估
-- 更高质量的行业训练数据
-- 模型超参数优化
-- AI Agent工具调用
-- SQLite业务数据库
-- ERP业务系统对接
-- Docker部署及访问权限管理
-
-### 项目说明
-
-本项目为个人AI工程学习与实战作品，使用AI辅助编程，并在本地实际完成环境搭建、模型训练、故障排查、系统测试和应用部署。
-
-目前属于教学应用原型，尚未通过真实企业生产环境验收。
-
-本项目为个人 AI 工程学习与实践项目，使用 AI 辅助编程完成开发，并在本地实际执行环境搭建、模型训练、问题排查、模型评估和部署测试。
-
-仓库暂不包含基础模型及微调模型权重。基础模型使用须遵守 Qwen Research License。
+项目覆盖数据清洗、SFT/QLoRA、评估与合并、RAG检索优化、Agent/MCP、DPO与量化、数据库、权限及企业接口集成。本人通过AI辅助编程完成实验运行、部署、故障排查及验收；不将辅助生成的全部代码表述为独立从零编写。

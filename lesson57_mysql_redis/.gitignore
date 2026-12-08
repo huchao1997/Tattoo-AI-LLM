@@ -1,0 +1,4 @@
+.env
+init/02_reader.sql
+__pycache__/
+*.pyc

@@ -1,0 +1,41 @@
+{
+  "audit": {
+    "total": 576,
+    "by_split": {
+      "train": 456,
+      "val": 60,
+      "test": 60
+    },
+    "by_category": {
+      "industry": 100,
+      "rag": 180,
+      "agent": 296
+    },
+    "by_split_category": {
+      "train": {
+        "industry": 80,
+        "rag": 144,
+        "agent": 232
+      },
+      "val": {
+        "industry": 10,
+        "rag": 18,
+        "agent": 32
+      },
+      "test": {
+        "industry": 10,
+        "rag": 18,
+        "agent": 32
+      }
+    },
+    "groups": 101,
+    "exact_duplicates": 0,
+    "groups_cross_split": 0,
+    "review_status": {
+      "approved": 576
+    }
+  },
+  "candidate_sha256": "03d7f15fbbe3e8fcfa31ed03eacd6dee27d4d46787e0867a2d5aeed898411430",
+  "review_sha256": "f9d995eb952ec50e16cc6c9df233b02151e52d9703e4f33c5ec3b6f1d9bfea0f",
+  "note": "人工标记批准不等于独立事实核查；测试集不得用于训练或调参。"
+}

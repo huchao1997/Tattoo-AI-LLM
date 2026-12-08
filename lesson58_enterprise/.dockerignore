@@ -1,0 +1,9 @@
+**/__pycache__
+**/*.pyc
+*.zip
+.git
+
+.env
+init/
+
+admin_password.txt

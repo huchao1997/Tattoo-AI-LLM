@@ -1,0 +1,22 @@
+services:
+  gateway:
+    build: .
+    ports:
+      - "127.0.0.1:7896:8000"
+    environment:
+      MODEL_API: http://host.docker.internal:7895
+      TATTOO_DB: /app/10_agent/database/tattoo_demo.db
+    volumes:
+      - type: bind
+        source: ../10_agent/database
+        target: /app/10_agent/database
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
