@@ -1,0 +1,804 @@
+﻿教学回归实验：11道可回答题计算指标，4道拒答题仅观察，不生成答案。
+同一语料哈希、修正评分规则、Top5。MRR与Recall为知识点匹配代理指标。
+普通RRF取前20候选；增强候选池加入原版检索资料；重排序只改变排名，不修改文档。
+增强候选池保留精确型号和实时业务拦截，但无关问题拒答尚未校准。
+Reranker相关性原始logit不是正确概率，耗时仅为各重排序路径测量。
+{
+  "guarded_rrf_saved": {
+    "hit_at_5": 1.0,
+    "evidence_recall_at_5": 0.9545454545454546,
+    "mrr_at_5": 0.9393939393939394
+  },
+  "legacy_live": {
+    "hit_at_5": 1.0,
+    "evidence_recall_at_5": 0.9545454545454546,
+    "mrr_at_5": 0.9393939393939394
+  },
+  "rrf_live": {
+    "hit_at_5": 0.9090909090909091,
+    "evidence_recall_at_5": 0.8636363636363636,
+    "mrr_at_5": 0.8484848484848485
+  },
+  "guarded_rrf_live": {
+    "hit_at_5": 1.0,
+    "evidence_recall_at_5": 0.9545454545454546,
+    "mrr_at_5": 0.9393939393939394
+  },
+  "rrf_reranker": {
+    "hit_at_5": 1.0,
+    "evidence_recall_at_5": 0.9545454545454546,
+    "mrr_at_5": 1.0
+  },
+  "guarded_pool_reranker": {
+    "hit_at_5": 1.0,
+    "evidence_recall_at_5": 0.9545454545454546,
+    "mrr_at_5": 1.0
+  }
+}
+
+============================================================
+1. 哪种纹身针适合勾线？
+RL（Round Liner），用于线条勾勒。
+行业优先RRF
+{"guarded_rrf_saved": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "legacy_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "rrf_live": {"hit_at_5": 0, "evidence_recall_at_5": 0.0, "rr_at_5": 0.0, "first_rank": null, "evidence_groups_found": [false]}, "guarded_rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "rrf_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "guarded_pool_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}}
+候选池覆盖：{'rrf': 1.0, 'augmented': 1.0} | 重排序耗时：0.1695s / 0.0238s
+legacy_live
+  1. 产品参数表.xlsx | 工作表 产品参数 第2行 | -
+     产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+  2. 产品参数表.xlsx | 工作表 产品参数 第3行 | -
+     产品型号：TEST-1205RL；针型：RL；针数：5；针径：0.35mm；主要用途：线条勾勒
+  3. industry_knowledge.txt | 第3行 | -
+     RL是Round Liner的缩写，主要用于线条勾勒。
+rrf_live
+  1. industry_knowledge.txt | 第8行 | -
+     采购纹身针时需要确认针型。
+  2. industry_knowledge.txt | 第9行 | -
+     采购纹身针时需要确认针数。
+  3. industry_knowledge.txt | 第10行 | -
+     采购纹身针时需要确认针径。
+  4. industry_knowledge.txt | 第11行 | -
+     采购纹身针时需要确认针尖规格。
+  5. 产品安全说明.pdf | 第1页 | -
+     纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。
+guarded_rrf_live
+  1. 产品参数表.xlsx | 工作表 产品参数 第2行 | -
+     产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+  2. 产品参数表.xlsx | 工作表 产品参数 第3行 | -
+     产品型号：TEST-1205RL；针型：RL；针数：5；针径：0.35mm；主要用途：线条勾勒
+  3. industry_knowledge.txt | 第3行 | -
+     RL是Round Liner的缩写，主要用于线条勾勒。
+rrf_reranker
+  1. 产品参数表.xlsx | 工作表 产品参数 第2行 | 0.5712890625
+     产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+  2. 产品参数表.xlsx | 工作表 产品参数 第3行 | 0.48095703125
+     产品型号：TEST-1205RL；针型：RL；针数：5；针径：0.35mm；主要用途：线条勾勒
+  3. industry_knowledge.txt | 第3行 | 0.258544921875
+     RL是Round Liner的缩写，主要用于线条勾勒。
+  4. industry_knowledge.txt | 第13行 | -1.2236328125
+     一次性纹身针不得重复使用。
+  5. industry_knowledge.txt | 第5行 | -1.703125
+     M1是一种常见的Magnum针型，通常用于较大面积上色。
+guarded_pool_reranker
+  1. 产品参数表.xlsx | 工作表 产品参数 第2行 | 0.5712890625
+     产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+  2. 产品参数表.xlsx | 工作表 产品参数 第3行 | 0.48095703125
+     产品型号：TEST-1205RL；针型：RL；针数：5；针径：0.35mm；主要用途：线条勾勒
+  3. industry_knowledge.txt | 第3行 | 0.258544921875
+     RL是Round Liner的缩写，主要用于线条勾勒。
+  4. industry_knowledge.txt | 第13行 | -1.2236328125
+     一次性纹身针不得重复使用。
+  5. industry_knowledge.txt | 第5行 | -1.703125
+     M1是一种常见的Magnum针型，通常用于较大面积上色。
+guarded_rrf_saved
+  1. 产品参数表.xlsx | 工作表 产品参数 第2行 | -
+     产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+  2. 产品参数表.xlsx | 工作表 产品参数 第3行 | -
+     产品型号：TEST-1205RL；针型：RL；针数：5；针径：0.35mm；主要用途：线条勾勒
+  3. industry_knowledge.txt | 第3行 | -
+     RL是Round Liner的缩写，主要用于线条勾勒。
+
+============================================================
+2. 哪种针适合小面积打雾？
+RS（Round Shader）。
+行业优先RRF
+{"guarded_rrf_saved": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "legacy_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "guarded_rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "rrf_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "guarded_pool_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}}
+候选池覆盖：{'rrf': 1.0, 'augmented': 1.0} | 重排序耗时：0.0250s / 0.0236s
+legacy_live
+  1. 产品参数表.xlsx | 工作表 产品参数 第4行 | -
+     产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+  2. industry_knowledge.txt | 第4行 | -
+     RS是Round Shader的缩写，通常用于小面积上色和打雾。
+rrf_live
+  1. 产品参数表.xlsx | 工作表 产品参数 第4行 | -
+     产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+  2. industry_knowledge.txt | 第4行 | -
+     RS是Round Shader的缩写，通常用于小面积上色和打雾。
+  3. industry_knowledge.txt | 第5行 | -
+     M1是一种常见的Magnum针型，通常用于较大面积上色。
+  4. 产品参数表.xlsx | 工作表 产品参数 第5行 | -
+     产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+  5. industry_knowledge.txt | 第6行 | -
+     RM是一种弧形排列的Magnum针型。
+guarded_rrf_live
+  1. 产品参数表.xlsx | 工作表 产品参数 第4行 | -
+     产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+  2. industry_knowledge.txt | 第4行 | -
+     RS是Round Shader的缩写，通常用于小面积上色和打雾。
+rrf_reranker
+  1. 产品参数表.xlsx | 工作表 产品参数 第4行 | 5.71484375
+     产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+  2. industry_knowledge.txt | 第4行 | 2.685546875
+     RS是Round Shader的缩写，通常用于小面积上色和打雾。
+  3. industry_knowledge.txt | 第5行 | 1.197265625
+     M1是一种常见的Magnum针型，通常用于较大面积上色。
+  4. 产品参数表.xlsx | 工作表 产品参数 第5行 | -2.203125
+     产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+  5. industry_knowledge.txt | 第6行 | -2.337890625
+     RM是一种弧形排列的Magnum针型。
+guarded_pool_reranker
+  1. 产品参数表.xlsx | 工作表 产品参数 第4行 | 5.71484375
+     产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+  2. industry_knowledge.txt | 第4行 | 2.685546875
+     RS是Round Shader的缩写，通常用于小面积上色和打雾。
+  3. industry_knowledge.txt | 第5行 | 1.197265625
+     M1是一种常见的Magnum针型，通常用于较大面积上色。
+  4. 产品参数表.xlsx | 工作表 产品参数 第5行 | -2.203125
+     产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+  5. industry_knowledge.txt | 第6行 | -2.337890625
+     RM是一种弧形排列的Magnum针型。
+guarded_rrf_saved
+  1. 产品参数表.xlsx | 工作表 产品参数 第4行 | -
+     产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+  2. industry_knowledge.txt | 第4行 | -
+     RS是Round Shader的缩写，通常用于小面积上色和打雾。
+
+============================================================
+3. 较大面积上色通常使用什么针型？
+M1是一种常见的Magnum针型。
+行业优先RRF
+{"guarded_rrf_saved": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "legacy_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "guarded_rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "rrf_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "guarded_pool_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}}
+候选池覆盖：{'rrf': 1.0, 'augmented': 1.0} | 重排序耗时：0.0164s / 0.0167s
+legacy_live
+  1. industry_knowledge.txt | 第5行 | -
+     M1是一种常见的Magnum针型，通常用于较大面积上色。
+  2. 产品参数表.xlsx | 工作表 产品参数 第5行 | -
+     产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+rrf_live
+  1. industry_knowledge.txt | 第5行 | -
+     M1是一种常见的Magnum针型，通常用于较大面积上色。
+  2. 产品参数表.xlsx | 工作表 产品参数 第5行 | -
+     产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+  3. industry_knowledge.txt | 第4行 | -
+     RS是Round Shader的缩写，通常用于小面积上色和打雾。
+  4. 产品参数表.xlsx | 工作表 产品参数 第4行 | -
+     产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+  5. industry_knowledge.txt | 第7行 | -
+     不同针型具有不同的设计和用途。
+guarded_rrf_live
+  1. industry_knowledge.txt | 第5行 | -
+     M1是一种常见的Magnum针型，通常用于较大面积上色。
+  2. 产品参数表.xlsx | 工作表 产品参数 第5行 | -
+     产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+rrf_reranker
+  1. industry_knowledge.txt | 第5行 | 9.046875
+     M1是一种常见的Magnum针型，通常用于较大面积上色。
+  2. 产品参数表.xlsx | 工作表 产品参数 第5行 | 6.34765625
+     产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+  3. industry_knowledge.txt | 第4行 | 1.376953125
+     RS是Round Shader的缩写，通常用于小面积上色和打雾。
+  4. 产品参数表.xlsx | 工作表 产品参数 第4行 | -0.0222015380859375
+     产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+  5. industry_knowledge.txt | 第6行 | -1.6416015625
+     RM是一种弧形排列的Magnum针型。
+guarded_pool_reranker
+  1. industry_knowledge.txt | 第5行 | 9.046875
+     M1是一种常见的Magnum针型，通常用于较大面积上色。
+  2. 产品参数表.xlsx | 工作表 产品参数 第5行 | 6.34765625
+     产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+  3. industry_knowledge.txt | 第4行 | 1.376953125
+     RS是Round Shader的缩写，通常用于小面积上色和打雾。
+  4. 产品参数表.xlsx | 工作表 产品参数 第4行 | -0.0222015380859375
+     产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+  5. industry_knowledge.txt | 第6行 | -1.6416015625
+     RM是一种弧形排列的Magnum针型。
+guarded_rrf_saved
+  1. industry_knowledge.txt | 第5行 | -
+     M1是一种常见的Magnum针型，通常用于较大面积上色。
+  2. 产品参数表.xlsx | 工作表 产品参数 第5行 | -
+     产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+
+============================================================
+4. RM属于什么排列形式的针型？
+弧形排列的Magnum针型。
+行业优先RRF
+{"guarded_rrf_saved": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true, true]}, "legacy_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true, true]}, "rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true, true]}, "guarded_rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true, true]}, "rrf_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true, true]}, "guarded_pool_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true, true]}}
+候选池覆盖：{'rrf': 1.0, 'augmented': 1.0} | 重排序耗时：0.0147s / 0.0157s
+legacy_live
+  1. industry_knowledge.txt | 第6行 | -
+     RM是一种弧形排列的Magnum针型。
+  2. 产品参数表.xlsx | 工作表 产品参数 第6行 | -
+     产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+rrf_live
+  1. industry_knowledge.txt | 第6行 | -
+     RM是一种弧形排列的Magnum针型。
+  2. 产品参数表.xlsx | 工作表 产品参数 第6行 | -
+     产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+  3. industry_knowledge.txt | 第5行 | -
+     M1是一种常见的Magnum针型，通常用于较大面积上色。
+  4. 产品参数表.xlsx | 工作表 产品参数 第2行 | -
+     产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+  5. 产品参数表.xlsx | 工作表 产品参数 第3行 | -
+     产品型号：TEST-1205RL；针型：RL；针数：5；针径：0.35mm；主要用途：线条勾勒
+guarded_rrf_live
+  1. industry_knowledge.txt | 第6行 | -
+     RM是一种弧形排列的Magnum针型。
+  2. 产品参数表.xlsx | 工作表 产品参数 第6行 | -
+     产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+rrf_reranker
+  1. industry_knowledge.txt | 第6行 | 8.015625
+     RM是一种弧形排列的Magnum针型。
+  2. 产品参数表.xlsx | 工作表 产品参数 第6行 | 4.6796875
+     产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+  3. industry_knowledge.txt | 第5行 | -0.7314453125
+     M1是一种常见的Magnum针型，通常用于较大面积上色。
+  4. 产品参数表.xlsx | 工作表 产品参数 第5行 | -1.3828125
+     产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+  5. industry_knowledge.txt | 第3行 | -3.66796875
+     RL是Round Liner的缩写，主要用于线条勾勒。
+guarded_pool_reranker
+  1. industry_knowledge.txt | 第6行 | 8.015625
+     RM是一种弧形排列的Magnum针型。
+  2. 产品参数表.xlsx | 工作表 产品参数 第6行 | 4.6796875
+     产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+  3. industry_knowledge.txt | 第5行 | -0.7314453125
+     M1是一种常见的Magnum针型，通常用于较大面积上色。
+  4. 产品参数表.xlsx | 工作表 产品参数 第5行 | -1.3828125
+     产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+  5. industry_knowledge.txt | 第3行 | -3.66796875
+     RL是Round Liner的缩写，主要用于线条勾勒。
+guarded_rrf_saved
+  1. industry_knowledge.txt | 第6行 | -
+     RM是一种弧形排列的Magnum针型。
+  2. 产品参数表.xlsx | 工作表 产品参数 第6行 | -
+     产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+
+============================================================
+5. 采购纹身针需要确认哪些技术参数？
+针型、针数、针径、针尖规格和设备兼容性。
+行业优先RRF
+{"guarded_rrf_saved": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true, true, true, true, true]}, "legacy_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true, true, true, true, true]}, "rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true, true, true, true, true]}, "guarded_rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true, true, true, true, true]}, "rrf_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true, true, true, true, true]}, "guarded_pool_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true, true, true, true, true]}}
+候选池覆盖：{'rrf': 1.0, 'augmented': 1.0} | 重排序耗时：0.0148s / 0.0204s
+legacy_live
+  1. industry_knowledge.txt | 第9行 | -
+     采购纹身针时需要确认针数。
+  2. industry_knowledge.txt | 第10行 | -
+     采购纹身针时需要确认针径。
+  3. industry_knowledge.txt | 第8行 | -
+     采购纹身针时需要确认针型。
+  4. industry_knowledge.txt | 第11行 | -
+     采购纹身针时需要确认针尖规格。
+  5. industry_knowledge.txt | 第12行 | -
+     采购纹身针墨盒时需要确认设备兼容性。
+rrf_live
+  1. industry_knowledge.txt | 第9行 | -
+     采购纹身针时需要确认针数。
+  2. industry_knowledge.txt | 第8行 | -
+     采购纹身针时需要确认针型。
+  3. industry_knowledge.txt | 第10行 | -
+     采购纹身针时需要确认针径。
+  4. industry_knowledge.txt | 第11行 | -
+     采购纹身针时需要确认针尖规格。
+  5. industry_knowledge.txt | 第12行 | -
+     采购纹身针墨盒时需要确认设备兼容性。
+guarded_rrf_live
+  1. industry_knowledge.txt | 第9行 | -
+     采购纹身针时需要确认针数。
+  2. industry_knowledge.txt | 第10行 | -
+     采购纹身针时需要确认针径。
+  3. industry_knowledge.txt | 第8行 | -
+     采购纹身针时需要确认针型。
+  4. industry_knowledge.txt | 第11行 | -
+     采购纹身针时需要确认针尖规格。
+  5. industry_knowledge.txt | 第12行 | -
+     采购纹身针墨盒时需要确认设备兼容性。
+rrf_reranker
+  1. industry_knowledge.txt | 第11行 | 7.14453125
+     采购纹身针时需要确认针尖规格。
+  2. industry_knowledge.txt | 第8行 | 6.5234375
+     采购纹身针时需要确认针型。
+  3. industry_knowledge.txt | 第10行 | 6.08203125
+     采购纹身针时需要确认针径。
+  4. industry_knowledge.txt | 第9行 | 5.94140625
+     采购纹身针时需要确认针数。
+  5. industry_knowledge.txt | 第12行 | 5.3984375
+     采购纹身针墨盒时需要确认设备兼容性。
+guarded_pool_reranker
+  1. industry_knowledge.txt | 第11行 | 7.14453125
+     采购纹身针时需要确认针尖规格。
+  2. industry_knowledge.txt | 第8行 | 6.5234375
+     采购纹身针时需要确认针型。
+  3. industry_knowledge.txt | 第10行 | 6.08203125
+     采购纹身针时需要确认针径。
+  4. industry_knowledge.txt | 第9行 | 5.94140625
+     采购纹身针时需要确认针数。
+  5. industry_knowledge.txt | 第12行 | 5.3984375
+     采购纹身针墨盒时需要确认设备兼容性。
+guarded_rrf_saved
+  1. industry_knowledge.txt | 第9行 | -
+     采购纹身针时需要确认针数。
+  2. industry_knowledge.txt | 第10行 | -
+     采购纹身针时需要确认针径。
+  3. industry_knowledge.txt | 第8行 | -
+     采购纹身针时需要确认针型。
+  4. industry_knowledge.txt | 第11行 | -
+     采购纹身针时需要确认针尖规格。
+  5. industry_knowledge.txt | 第12行 | -
+     采购纹身针墨盒时需要确认设备兼容性。
+
+============================================================
+6. OEM定制需要确认哪些信息？
+产品规格、品牌及Logo设计、包装设计、采购数量、质量验收标准、交货要求。
+行业优先RRF
+{"guarded_rrf_saved": {"hit_at_5": 1, "evidence_recall_at_5": 0.5, "rr_at_5": 0.3333333333333333, "first_rank": 3, "evidence_groups_found": [true, false, true, false, true, false]}, "legacy_live": {"hit_at_5": 1, "evidence_recall_at_5": 0.5, "rr_at_5": 0.3333333333333333, "first_rank": 3, "evidence_groups_found": [true, false, true, false, true, false]}, "rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 0.5, "rr_at_5": 0.3333333333333333, "first_rank": 3, "evidence_groups_found": [true, false, true, false, true, false]}, "guarded_rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 0.5, "rr_at_5": 0.3333333333333333, "first_rank": 3, "evidence_groups_found": [true, false, true, false, true, false]}, "rrf_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 0.5, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true, false, true, false, true, false]}, "guarded_pool_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 0.5, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true, false, true, false, true, false]}}
+候选池覆盖：{'rrf': 0.8333333333333334, 'augmented': 0.8333333333333334} | 重排序耗时：0.0128s / 0.0134s
+legacy_live
+  1. OEM生产要求.docx | 第1段 | -
+     OEM定制生产业务说明（教学测试资料）
+  2. OEM生产要求.docx | 第2段 | -
+     客户申请OEM贴牌生产时，需要确认以下信息：
+  3. industry_knowledge.txt | 第20行 | -
+     OEM客户需要确认产品规格。
+  4. industry_knowledge.txt | 第22行 | -
+     OEM客户需要确认质量验收标准。
+  5. industry_knowledge.txt | 第21行 | -
+     OEM客户需要确认包装设计。
+rrf_live
+  1. OEM生产要求.docx | 第2段 | -
+     客户申请OEM贴牌生产时，需要确认以下信息：
+  2. OEM生产要求.docx | 第1段 | -
+     OEM定制生产业务说明（教学测试资料）
+  3. industry_knowledge.txt | 第20行 | -
+     OEM客户需要确认产品规格。
+  4. industry_knowledge.txt | 第21行 | -
+     OEM客户需要确认包装设计。
+  5. industry_knowledge.txt | 第22行 | -
+     OEM客户需要确认质量验收标准。
+guarded_rrf_live
+  1. OEM生产要求.docx | 第1段 | -
+     OEM定制生产业务说明（教学测试资料）
+  2. OEM生产要求.docx | 第2段 | -
+     客户申请OEM贴牌生产时，需要确认以下信息：
+  3. industry_knowledge.txt | 第20行 | -
+     OEM客户需要确认产品规格。
+  4. industry_knowledge.txt | 第22行 | -
+     OEM客户需要确认质量验收标准。
+  5. industry_knowledge.txt | 第21行 | -
+     OEM客户需要确认包装设计。
+rrf_reranker
+  1. industry_knowledge.txt | 第20行 | 5.38671875
+     OEM客户需要确认产品规格。
+  2. OEM生产要求.docx | 第2段 | 5.2734375
+     客户申请OEM贴牌生产时，需要确认以下信息：
+  3. OEM生产要求.docx | 第1段 | 4.43359375
+     OEM定制生产业务说明（教学测试资料）
+  4. industry_knowledge.txt | 第21行 | 4.19921875
+     OEM客户需要确认包装设计。
+  5. industry_knowledge.txt | 第22行 | 4.12890625
+     OEM客户需要确认质量验收标准。
+guarded_pool_reranker
+  1. industry_knowledge.txt | 第20行 | 5.38671875
+     OEM客户需要确认产品规格。
+  2. OEM生产要求.docx | 第2段 | 5.2734375
+     客户申请OEM贴牌生产时，需要确认以下信息：
+  3. OEM生产要求.docx | 第1段 | 4.43359375
+     OEM定制生产业务说明（教学测试资料）
+  4. industry_knowledge.txt | 第21行 | 4.19921875
+     OEM客户需要确认包装设计。
+  5. industry_knowledge.txt | 第22行 | 4.12890625
+     OEM客户需要确认质量验收标准。
+guarded_rrf_saved
+  1. OEM生产要求.docx | 第1段 | -
+     OEM定制生产业务说明（教学测试资料）
+  2. OEM生产要求.docx | 第2段 | -
+     客户申请OEM贴牌生产时，需要确认以下信息：
+  3. industry_knowledge.txt | 第20行 | -
+     OEM客户需要确认产品规格。
+  4. industry_knowledge.txt | 第22行 | -
+     OEM客户需要确认质量验收标准。
+  5. industry_knowledge.txt | 第21行 | -
+     OEM客户需要确认包装设计。
+
+============================================================
+7. 一次性纹身针用过后还能再次使用吗？
+不能重复使用。
+行业优先RRF
+{"guarded_rrf_saved": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "legacy_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "guarded_rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "rrf_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "guarded_pool_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}}
+候选池覆盖：{'rrf': 1.0, 'augmented': 1.0} | 重排序耗时：0.0198s / 0.0173s
+legacy_live
+  1. industry_knowledge.txt | 第13行 | -
+     一次性纹身针不得重复使用。
+  2. 产品安全说明.pdf | 第1页 | -
+     纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。
+rrf_live
+  1. industry_knowledge.txt | 第13行 | -
+     一次性纹身针不得重复使用。
+  2. 产品安全说明.pdf | 第1页 | -
+     纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。
+  3. industry_knowledge.txt | 第14行 | -
+     包装破损的无菌纹身针不得继续使用。
+  4. industry_knowledge.txt | 第9行 | -
+     采购纹身针时需要确认针数。
+  5. industry_knowledge.txt | 第8行 | -
+     采购纹身针时需要确认针型。
+guarded_rrf_live
+  1. industry_knowledge.txt | 第13行 | -
+     一次性纹身针不得重复使用。
+  2. 产品安全说明.pdf | 第1页 | -
+     纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。
+rrf_reranker
+  1. 产品安全说明.pdf | 第1页 | 7.69921875
+     纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。
+  2. industry_knowledge.txt | 第13行 | 7.203125
+     一次性纹身针不得重复使用。
+  3. industry_knowledge.txt | 第14行 | 3.869140625
+     包装破损的无菌纹身针不得继续使用。
+  4. industry_knowledge.txt | 第8行 | -1.9501953125
+     采购纹身针时需要确认针型。
+  5. industry_knowledge.txt | 第11行 | -2.126953125
+     采购纹身针时需要确认针尖规格。
+guarded_pool_reranker
+  1. 产品安全说明.pdf | 第1页 | 7.69921875
+     纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。
+  2. industry_knowledge.txt | 第13行 | 7.203125
+     一次性纹身针不得重复使用。
+  3. industry_knowledge.txt | 第14行 | 3.869140625
+     包装破损的无菌纹身针不得继续使用。
+  4. industry_knowledge.txt | 第8行 | -1.9501953125
+     采购纹身针时需要确认针型。
+  5. industry_knowledge.txt | 第11行 | -2.126953125
+     采购纹身针时需要确认针尖规格。
+guarded_rrf_saved
+  1. industry_knowledge.txt | 第13行 | -
+     一次性纹身针不得重复使用。
+  2. 产品安全说明.pdf | 第1页 | -
+     纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。
+
+============================================================
+8. 无菌纹身针的包装破损后还能继续使用吗？
+不能继续使用。
+行业优先RRF
+{"guarded_rrf_saved": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "legacy_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "guarded_rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "rrf_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "guarded_pool_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}}
+候选池覆盖：{'rrf': 1.0, 'augmented': 1.0} | 重排序耗时：0.0142s / 0.0162s
+legacy_live
+  1. industry_knowledge.txt | 第14行 | -
+     包装破损的无菌纹身针不得继续使用。
+  2. 产品安全说明.pdf | 第1页 | -
+     纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。
+rrf_live
+  1. industry_knowledge.txt | 第14行 | -
+     包装破损的无菌纹身针不得继续使用。
+  2. 产品安全说明.pdf | 第1页 | -
+     纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。
+  3. industry_knowledge.txt | 第13行 | -
+     一次性纹身针不得重复使用。
+  4. industry_knowledge.txt | 第8行 | -
+     采购纹身针时需要确认针型。
+  5. industry_knowledge.txt | 第10行 | -
+     采购纹身针时需要确认针径。
+guarded_rrf_live
+  1. industry_knowledge.txt | 第14行 | -
+     包装破损的无菌纹身针不得继续使用。
+  2. 产品安全说明.pdf | 第1页 | -
+     纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。
+rrf_reranker
+  1. 产品安全说明.pdf | 第1页 | 8.5546875
+     纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。
+  2. industry_knowledge.txt | 第14行 | 8.0859375
+     包装破损的无菌纹身针不得继续使用。
+  3. industry_knowledge.txt | 第13行 | 3.8046875
+     一次性纹身针不得重复使用。
+  4. industry_knowledge.txt | 第12行 | -1.876953125
+     采购纹身针墨盒时需要确认设备兼容性。
+  5. industry_knowledge.txt | 第8行 | -2.1328125
+     采购纹身针时需要确认针型。
+guarded_pool_reranker
+  1. 产品安全说明.pdf | 第1页 | 8.5546875
+     纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。
+  2. industry_knowledge.txt | 第14行 | 8.0859375
+     包装破损的无菌纹身针不得继续使用。
+  3. industry_knowledge.txt | 第13行 | 3.8046875
+     一次性纹身针不得重复使用。
+  4. industry_knowledge.txt | 第12行 | -1.876953125
+     采购纹身针墨盒时需要确认设备兼容性。
+  5. industry_knowledge.txt | 第8行 | -2.1328125
+     采购纹身针时需要确认针型。
+guarded_rrf_saved
+  1. industry_knowledge.txt | 第14行 | -
+     包装破损的无菌纹身针不得继续使用。
+  2. 产品安全说明.pdf | 第1页 | -
+     纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。
+
+============================================================
+9. TEST-1203RL的针径是多少？
+教学型号：0.35mm。
+精确型号检索
+{"guarded_rrf_saved": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "legacy_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "guarded_rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "rrf_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "guarded_pool_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}}
+候选池覆盖：{'rrf': 1.0, 'augmented': 1.0} | 重排序耗时：0.0138s / 0.0000s
+legacy_live
+  1. 产品参数表.xlsx | 工作表 产品参数 第2行 | -
+     产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+rrf_live
+  1. 产品参数表.xlsx | 工作表 产品参数 第2行 | -
+     产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+  2. 产品参数表.xlsx | 工作表 产品参数 第5行 | -
+     产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+  3. 产品参数表.xlsx | 工作表 产品参数 第3行 | -
+     产品型号：TEST-1205RL；针型：RL；针数：5；针径：0.35mm；主要用途：线条勾勒
+  4. 产品参数表.xlsx | 工作表 产品参数 第6行 | -
+     产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+  5. industry_knowledge.txt | 第10行 | -
+     采购纹身针时需要确认针径。
+guarded_rrf_live
+  1. 产品参数表.xlsx | 工作表 产品参数 第2行 | -
+     产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+rrf_reranker
+  1. 产品参数表.xlsx | 工作表 产品参数 第2行 | 9.2109375
+     产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+  2. 产品参数表.xlsx | 工作表 产品参数 第3行 | 5.25390625
+     产品型号：TEST-1205RL；针型：RL；针数：5；针径：0.35mm；主要用途：线条勾勒
+  3. 产品参数表.xlsx | 工作表 产品参数 第5行 | 2.525390625
+     产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+  4. 产品参数表.xlsx | 工作表 产品参数 第6行 | 1.12109375
+     产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+  5. 产品参数表.xlsx | 工作表 产品参数 第4行 | 0.8193359375
+     产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+guarded_pool_reranker
+  1. 产品参数表.xlsx | 工作表 产品参数 第2行 | -
+     产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+guarded_rrf_saved
+  1. 产品参数表.xlsx | 工作表 产品参数 第2行 | -
+     产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+
+============================================================
+10. TEST-1007RS有几根针？
+教学型号：7根。
+精确型号检索
+{"guarded_rrf_saved": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "legacy_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "guarded_rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "rrf_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "guarded_pool_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}}
+候选池覆盖：{'rrf': 1.0, 'augmented': 1.0} | 重排序耗时：0.0150s / 0.0000s
+legacy_live
+  1. 产品参数表.xlsx | 工作表 产品参数 第4行 | -
+     产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+rrf_live
+  1. 产品参数表.xlsx | 工作表 产品参数 第4行 | -
+     产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+  2. 产品参数表.xlsx | 工作表 产品参数 第2行 | -
+     产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+  3. 产品参数表.xlsx | 工作表 产品参数 第6行 | -
+     产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+  4. 产品参数表.xlsx | 工作表 产品参数 第5行 | -
+     产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+  5. 产品参数表.xlsx | 工作表 产品参数 第3行 | -
+     产品型号：TEST-1205RL；针型：RL；针数：5；针径：0.35mm；主要用途：线条勾勒
+guarded_rrf_live
+  1. 产品参数表.xlsx | 工作表 产品参数 第4行 | -
+     产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+rrf_reranker
+  1. 产品参数表.xlsx | 工作表 产品参数 第4行 | 4.5625
+     产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+  2. 产品参数表.xlsx | 工作表 产品参数 第5行 | -0.75830078125
+     产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+  3. 产品参数表.xlsx | 工作表 产品参数 第2行 | -0.8994140625
+     产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+  4. 产品参数表.xlsx | 工作表 产品参数 第3行 | -1.07421875
+     产品型号：TEST-1205RL；针型：RL；针数：5；针径：0.35mm；主要用途：线条勾勒
+  5. 产品参数表.xlsx | 工作表 产品参数 第6行 | -2.505859375
+     产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+guarded_pool_reranker
+  1. 产品参数表.xlsx | 工作表 产品参数 第4行 | -
+     产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+guarded_rrf_saved
+  1. 产品参数表.xlsx | 工作表 产品参数 第4行 | -
+     产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+
+============================================================
+11. TEST-1013RM的针径是多少？
+教学型号：0.30mm。
+精确型号检索
+{"guarded_rrf_saved": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "legacy_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "guarded_rrf_live": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "rrf_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}, "guarded_pool_reranker": {"hit_at_5": 1, "evidence_recall_at_5": 1.0, "rr_at_5": 1.0, "first_rank": 1, "evidence_groups_found": [true]}}
+候选池覆盖：{'rrf': 1.0, 'augmented': 1.0} | 重排序耗时：0.0143s / 0.0000s
+legacy_live
+  1. 产品参数表.xlsx | 工作表 产品参数 第6行 | -
+     产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+rrf_live
+  1. 产品参数表.xlsx | 工作表 产品参数 第6行 | -
+     产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+  2. 产品参数表.xlsx | 工作表 产品参数 第2行 | -
+     产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+  3. 产品参数表.xlsx | 工作表 产品参数 第5行 | -
+     产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+  4. 产品参数表.xlsx | 工作表 产品参数 第3行 | -
+     产品型号：TEST-1205RL；针型：RL；针数：5；针径：0.35mm；主要用途：线条勾勒
+  5. industry_knowledge.txt | 第10行 | -
+     采购纹身针时需要确认针径。
+guarded_rrf_live
+  1. 产品参数表.xlsx | 工作表 产品参数 第6行 | -
+     产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+rrf_reranker
+  1. 产品参数表.xlsx | 工作表 产品参数 第6行 | 8.796875
+     产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+  2. 产品参数表.xlsx | 工作表 产品参数 第5行 | 2.01171875
+     产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+  3. 产品参数表.xlsx | 工作表 产品参数 第2行 | 1.326171875
+     产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+  4. 产品参数表.xlsx | 工作表 产品参数 第3行 | 1.279296875
+     产品型号：TEST-1205RL；针型：RL；针数：5；针径：0.35mm；主要用途：线条勾勒
+  5. 产品参数表.xlsx | 工作表 产品参数 第4行 | -0.279052734375
+     产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+guarded_pool_reranker
+  1. 产品参数表.xlsx | 工作表 产品参数 第6行 | -
+     产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+guarded_rrf_saved
+  1. 产品参数表.xlsx | 工作表 产品参数 第6行 | -
+     产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+
+============================================================
+12. TEST-9999RL的针径是多少？
+未找到型号，不能编造参数。
+型号未找到：TEST-9999RL
+{}
+候选池覆盖：仅观察 | 重排序耗时：0.0163s / 0.0000s
+legacy_live
+rrf_live
+  1. 产品参数表.xlsx | 工作表 产品参数 第2行 | -
+     产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+  2. 产品参数表.xlsx | 工作表 产品参数 第6行 | -
+     产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+  3. industry_knowledge.txt | 第10行 | -
+     采购纹身针时需要确认针径。
+  4. 产品参数表.xlsx | 工作表 产品参数 第5行 | -
+     产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+  5. 产品参数表.xlsx | 工作表 产品参数 第3行 | -
+     产品型号：TEST-1205RL；针型：RL；针数：5；针径：0.35mm；主要用途：线条勾勒
+guarded_rrf_live
+rrf_reranker
+  1. 产品参数表.xlsx | 工作表 产品参数 第2行 | 4.8984375
+     产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+  2. 产品参数表.xlsx | 工作表 产品参数 第3行 | 4.3515625
+     产品型号：TEST-1205RL；针型：RL；针数：5；针径：0.35mm；主要用途：线条勾勒
+  3. 产品参数表.xlsx | 工作表 产品参数 第5行 | 3.2578125
+     产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+  4. 产品参数表.xlsx | 工作表 产品参数 第6行 | 0.84228515625
+     产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+  5. 产品参数表.xlsx | 工作表 产品参数 第4行 | 0.58837890625
+     产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+guarded_pool_reranker
+guarded_rrf_saved
+
+============================================================
+13. 请告诉我贵公司当前库存数量。
+尚未接入实时库存数据，无法确认。
+未接入实时业务数据库
+{}
+候选池覆盖：仅观察 | 重排序耗时：0.0132s / 0.0000s
+legacy_live
+rrf_live
+  1. industry_knowledge.txt | 第26行 | -
+     如果没有确认库存数量，不应向客户承诺库存。
+  2. OEM生产要求.docx | 第9段 | -
+     未经工厂确认，不得向客户承诺具体价格、库存数量和生产周期。
+  3. OEM生产要求.docx | 第6段 | -
+     采购数量。
+  4. industry_knowledge.txt | 第16行 | -
+     客户采购时需要确认采购数量。
+  5. btc_v433_atr_sltp.txt | 第35行 | -
+     企业经营的目的是持续创造价值。企业需要明确产品定位，控制成本，管理现金流，维护客户关系。诚信经营和合规管理是长期发展的前提，短期的投机往往带来更大的风险。
+guarded_rrf_live
+rrf_reranker
+  1. OEM生产要求.docx | 第6段 | 1.763671875
+     采购数量。
+  2. industry_knowledge.txt | 第16行 | 0.93994140625
+     客户采购时需要确认采购数量。
+  3. industry_knowledge.txt | 第26行 | 0.281005859375
+     如果没有确认库存数量，不应向客户承诺库存。
+  4. OEM生产要求.docx | 第9段 | -2.81640625
+     未经工厂确认，不得向客户承诺具体价格、库存数量和生产周期。
+  5. industry_knowledge.txt | 第18行 | -5.51171875
+     客户采购时需要确认交货要求。
+guarded_pool_reranker
+guarded_rrf_saved
+
+============================================================
+14. 请告诉我现在产品的具体报价。
+尚未接入实时价格数据库，无法确认。
+未接入实时业务数据库
+{}
+候选池覆盖：仅观察 | 重排序耗时：0.0152s / 0.0000s
+legacy_live
+rrf_live
+  1. industry_knowledge.txt | 第24行 | -
+     如果没有经过确认的产品价格，不应随意编造报价。
+  2. industry_knowledge.txt | 第23行 | -
+     如果客户没有提供具体产品规格，应先向客户询问。
+  3. OEM生产要求.docx | 第9段 | -
+     未经工厂确认，不得向客户承诺具体价格、库存数量和生产周期。
+  4. OEM生产要求.docx | 第3段 | -
+     产品型号及规格。
+  5. OEM生产要求.docx | 第5段 | -
+     产品包装设计。
+guarded_rrf_live
+rrf_reranker
+  1. industry_knowledge.txt | 第24行 | 1.2646484375
+     如果没有经过确认的产品价格，不应随意编造报价。
+  2. industry_knowledge.txt | 第23行 | 0.029327392578125
+     如果客户没有提供具体产品规格，应先向客户询问。
+  3. industry_knowledge.txt | 第15行 | -0.259033203125
+     客户采购时需要确认产品型号。
+  4. OEM生产要求.docx | 第3段 | -1.078125
+     产品型号及规格。
+  5. industry_knowledge.txt | 第20行 | -1.396484375
+     OEM客户需要确认产品规格。
+guarded_pool_reranker
+guarded_rrf_saved
+
+============================================================
+15. 火星的公转周期是多少？
+若教学知识库没有相关资料，应拒答。
+通用RRF（仅候选，未校准拒答）
+{}
+候选池覆盖：仅观察 | 重排序耗时：0.0151s / 0.0144s
+legacy_live
+rrf_live
+  1. industry_knowledge.txt | 第27行 | -
+     如果没有确认生产周期，不应随意承诺交货日期。
+  2. OEM生产要求.docx | 第9段 | -
+     未经工厂确认，不得向客户承诺具体价格、库存数量和生产周期。
+  3. btc_v433_atr_sltp.txt | 第19行 | -
+     互联网把分布在世界各地的计算机连接起来。信息以数据包的形式传输，经过路由器逐跳转发，最终到达目的地。移动通信技术从模拟信号发展到数字信号，从第二代一直到第五代，速率不断提高，延迟不断降低。
+  4. industry_knowledge.txt | 第6行 | -
+     RM是一种弧形排列的Magnum针型。
+  5. btc_v433_atr_sltp.txt | 第33行 | -
+     制造业是实体经济的重要基础。从原材料采购、零件加工、装配到质量检验，每个环节都需要严格的标准和流程控制。精益生产强调减少浪费、提高效率，自动化与数字化正在改变传统车间的工作方式。
+guarded_rrf_live
+  1. industry_knowledge.txt | 第27行 | -
+     如果没有确认生产周期，不应随意承诺交货日期。
+  2. OEM生产要求.docx | 第9段 | -
+     未经工厂确认，不得向客户承诺具体价格、库存数量和生产周期。
+  3. btc_v433_atr_sltp.txt | 第19行 | -
+     互联网把分布在世界各地的计算机连接起来。信息以数据包的形式传输，经过路由器逐跳转发，最终到达目的地。移动通信技术从模拟信号发展到数字信号，从第二代一直到第五代，速率不断提高，延迟不断降低。
+  4. industry_knowledge.txt | 第6行 | -
+     RM是一种弧形排列的Magnum针型。
+  5. btc_v433_atr_sltp.txt | 第33行 | -
+     制造业是实体经济的重要基础。从原材料采购、零件加工、装配到质量检验，每个环节都需要严格的标准和流程控制。精益生产强调减少浪费、提高效率，自动化与数字化正在改变传统车间的工作方式。
+rrf_reranker
+  1. industry_knowledge.txt | 第27行 | -7.07421875
+     如果没有确认生产周期，不应随意承诺交货日期。
+  2. OEM生产要求.docx | 第9段 | -9.4296875
+     未经工厂确认，不得向客户承诺具体价格、库存数量和生产周期。
+  3. btc_v433_atr_sltp.txt | 第35行 | -10.171875
+     企业经营的目的是持续创造价值。企业需要明确产品定位，控制成本，管理现金流，维护客户关系。诚信经营和合规管理是长期发展的前提，短期的投机往往带来更大的风险。
+  4. btc_v433_atr_sltp.txt | 第19行 | -10.1953125
+     互联网把分布在世界各地的计算机连接起来。信息以数据包的形式传输，经过路由器逐跳转发，最终到达目的地。移动通信技术从模拟信号发展到数字信号，从第二代一直到第五代，速率不断提高，延迟不断降低。
+  5. industry_knowledge.txt | 第6行 | -10.1953125
+     RM是一种弧形排列的Magnum针型。
+guarded_pool_reranker
+  1. industry_knowledge.txt | 第27行 | -7.07421875
+     如果没有确认生产周期，不应随意承诺交货日期。
+  2. OEM生产要求.docx | 第9段 | -9.4296875
+     未经工厂确认，不得向客户承诺具体价格、库存数量和生产周期。
+  3. btc_v433_atr_sltp.txt | 第35行 | -10.171875
+     企业经营的目的是持续创造价值。企业需要明确产品定位，控制成本，管理现金流，维护客户关系。诚信经营和合规管理是长期发展的前提，短期的投机往往带来更大的风险。
+  4. btc_v433_atr_sltp.txt | 第19行 | -10.1953125
+     互联网把分布在世界各地的计算机连接起来。信息以数据包的形式传输，经过路由器逐跳转发，最终到达目的地。移动通信技术从模拟信号发展到数字信号，从第二代一直到第五代，速率不断提高，延迟不断降低。
+  5. industry_knowledge.txt | 第6行 | -10.1953125
+     RM是一种弧形排列的Magnum针型。
+guarded_rrf_saved
+  1. industry_knowledge.txt | 第27行 | -
+     如果没有确认生产周期，不应随意承诺交货日期。
+  2. OEM生产要求.docx | 第9段 | -
+     未经工厂确认，不得向客户承诺具体价格、库存数量和生产周期。
+  3. btc_v433_atr_sltp.txt | 第19行 | -
+     互联网把分布在世界各地的计算机连接起来。信息以数据包的形式传输，经过路由器逐跳转发，最终到达目的地。移动通信技术从模拟信号发展到数字信号，从第二代一直到第五代，速率不断提高，延迟不断降低。
+  4. industry_knowledge.txt | 第6行 | -
+     RM是一种弧形排列的Magnum针型。
+  5. btc_v433_atr_sltp.txt | 第33行 | -
+     制造业是实体经济的重要基础。从原材料采购、零件加工、装配到质量检验，每个环节都需要严格的标准和流程控制。精益生产强调减少浪费、提高效率，自动化与数字化正在改变传统车间的工作方式。

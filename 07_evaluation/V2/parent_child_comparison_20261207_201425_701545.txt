@@ -1,0 +1,179 @@
+﻿第36课保存结果回放，不重新检索，不生成回答。
+原始Top5排名不变；扩展后上下文覆盖率单独统计，不叫Recall@5。
+同一短DOCX至少两个不同位置命中才追加同源已解析片段；长文档跳过。
+字符限制仅用于教学，不是Token预算。保留源文档和位置。
+未使用标准答案选择扩展资料；参数是教学设置，尚未独立验证。
+无关问题仍可能返回候选；本程序不能用于直接生成客户答案。
+{
+  "answerable": 11,
+  "before_context_coverage": 0.9545454545454546,
+  "after_context_coverage": 1.0,
+  "before_full_context_count": 10,
+  "after_full_context_count": 11,
+  "top5_retrieval_unchanged": {
+    "hit_at_5": 1.0,
+    "evidence_recall_at_5": 0.9545454545454546,
+    "mrr_at_5": 1.0
+  },
+  "expanded_questions": 1
+}
+
+1. 哪种纹身针适合勾线？
+RL（Round Liner），用于线条勾勒。
+片段数：5 -> 5
+{"coverage": 1.0, "groups_found": [true]}
+{"coverage": 1.0, "groups_found": [true]}
+[]
+  [57] 产品参数表.xlsx | 工作表 产品参数 第2行 | 产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+  [58] 产品参数表.xlsx | 工作表 产品参数 第3行 | 产品型号：TEST-1205RL；针型：RL；针数：5；针径：0.35mm；主要用途：线条勾勒
+  [32] industry_knowledge.txt | 第3行 | RL是Round Liner的缩写，主要用于线条勾勒。
+  [42] industry_knowledge.txt | 第13行 | 一次性纹身针不得重复使用。
+  [34] industry_knowledge.txt | 第5行 | M1是一种常见的Magnum针型，通常用于较大面积上色。
+
+2. 哪种针适合小面积打雾？
+RS（Round Shader）。
+片段数：5 -> 5
+{"coverage": 1.0, "groups_found": [true]}
+{"coverage": 1.0, "groups_found": [true]}
+[]
+  [59] 产品参数表.xlsx | 工作表 产品参数 第4行 | 产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+  [33] industry_knowledge.txt | 第4行 | RS是Round Shader的缩写，通常用于小面积上色和打雾。
+  [34] industry_knowledge.txt | 第5行 | M1是一种常见的Magnum针型，通常用于较大面积上色。
+  [60] 产品参数表.xlsx | 工作表 产品参数 第5行 | 产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+  [35] industry_knowledge.txt | 第6行 | RM是一种弧形排列的Magnum针型。
+
+3. 较大面积上色通常使用什么针型？
+M1是一种常见的Magnum针型。
+片段数：5 -> 5
+{"coverage": 1.0, "groups_found": [true]}
+{"coverage": 1.0, "groups_found": [true]}
+[]
+  [34] industry_knowledge.txt | 第5行 | M1是一种常见的Magnum针型，通常用于较大面积上色。
+  [60] 产品参数表.xlsx | 工作表 产品参数 第5行 | 产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+  [33] industry_knowledge.txt | 第4行 | RS是Round Shader的缩写，通常用于小面积上色和打雾。
+  [59] 产品参数表.xlsx | 工作表 产品参数 第4行 | 产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+  [35] industry_knowledge.txt | 第6行 | RM是一种弧形排列的Magnum针型。
+
+4. RM属于什么排列形式的针型？
+弧形排列的Magnum针型。
+片段数：5 -> 5
+{"coverage": 1.0, "groups_found": [true, true]}
+{"coverage": 1.0, "groups_found": [true, true]}
+[]
+  [35] industry_knowledge.txt | 第6行 | RM是一种弧形排列的Magnum针型。
+  [61] 产品参数表.xlsx | 工作表 产品参数 第6行 | 产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+  [34] industry_knowledge.txt | 第5行 | M1是一种常见的Magnum针型，通常用于较大面积上色。
+  [60] 产品参数表.xlsx | 工作表 产品参数 第5行 | 产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色
+  [32] industry_knowledge.txt | 第3行 | RL是Round Liner的缩写，主要用于线条勾勒。
+
+5. 采购纹身针需要确认哪些技术参数？
+针型、针数、针径、针尖规格和设备兼容性。
+片段数：5 -> 5
+{"coverage": 1.0, "groups_found": [true, true, true, true, true]}
+{"coverage": 1.0, "groups_found": [true, true, true, true, true]}
+[]
+  [40] industry_knowledge.txt | 第11行 | 采购纹身针时需要确认针尖规格。
+  [37] industry_knowledge.txt | 第8行 | 采购纹身针时需要确认针型。
+  [39] industry_knowledge.txt | 第10行 | 采购纹身针时需要确认针径。
+  [38] industry_knowledge.txt | 第9行 | 采购纹身针时需要确认针数。
+  [41] industry_knowledge.txt | 第12行 | 采购纹身针墨盒时需要确认设备兼容性。
+
+6. OEM定制需要确认哪些信息？
+产品规格、品牌及Logo设计、包装设计、采购数量、质量验收标准、交货要求。
+片段数：5 -> 12
+{"coverage": 0.5, "groups_found": [true, false, true, false, true, false]}
+{"coverage": 1.0, "groups_found": [true, true, true, true, true, true]}
+[{"source": "OEM生产要求.docx", "child_locations": ["第1段", "第2段"], "parent_locations": ["第1段", "第2段", "第3段", "第4段", "第5段", "第6段", "第7段", "第8段", "第9段"], "added_ids": [3, 4, 5, 6, 7, 8, 9]}]
+  [49] industry_knowledge.txt | 第20行 | OEM客户需要确认产品规格。
+  [2] OEM生产要求.docx | 第2段 | 客户申请OEM贴牌生产时，需要确认以下信息：
+  [1] OEM生产要求.docx | 第1段 | OEM定制生产业务说明（教学测试资料）
+  [50] industry_knowledge.txt | 第21行 | OEM客户需要确认包装设计。
+  [51] industry_knowledge.txt | 第22行 | OEM客户需要确认质量验收标准。
+  [3] OEM生产要求.docx | 第3段 | 产品型号及规格。
+  [4] OEM生产要求.docx | 第4段 | 客户品牌名称及Logo设计。
+  [5] OEM生产要求.docx | 第5段 | 产品包装设计。
+  [6] OEM生产要求.docx | 第6段 | 采购数量。
+  [7] OEM生产要求.docx | 第7段 | 质量验收标准。
+  [8] OEM生产要求.docx | 第8段 | 交货要求。
+  [9] OEM生产要求.docx | 第9段 | 未经工厂确认，不得向客户承诺具体价格、库存数量和生产周期。
+
+7. 一次性纹身针用过后还能再次使用吗？
+不能重复使用。
+片段数：5 -> 5
+{"coverage": 1.0, "groups_found": [true]}
+{"coverage": 1.0, "groups_found": [true]}
+[]
+  [62] 产品安全说明.pdf | 第1页 | 纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。
+  [42] industry_knowledge.txt | 第13行 | 一次性纹身针不得重复使用。
+  [43] industry_knowledge.txt | 第14行 | 包装破损的无菌纹身针不得继续使用。
+  [37] industry_knowledge.txt | 第8行 | 采购纹身针时需要确认针型。
+  [40] industry_knowledge.txt | 第11行 | 采购纹身针时需要确认针尖规格。
+
+8. 无菌纹身针的包装破损后还能继续使用吗？
+不能继续使用。
+片段数：5 -> 5
+{"coverage": 1.0, "groups_found": [true]}
+{"coverage": 1.0, "groups_found": [true]}
+[]
+  [62] 产品安全说明.pdf | 第1页 | 纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。
+  [43] industry_knowledge.txt | 第14行 | 包装破损的无菌纹身针不得继续使用。
+  [42] industry_knowledge.txt | 第13行 | 一次性纹身针不得重复使用。
+  [41] industry_knowledge.txt | 第12行 | 采购纹身针墨盒时需要确认设备兼容性。
+  [37] industry_knowledge.txt | 第8行 | 采购纹身针时需要确认针型。
+
+9. TEST-1203RL的针径是多少？
+教学型号：0.35mm。
+片段数：1 -> 1
+{"coverage": 1.0, "groups_found": [true]}
+{"coverage": 1.0, "groups_found": [true]}
+[]
+  [57] 产品参数表.xlsx | 工作表 产品参数 第2行 | 产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒
+
+10. TEST-1007RS有几根针？
+教学型号：7根。
+片段数：1 -> 1
+{"coverage": 1.0, "groups_found": [true]}
+{"coverage": 1.0, "groups_found": [true]}
+[]
+  [59] 产品参数表.xlsx | 工作表 产品参数 第4行 | 产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾
+
+11. TEST-1013RM的针径是多少？
+教学型号：0.30mm。
+片段数：1 -> 1
+{"coverage": 1.0, "groups_found": [true]}
+{"coverage": 1.0, "groups_found": [true]}
+[]
+  [61] 产品参数表.xlsx | 工作表 产品参数 第6行 | 产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针
+
+12. TEST-9999RL的针径是多少？
+未找到型号，不能编造参数。
+片段数：0 -> 0
+{}
+{}
+[]
+
+13. 请告诉我贵公司当前库存数量。
+尚未接入实时库存数据，无法确认。
+片段数：0 -> 0
+{}
+{}
+[]
+
+14. 请告诉我现在产品的具体报价。
+尚未接入实时价格数据库，无法确认。
+片段数：0 -> 0
+{}
+{}
+[]
+
+15. 火星的公转周期是多少？
+若教学知识库没有相关资料，应拒答。
+片段数：5 -> 5
+{}
+{}
+[]
+  [56] industry_knowledge.txt | 第27行 | 如果没有确认生产周期，不应随意承诺交货日期。
+  [9] OEM生产要求.docx | 第9段 | 未经工厂确认，不得向客户承诺具体价格、库存数量和生产周期。
+  [27] btc_v433_atr_sltp.txt | 第35行 | 企业经营的目的是持续创造价值。企业需要明确产品定位，控制成本，管理现金流，维护客户关系。诚信经营和合规管理是长期发展的前提，短期的投机往往带来更大的风险。
+  [19] btc_v433_atr_sltp.txt | 第19行 | 互联网把分布在世界各地的计算机连接起来。信息以数据包的形式传输，经过路由器逐跳转发，最终到达目的地。移动通信技术从模拟信号发展到数字信号，从第二代一直到第五代，速率不断提高，延迟不断降低。
+  [35] industry_knowledge.txt | 第6行 | RM是一种弧形排列的Magnum针型。

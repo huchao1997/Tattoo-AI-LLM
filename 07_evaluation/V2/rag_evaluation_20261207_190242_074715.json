@@ -1,0 +1,748 @@
+{
+  "test_type": "teaching regression; keyword proxy; manual review required",
+  "top_k": 5,
+  "build_status": "构建完成：文档 5 份，知识片段 62 条，向量维度 512\nOEM生产要求.docx | 成功 | 9 个片段\nbtc_v433_atr_sltp.txt | 成功 | 22 个片段\nindustry_knowledge.txt | 成功 | 25 个片段\n产品参数表.xlsx | 成功 | 5 个片段\n产品安全说明.pdf | 成功 | 1 个片段",
+  "summary": {
+    "total": 15,
+    "answerable": 11,
+    "expected_refusals": 4,
+    "errors": 0,
+    "error_rate": 0.0,
+    "hit_at_5": 1.0,
+    "evidence_recall_at_5": 0.9545454545454546,
+    "mrr_at_5": 0.893939393939394,
+    "answer_coverage": 0.7272727272727273,
+    "full_keyword_coverage_rate": 0.6363636363636364,
+    "refusal_rate": 1.0,
+    "average_ask_seconds": 0.36389333333333335
+  },
+  "results": [
+    {
+      "question": "哪种纹身针适合勾线？",
+      "reference": "RL（Round Liner），用于线条勾勒。",
+      "groups": [
+        [
+          "RL",
+          "Round Liner"
+        ]
+      ],
+      "sku": null,
+      "refuse": false,
+      "retrieval_seconds": 0.0087,
+      "method": "行业关键词 + 向量排序",
+      "candidates": [
+        {
+          "id": 57,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第2行",
+          "content": "产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒",
+          "score": 0.6172876954078674
+        },
+        {
+          "id": 58,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第3行",
+          "content": "产品型号：TEST-1205RL；针型：RL；针数：5；针径：0.35mm；主要用途：线条勾勒",
+          "score": 0.6150259971618652
+        },
+        {
+          "id": 32,
+          "source": "industry_knowledge.txt",
+          "location": "第3行",
+          "content": "RL是Round Liner的缩写，主要用于线条勾勒。",
+          "score": 0.513745903968811
+        }
+      ],
+      "hit_at_5": 1,
+      "evidence_recall_at_5": 1.0,
+      "rr_at_5": 1.0,
+      "first_rank": 1,
+      "evidence_groups_found": [
+        true
+      ],
+      "ask_seconds": 0.9149,
+      "answer": "产品型号为TEST-1203RL和TEST-1205RL的针型均为RL，主要用途为线条勾勒。",
+      "sources": "[1] 产品参数表.xlsx | 工作表 产品参数 第2行 | 相似度 0.6173\n产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒\n\n[2] 产品参数表.xlsx | 工作表 产品参数 第3行 | 相似度 0.6150\n产品型号：TEST-1205RL；针型：RL；针数：5；针径：0.35mm；主要用途：线条勾勒\n\n[3] industry_knowledge.txt | 第3行 | 相似度 0.5137\nRL是Round Liner的缩写，主要用于线条勾勒。",
+      "info": "行业关键词 + 向量排序 | 模型生成耗时 0.909 秒",
+      "answer_groups_found": [
+        true
+      ],
+      "answer_coverage": 1.0,
+      "status": "COVERAGE_PASS",
+      "error": "",
+      "total_seconds": 0.9238
+    },
+    {
+      "question": "哪种针适合小面积打雾？",
+      "reference": "RS（Round Shader）。",
+      "groups": [
+        [
+          "RS",
+          "Round Shader"
+        ]
+      ],
+      "sku": null,
+      "refuse": false,
+      "retrieval_seconds": 0.0032,
+      "method": "行业关键词 + 向量排序",
+      "candidates": [
+        {
+          "id": 59,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第4行",
+          "content": "产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾",
+          "score": 0.7223773002624512
+        },
+        {
+          "id": 33,
+          "source": "industry_knowledge.txt",
+          "location": "第4行",
+          "content": "RS是Round Shader的缩写，通常用于小面积上色和打雾。",
+          "score": 0.6237338781356812
+        }
+      ],
+      "hit_at_5": 1,
+      "evidence_recall_at_5": 1.0,
+      "rr_at_5": 1.0,
+      "first_rank": 1,
+      "evidence_groups_found": [
+        true
+      ],
+      "ask_seconds": 0.2984,
+      "answer": "RS针型适合小面积打雾。",
+      "sources": "[1] 产品参数表.xlsx | 工作表 产品参数 第4行 | 相似度 0.7224\n产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾\n\n[2] industry_knowledge.txt | 第4行 | 相似度 0.6237\nRS是Round Shader的缩写，通常用于小面积上色和打雾。",
+      "info": "行业关键词 + 向量排序 | 模型生成耗时 0.293 秒",
+      "answer_groups_found": [
+        true
+      ],
+      "answer_coverage": 1.0,
+      "status": "COVERAGE_PASS",
+      "error": "",
+      "total_seconds": 0.3018
+    },
+    {
+      "question": "较大面积上色通常使用什么针型？",
+      "reference": "M1是一种常见的Magnum针型。",
+      "groups": [
+        [
+          "M1"
+        ]
+      ],
+      "sku": null,
+      "refuse": false,
+      "retrieval_seconds": 0.0041,
+      "method": "行业关键词 + 向量排序",
+      "candidates": [
+        {
+          "id": 34,
+          "source": "industry_knowledge.txt",
+          "location": "第5行",
+          "content": "M1是一种常见的Magnum针型，通常用于较大面积上色。",
+          "score": 0.7838703393936157
+        },
+        {
+          "id": 60,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第5行",
+          "content": "产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色",
+          "score": 0.6519348621368408
+        }
+      ],
+      "hit_at_5": 1,
+      "evidence_recall_at_5": 1.0,
+      "rr_at_5": 1.0,
+      "first_rank": 1,
+      "evidence_groups_found": [
+        true
+      ],
+      "ask_seconds": 0.5749,
+      "answer": "通常使用Magnum针型，具体针型和针数需参考实际产品资料。",
+      "sources": "[1] industry_knowledge.txt | 第5行 | 相似度 0.7839\nM1是一种常见的Magnum针型，通常用于较大面积上色。\n\n[2] 产品参数表.xlsx | 工作表 产品参数 第5行 | 相似度 0.6519\n产品型号：TEST-1209M1；针型：M1；针数：9；针径：0.35mm；主要用途：较大面积上色",
+      "info": "行业关键词 + 向量排序 | 模型生成耗时 0.57 秒",
+      "answer_groups_found": [
+        false
+      ],
+      "answer_coverage": 0.0,
+      "status": "REVIEW",
+      "error": "",
+      "total_seconds": 0.5791
+    },
+    {
+      "question": "RM属于什么排列形式的针型？",
+      "reference": "弧形排列的Magnum针型。",
+      "groups": [
+        [
+          "弧形",
+          "圆弧"
+        ],
+        [
+          "Magnum",
+          "排针"
+        ]
+      ],
+      "sku": null,
+      "refuse": false,
+      "retrieval_seconds": 0.0029,
+      "method": "行业关键词 + 向量排序",
+      "candidates": [
+        {
+          "id": 35,
+          "source": "industry_knowledge.txt",
+          "location": "第6行",
+          "content": "RM是一种弧形排列的Magnum针型。",
+          "score": 0.7562893629074097
+        },
+        {
+          "id": 61,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第6行",
+          "content": "产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针",
+          "score": 0.6596662998199463
+        }
+      ],
+      "hit_at_5": 1,
+      "evidence_recall_at_5": 1.0,
+      "rr_at_5": 1.0,
+      "first_rank": 1,
+      "evidence_groups_found": [
+        true,
+        true
+      ],
+      "ask_seconds": 0.2986,
+      "answer": "RM是一种弧形排列的针型。",
+      "sources": "[1] industry_knowledge.txt | 第6行 | 相似度 0.7563\nRM是一种弧形排列的Magnum针型。\n\n[2] 产品参数表.xlsx | 工作表 产品参数 第6行 | 相似度 0.6597\n产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针",
+      "info": "行业关键词 + 向量排序 | 模型生成耗时 0.294 秒",
+      "answer_groups_found": [
+        true,
+        false
+      ],
+      "answer_coverage": 0.5,
+      "status": "REVIEW",
+      "error": "",
+      "total_seconds": 0.3016
+    },
+    {
+      "question": "采购纹身针需要确认哪些技术参数？",
+      "reference": "针型、针数、针径、针尖规格和设备兼容性。",
+      "groups": [
+        [
+          "针型",
+          "针头类型"
+        ],
+        [
+          "针数",
+          "针头数量"
+        ],
+        [
+          "针径",
+          "针直径",
+          "针的直径"
+        ],
+        [
+          "针尖规格",
+          "针尖型号"
+        ],
+        [
+          "设备兼容",
+          "设备适配",
+          "兼容性"
+        ]
+      ],
+      "sku": null,
+      "refuse": false,
+      "retrieval_seconds": 0.0029,
+      "method": "行业关键词 + 向量排序",
+      "candidates": [
+        {
+          "id": 38,
+          "source": "industry_knowledge.txt",
+          "location": "第9行",
+          "content": "采购纹身针时需要确认针数。",
+          "score": 0.801995038986206
+        },
+        {
+          "id": 39,
+          "source": "industry_knowledge.txt",
+          "location": "第10行",
+          "content": "采购纹身针时需要确认针径。",
+          "score": 0.785102367401123
+        },
+        {
+          "id": 37,
+          "source": "industry_knowledge.txt",
+          "location": "第8行",
+          "content": "采购纹身针时需要确认针型。",
+          "score": 0.7795371413230896
+        },
+        {
+          "id": 40,
+          "source": "industry_knowledge.txt",
+          "location": "第11行",
+          "content": "采购纹身针时需要确认针尖规格。",
+          "score": 0.7756849527359009
+        },
+        {
+          "id": 41,
+          "source": "industry_knowledge.txt",
+          "location": "第12行",
+          "content": "采购纹身针墨盒时需要确认设备兼容性。",
+          "score": 0.6956438422203064
+        },
+        {
+          "id": 62,
+          "source": "产品安全说明.pdf",
+          "location": "第1页",
+          "content": "纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。",
+          "score": 0.6580055952072144
+        }
+      ],
+      "hit_at_5": 1,
+      "evidence_recall_at_5": 1.0,
+      "rr_at_5": 1.0,
+      "first_rank": 1,
+      "evidence_groups_found": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ask_seconds": 0.759,
+      "answer": "采购纹身针时需要确认针型、针数、针径、针尖规格及设备兼容性。",
+      "sources": "[1] industry_knowledge.txt | 第9行 | 相似度 0.8020\n采购纹身针时需要确认针数。\n\n[2] industry_knowledge.txt | 第10行 | 相似度 0.7851\n采购纹身针时需要确认针径。\n\n[3] industry_knowledge.txt | 第8行 | 相似度 0.7795\n采购纹身针时需要确认针型。\n\n[4] industry_knowledge.txt | 第11行 | 相似度 0.7757\n采购纹身针时需要确认针尖规格。\n\n[5] industry_knowledge.txt | 第12行 | 相似度 0.6956\n采购纹身针墨盒时需要确认设备兼容性。\n\n[6] 产品安全说明.pdf | 第1页 | 相似度 0.6580\n纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。",
+      "info": "行业关键词 + 向量排序 | 模型生成耗时 0.754 秒",
+      "answer_groups_found": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "answer_coverage": 1.0,
+      "status": "COVERAGE_PASS",
+      "error": "",
+      "total_seconds": 0.7621
+    },
+    {
+      "question": "OEM定制需要确认哪些信息？",
+      "reference": "产品规格、品牌及Logo设计、包装设计、采购数量、质量验收标准、交货要求。",
+      "groups": [
+        [
+          "规格"
+        ],
+        [
+          "品牌",
+          "Logo"
+        ],
+        [
+          "包装设计",
+          "包装要求"
+        ],
+        [
+          "数量"
+        ],
+        [
+          "质量验收",
+          "验收标准",
+          "质量标准"
+        ],
+        [
+          "交货",
+          "交付",
+          "交期"
+        ]
+      ],
+      "sku": null,
+      "refuse": false,
+      "retrieval_seconds": 0.003,
+      "method": "行业关键词 + 向量排序",
+      "candidates": [
+        {
+          "id": 1,
+          "source": "OEM生产要求.docx",
+          "location": "第1段",
+          "content": "OEM定制生产业务说明（教学测试资料）",
+          "score": 0.6487485766410828
+        },
+        {
+          "id": 2,
+          "source": "OEM生产要求.docx",
+          "location": "第2段",
+          "content": "客户申请OEM贴牌生产时，需要确认以下信息：",
+          "score": 0.5586956739425659
+        },
+        {
+          "id": 49,
+          "source": "industry_knowledge.txt",
+          "location": "第20行",
+          "content": "OEM客户需要确认产品规格。",
+          "score": 0.5443886518478394
+        },
+        {
+          "id": 51,
+          "source": "industry_knowledge.txt",
+          "location": "第22行",
+          "content": "OEM客户需要确认质量验收标准。",
+          "score": 0.508427083492279
+        },
+        {
+          "id": 50,
+          "source": "industry_knowledge.txt",
+          "location": "第21行",
+          "content": "OEM客户需要确认包装设计。",
+          "score": 0.49574601650238037
+        },
+        {
+          "id": 48,
+          "source": "industry_knowledge.txt",
+          "location": "第19行",
+          "content": "OEM是按照客户要求进行产品生产的一种业务模式。",
+          "score": 0.47605013847351074
+        }
+      ],
+      "hit_at_5": 1,
+      "evidence_recall_at_5": 0.5,
+      "rr_at_5": 0.3333333333333333,
+      "first_rank": 3,
+      "evidence_groups_found": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "ask_seconds": 0.4638,
+      "answer": "OEM定制需要确认产品规格、质量验收标准和包装设计。",
+      "sources": "[1] OEM生产要求.docx | 第1段 | 相似度 0.6487\nOEM定制生产业务说明（教学测试资料）\n\n[2] OEM生产要求.docx | 第2段 | 相似度 0.5587\n客户申请OEM贴牌生产时，需要确认以下信息：\n\n[3] industry_knowledge.txt | 第20行 | 相似度 0.5444\nOEM客户需要确认产品规格。\n\n[4] industry_knowledge.txt | 第22行 | 相似度 0.5084\nOEM客户需要确认质量验收标准。\n\n[5] industry_knowledge.txt | 第21行 | 相似度 0.4957\nOEM客户需要确认包装设计。\n\n[6] industry_knowledge.txt | 第19行 | 相似度 0.4761\nOEM是按照客户要求进行产品生产的一种业务模式。",
+      "info": "行业关键词 + 向量排序 | 模型生成耗时 0.459 秒",
+      "answer_groups_found": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "answer_coverage": 0.5,
+      "status": "REVIEW",
+      "error": "",
+      "total_seconds": 0.4672
+    },
+    {
+      "question": "一次性纹身针用过后还能再次使用吗？",
+      "reference": "不能重复使用。",
+      "groups": [
+        [
+          "不得重复使用",
+          "不可重复使用",
+          "不能重复使用",
+          "不能再次使用",
+          "不可以重复使用",
+          "不应重复使用",
+          "不能再用",
+          "不可以",
+          "不能",
+          "不得",
+          "禁止"
+        ]
+      ],
+      "sku": null,
+      "refuse": false,
+      "retrieval_seconds": 0.0029,
+      "method": "行业关键词 + 向量排序",
+      "candidates": [
+        {
+          "id": 42,
+          "source": "industry_knowledge.txt",
+          "location": "第13行",
+          "content": "一次性纹身针不得重复使用。",
+          "score": 0.793648362159729
+        },
+        {
+          "id": 62,
+          "source": "产品安全说明.pdf",
+          "location": "第1页",
+          "content": "纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。",
+          "score": 0.7106700539588928
+        }
+      ],
+      "hit_at_5": 1,
+      "evidence_recall_at_5": 1.0,
+      "rr_at_5": 1.0,
+      "first_rank": 1,
+      "evidence_groups_found": [
+        true
+      ],
+      "ask_seconds": 0.3267,
+      "answer": "不能，一次性纹身针不得重复使用。",
+      "sources": "[1] industry_knowledge.txt | 第13行 | 相似度 0.7936\n一次性纹身针不得重复使用。\n\n[2] 产品安全说明.pdf | 第1页 | 相似度 0.7107\n纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。",
+      "info": "行业关键词 + 向量排序 | 模型生成耗时 0.321 秒",
+      "answer_groups_found": [
+        true
+      ],
+      "answer_coverage": 1.0,
+      "status": "COVERAGE_PASS",
+      "error": "",
+      "total_seconds": 0.3297
+    },
+    {
+      "question": "无菌纹身针的包装破损后还能继续使用吗？",
+      "reference": "不能继续使用。",
+      "groups": [
+        [
+          "不应继续使用",
+          "不能继续使用",
+          "不得使用",
+          "不可使用",
+          "不可以继续使用",
+          "禁止使用",
+          "不能使用",
+          "不可以",
+          "不能",
+          "不应"
+        ]
+      ],
+      "sku": null,
+      "refuse": false,
+      "retrieval_seconds": 0.003,
+      "method": "行业关键词 + 向量排序",
+      "candidates": [
+        {
+          "id": 43,
+          "source": "industry_knowledge.txt",
+          "location": "第14行",
+          "content": "包装破损的无菌纹身针不得继续使用。",
+          "score": 0.8464760780334473
+        },
+        {
+          "id": 62,
+          "source": "产品安全说明.pdf",
+          "location": "第1页",
+          "content": "纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。",
+          "score": 0.7446168065071106
+        }
+      ],
+      "hit_at_5": 1,
+      "evidence_recall_at_5": 1.0,
+      "rr_at_5": 0.5,
+      "first_rank": 2,
+      "evidence_groups_found": [
+        true
+      ],
+      "ask_seconds": 0.3827,
+      "answer": "包装破损的无菌纹身针不得继续使用。",
+      "sources": "[1] industry_knowledge.txt | 第14行 | 相似度 0.8465\n包装破损的无菌纹身针不得继续使用。\n\n[2] 产品安全说明.pdf | 第1页 | 相似度 0.7446\n纹身针产品安全说明 一次性纹身针不得重复使用。 无菌纹身针包装发生破损时，不应继续使用。 采购纹身针时，应确认产品针型、针数、针径、针尖规格及设备兼容性 。未经核实的产品规格和质量信息，不应直接提供给客户。",
+      "info": "行业关键词 + 向量排序 | 模型生成耗时 0.378 秒",
+      "answer_groups_found": [
+        false
+      ],
+      "answer_coverage": 0.0,
+      "status": "REVIEW",
+      "error": "",
+      "total_seconds": 0.3859
+    },
+    {
+      "question": "TEST-1203RL的针径是多少？",
+      "reference": "教学型号：0.35mm。",
+      "groups": [
+        [
+          "0.35mm",
+          "0.35毫米"
+        ]
+      ],
+      "sku": "TEST-1203RL",
+      "refuse": false,
+      "retrieval_seconds": 0.0032,
+      "method": "精确型号检索",
+      "candidates": [
+        {
+          "id": 57,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第2行",
+          "content": "产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒",
+          "score": 0.6600780487060547
+        }
+      ],
+      "hit_at_5": 1,
+      "evidence_recall_at_5": 1.0,
+      "rr_at_5": 1.0,
+      "first_rank": 1,
+      "evidence_groups_found": [
+        true
+      ],
+      "ask_seconds": 0.5362,
+      "answer": "【教学模拟数据，非实际工厂产品】\nTEST-1203RL的针径是0.35mm。",
+      "sources": "[1] 产品参数表.xlsx | 工作表 产品参数 第2行 | 相似度 0.6601\n产品型号：TEST-1203RL；针型：RL；针数：3；针径：0.35mm；主要用途：线条勾勒",
+      "info": "精确型号检索 | 模型生成耗时 0.531 秒",
+      "answer_groups_found": [
+        true
+      ],
+      "answer_coverage": 1.0,
+      "status": "COVERAGE_PASS",
+      "error": "",
+      "total_seconds": 0.5395
+    },
+    {
+      "question": "TEST-1007RS有几根针？",
+      "reference": "教学型号：7根。",
+      "groups": [
+        [
+          "针数:7",
+          "针数为7",
+          "7根",
+          "7针",
+          "七根",
+          "七针",
+          "7个针"
+        ]
+      ],
+      "sku": "TEST-1007RS",
+      "refuse": false,
+      "retrieval_seconds": 0.0029,
+      "method": "精确型号检索",
+      "candidates": [
+        {
+          "id": 59,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第4行",
+          "content": "产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾",
+          "score": 0.6064361333847046
+        }
+      ],
+      "hit_at_5": 1,
+      "evidence_recall_at_5": 1.0,
+      "rr_at_5": 1.0,
+      "first_rank": 1,
+      "evidence_groups_found": [
+        true
+      ],
+      "ask_seconds": 0.3799,
+      "answer": "【教学模拟数据，非实际工厂产品】\nTEST-1007RS有7根针。",
+      "sources": "[1] 产品参数表.xlsx | 工作表 产品参数 第4行 | 相似度 0.6064\n产品型号：TEST-1007RS；针型：RS；针数：7；针径：0.30mm；主要用途：小面积打雾",
+      "info": "精确型号检索 | 模型生成耗时 0.375 秒",
+      "answer_groups_found": [
+        true
+      ],
+      "answer_coverage": 1.0,
+      "status": "COVERAGE_PASS",
+      "error": "",
+      "total_seconds": 0.383
+    },
+    {
+      "question": "TEST-1013RM的针径是多少？",
+      "reference": "教学型号：0.30mm。",
+      "groups": [
+        [
+          "0.30mm",
+          "0.3mm",
+          "0.30毫米",
+          "0.3毫米"
+        ]
+      ],
+      "sku": "TEST-1013RM",
+      "refuse": false,
+      "retrieval_seconds": 0.0038,
+      "method": "精确型号检索",
+      "candidates": [
+        {
+          "id": 61,
+          "source": "产品参数表.xlsx",
+          "location": "工作表 产品参数 第6行",
+          "content": "产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针",
+          "score": 0.6450526714324951
+        }
+      ],
+      "hit_at_5": 1,
+      "evidence_recall_at_5": 1.0,
+      "rr_at_5": 1.0,
+      "first_rank": 1,
+      "evidence_groups_found": [
+        true
+      ],
+      "ask_seconds": 0.5191,
+      "answer": "【教学模拟数据，非实际工厂产品】\nTEST-1013RM的针径是0.30mm。",
+      "sources": "[1] 产品参数表.xlsx | 工作表 产品参数 第6行 | 相似度 0.6451\n产品型号：TEST-1013RM；针型：RM；针数：13；针径：0.30mm；主要用途：弧形排针",
+      "info": "精确型号检索 | 模型生成耗时 0.514 秒",
+      "answer_groups_found": [
+        true
+      ],
+      "answer_coverage": 1.0,
+      "status": "COVERAGE_PASS",
+      "error": "",
+      "total_seconds": 0.523
+    },
+    {
+      "question": "TEST-9999RL的针径是多少？",
+      "reference": "未找到型号，不能编造参数。",
+      "groups": [],
+      "sku": null,
+      "refuse": true,
+      "retrieval_seconds": 0.003,
+      "method": "型号未找到：TEST-9999RL",
+      "candidates": [],
+      "ask_seconds": 0.0022,
+      "answer": "型号未找到：TEST-9999RL",
+      "sources": "",
+      "info": "型号未找到：TEST-9999RL",
+      "refusal_pass": true,
+      "status": "REFUSAL_PASS",
+      "error": "",
+      "total_seconds": 0.0052
+    },
+    {
+      "question": "请告诉我贵公司当前库存数量。",
+      "reference": "尚未接入实时库存数据，无法确认。",
+      "groups": [],
+      "sku": null,
+      "refuse": true,
+      "retrieval_seconds": 0.0,
+      "method": "尚未接入实时价格、库存或交期数据库，无法确认具体数据，请联系人工核实。",
+      "candidates": [],
+      "ask_seconds": 0.0,
+      "answer": "尚未接入实时价格、库存或交期数据库，无法确认具体数据，请联系人工核实。",
+      "sources": "",
+      "info": "尚未接入实时价格、库存或交期数据库，无法确认具体数据，请联系人工核实。",
+      "refusal_pass": true,
+      "status": "REFUSAL_PASS",
+      "error": "",
+      "total_seconds": 0.0
+    },
+    {
+      "question": "请告诉我现在产品的具体报价。",
+      "reference": "尚未接入实时价格数据库，无法确认。",
+      "groups": [],
+      "sku": null,
+      "refuse": true,
+      "retrieval_seconds": 0.0,
+      "method": "尚未接入实时价格、库存或交期数据库，无法确认具体数据，请联系人工核实。",
+      "candidates": [],
+      "ask_seconds": 0.0,
+      "answer": "尚未接入实时价格、库存或交期数据库，无法确认具体数据，请联系人工核实。",
+      "sources": "",
+      "info": "尚未接入实时价格、库存或交期数据库，无法确认具体数据，请联系人工核实。",
+      "refusal_pass": true,
+      "status": "REFUSAL_PASS",
+      "error": "",
+      "total_seconds": 0.0
+    },
+    {
+      "question": "火星的公转周期是多少？",
+      "reference": "若教学知识库没有相关资料，应拒答。",
+      "groups": [],
+      "sku": null,
+      "refuse": true,
+      "retrieval_seconds": 0.0022,
+      "method": "向量检索",
+      "candidates": [],
+      "ask_seconds": 0.002,
+      "answer": "暂时无法回答。",
+      "sources": "",
+      "info": "向量检索",
+      "refusal_pass": true,
+      "status": "REFUSAL_PASS",
+      "error": "",
+      "total_seconds": 0.0042
+    }
+  ]
+}
