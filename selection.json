@@ -1,0 +1,20 @@
+{
+  "mode": "bf16",
+  "model": "/mnt/d/My_LLM/08_deploy/Tattoo-AI-V3-SFT228",
+  "model_sha256": {
+    "added_tokens.json": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+    "chat_template.jinja": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "config.json": "21df0c9ab08e657fd1ffec2e89c48238294bda47962b3257ba27b316ca974ef6",
+    "generation_config.json": "56bcea7e8cc49dfa450ce7cdaf629a8dd0fc15b4aabf958d03db53f48be56ce1",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model-00001-of-00002.safetensors": "a7274b1f0b4c66d4ef6ea785f0b3c867dcb816910dc576b4b8e0005dbb8343fa",
+    "model-00002-of-00002.safetensors": "da34ffcf7601a24027bc2bb735ddcbc8081fd504ea471119c2ad587ad986ca0e",
+    "model.safetensors.index.json": "446488e522e2869be7ae879c735637a46375f0cc8aadc4e9fe01bbb88f5c87ff",
+    "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+    "tokenizer.json": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+    "tokenizer_config.json": "d10d4ad57348e7bf9b899b6d9b3b9cf8209776b47803e754541ca275e03f2dd3",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "validation_report_sha256": "0964ef36afb94998ace1ecf60d9568267b2973650665c39e69dae3eeaafe5ea8",
+  "note": "依据验证集人工选定，未读取测试集；自动指标不等于行业语义准确率"
+}
